@@ -344,9 +344,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
   <meta name="description" content="Sarah Brodrick, Senior Product Designer helping SaaS teams grow through research-led, outcome-driven design.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" as="image" href="assets/img/sm-bg-laptop.jpg"><link rel="preload" as="image" href="assets/img/go1-walk.jpg"><link rel="preload" as="image" href="assets/img/sunday-card-bg.jpg"><link rel="preload" as="image" href="assets/img/fupay-bg-photo.jpg"><link rel="preload" as="image" href="assets/img/si-orchid-blur.jpg"><link rel="preload" as="image" href="assets/img/sm-insights-bg3-blur.jpg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
   <style>
 /*
   Layout: one 12-column grid shared by every page (4 columns on phones).
@@ -3303,6 +3303,12 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
 html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__head .card__title, html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__out { color: #1B1C1F !important; text-shadow: none !important; }
 html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__head .card__year, html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__head .card__ship, html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__swap span { color: rgba(27, 28, 31, 0.62) !important; }
 html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][data-href] .card__head .card__sep { color: rgba(27, 28, 31, 0.35) !important; }
+
+/* Load handover: the loader fades out slowly while the header rises in, a beat before the cards */
+.loader { transition: opacity 0.8s cubic-bezier(0.33, 0, 0.2, 1) !important; }
+body > header.nav .fade { transition-duration: 0.9s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important; }
+body > header.nav .fade { transform: translateY(8px); }
+body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3600,19 +3606,19 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
 
     let seen = false;
     try { seen = sessionStorage.getItem('sb-loaded') === '1'; sessionStorage.setItem('sb-loaded', '1'); } catch (e) {}
-    const MIN = seen ? 450 : 1300;
+    const MIN = seen ? 250 : 500;
     let ready = false;
     const markReady = () => { ready = true; };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(markReady);
-    setTimeout(markReady, 4000);
+    setTimeout(markReady, 1200);
     requestAnimationFrame(() => requestAnimationFrame(() => loader.classList.add('is-in')));
     const t0 = performance.now();
     let shownP = 0, lastV = -1, finished = false, prevT = t0;
     const tick = (now) => {
       const dt = Math.min(64, now - prevT); prevT = now;
       const goal = Math.min((now - t0) / MIN, ready ? 1 : 0.9);
-      shownP += (goal - shownP) * (1 - Math.pow(0.86, dt / 16.7));
-      if (goal === 1 && 1 - shownP < 0.003) shownP = 1;
+      shownP += (goal - shownP) * (1 - Math.pow(0.8, dt / 16.7));
+      if (goal === 1 && 1 - shownP < 0.01) shownP = 1;
       const v = Math.round(shownP * 100);
       if (v !== lastV) { countEl.textContent = v + '%'; lastV = v; }
       if (shownP === 1 && !finished) {
@@ -4274,8 +4280,9 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
       if (!reduceMotion) {
         // Gentle arrival: each card rises a short way into its place and fades up, centre first
         // Starts once the loader has mostly cleared, centre card first, the rest following outwards
-        const delay = 180 + Math.min(Math.abs(k), 5) * 70;
-        const q = clamp((now - start - delay) / 1250, 0, 1);
+        // the header settles first; the cards follow a beat later, centre first
+        const delay = 320 + Math.min(Math.abs(k), 5) * 60;
+        const q = clamp((now - start - delay) / 1500, 0, 1);
         const qi = clamp((now - start - delay - 140) / 900, 0, 1);
         const ei = 1 - Math.pow(1 - qi, 4);
         cards[i].style.setProperty('--in', ei.toFixed(3)); cards[i].classList.toggle('is-settled', ei >= 1);
@@ -4285,14 +4292,15 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
         if (q < 1) {
           // Homing in: each card starts a little further out and lower, slightly smaller and
           // turned a touch more, then glides into its place on one long, soft ease
-          const e = 1 - Math.pow(1 - q, 3.4);
+          const e = 1 - Math.pow(1 - q, 4);
           const r = 1 - e;
-          p[0] *= 1 + 0.09 * r;
-          p[1] += 34 * r;
-          p[5] *= 1 + 0.14 * r;
-          p[6] *= 0.94 + 0.06 * e;
-          const v = clamp(q / 0.55, 0, 1);
-          veil = 1 - v * v * (3 - 2 * v);
+          p[0] *= 1 + 0.05 * r;
+          p[1] += 22 * r;
+          p[5] *= 1 + 0.08 * r;
+          p[6] *= 0.965 + 0.035 * e;
+          // fade up gently over most of the move, so cards never sit there washed out
+          const v = clamp(q / 0.8, 0, 1);
+          veil = Math.pow(1 - v, 2.2);
           if (q <= 0) p[7] *= 0;
         }
         introBlur[i] = 0;
