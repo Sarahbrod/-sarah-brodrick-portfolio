@@ -3314,8 +3314,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 .modes { visibility: hidden !important; pointer-events: none !important; }
 
 /* Cylinder: wider, landscape cards like a row of website shots */
-.stage { --card-h: min(40svh, 330px) !important; --card-w: calc(var(--card-h) * 1.28) !important; }
-@media (max-width: 760px) { .stage { --card-h: min(46vw, 30svh) !important; --card-w: calc(var(--card-h) * 1.28) !important; } }
+.stage { --card-h: min(56svh, 470px) !important; --card-w: calc(var(--card-h) * 1.28) !important; }
+@media (max-width: 760px) { .stage { --card-h: min(58vw, 36svh) !important; --card-w: calc(var(--card-h) * 1.28) !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4035,12 +4035,13 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       const mid = (bandTopY + bandBotY) / 2;
       const narrow = stageW <= 760;
       const per = (Math.PI * 2) / N;
-      const s = Math.min((stageW * (narrow ? 0.62 : 0.24)) / cardW, ((bandBotY - bandTopY) * 0.8) / cardH, 1);
+      const s = Math.min((stageW * (narrow ? 0.74 : 0.34)) / cardW, ((bandBotY - bandTopY) * 0.9) / cardH, 1);
       const R = (cardW * s * (narrow ? 1.06 : 1.03)) / (2 * Math.sin(per / 2));
       const a = k * per;
       const c = Math.cos(a);
       const o = clamp((c + 0.12) / 0.32, 0, 1);
-      return [R * Math.sin(a), mid, R * c - R, 0, a * DEG, 0, s, o, 500 + Math.round(R * c)];
+      const lift = narrow ? 24 : 44; // sit centred in the open space below the header
+      return [R * Math.sin(a), mid + lift, R * c - R, 0, a * DEG, 0, s, o, 500 + Math.round(R * c)];
     }
     if (m === 'helix') {
       // A spiral of the seven cards (no repeats) round a vertical column, centred in the free band
