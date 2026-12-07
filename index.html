@@ -3315,6 +3315,13 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
 body > header.nav .fade { transition-duration: 0.9s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important; }
 body > header.nav .fade { transform: translateY(8px); }
 body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none; }
+
+/* One layout: the slow cylinder. The layout switcher is gone */
+.modes { visibility: hidden !important; pointer-events: none !important; }
+
+/* Cylinder: wider, landscape cards like a row of website shots */
+.stage { --card-h: min(56svh, 470px) !important; --card-w: calc(var(--card-h) * 1.28) !important; }
+@media (max-width: 760px) { .stage { --card-h: min(58vw, 36svh) !important; --card-w: calc(var(--card-h) * 1.28) !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3717,7 +3724,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   // Each visual type is a set of numbers; switching modes eases between them.
   // Coverflow shape numbers (used by the screen-space layout below)
   const P = { rot: -22, z: 70, scale: 0.05 };
-  let mode = (document.querySelector('.mode[aria-pressed="true"]') || {}).dataset?.mode || 'ring';
+  let mode = 'cyl'; // one layout: a slow, turning cylinder of cards
   const stageEl = document.getElementById('stage');
   stageEl.dataset.mode = mode;
   // Mode transitions: snapshot the current poses, then ease from them into the new mode
@@ -3870,7 +3877,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   let lastX = 0;
   let pointerV = 0;
 
-  stage.addEventListener('pointerdown', (e) => {
+  stage.addEventListener('pointerdown', (e) => { window.__sbTouch = performance.now();
     if (e.target.closest('.modes')) return;
     dragging = true;
     moved = 0;
@@ -3909,7 +3916,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     if (Math.abs(dd) < 1) return;
     const dir = dd > 0 ? 1 : -1;
     if (!wheelGesture || dir !== gDir) {
-      wheelGesture = true; gDir = dir; gNotches = 0; gPix = 0;
+      wheelGesture = true; gDir = dir; gNotches = 0; gPix = 0; window.__sbTouch = performance.now();
       gBase = Math.round(target / spacing);
     }
     if (Math.abs(dd) >= 50) gNotches += 1; else gPix += Math.abs(dd);
@@ -4027,6 +4034,21 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       return [x - sx * cardW * 0.22 * e, rowMid, -cardW * 0.45 * e, 0, sx * 52 * e, 0, 1, op, 1000 - Math.round(ak * 100)];
     }
     const hide = clone ? 0 : 1;
+    if (m === 'cyl') {
+      // A cylinder of cards seen from outside, like a slowly turning drum: the front card faces you,
+      // the others turn away round the curve. All twelve cards (the six and their repeats) sit on it.
+      if (bandTopY === null) measureBand();
+      const mid = (bandTopY + bandBotY) / 2;
+      const narrow = stageW <= 760;
+      const per = (Math.PI * 2) / N;
+      const s = Math.min((stageW * (narrow ? 0.74 : 0.34)) / cardW, ((bandBotY - bandTopY) * 0.9) / cardH, 1);
+      const R = (cardW * s * (narrow ? 1.06 : 1.03)) / (2 * Math.sin(per / 2));
+      const a = k * per;
+      const c = Math.cos(a);
+      const o = clamp((c + 0.12) / 0.32, 0, 1);
+      const lift = narrow ? 24 : 44; // sit centred in the open space below the header
+      return [R * Math.sin(a), mid + lift, R * c - R, 0, a * DEG, 0, s, o, 500 + Math.round(R * c)];
+    }
     if (m === 'helix') {
       // A spiral of the seven cards (no repeats) round a vertical column, centred in the free band
       if (bandTopY === null) measureBand();
@@ -4219,6 +4241,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     else {
       // the target itself eases in first, so a scroll starts gently instead of with a jolt,
       // then a softer spring carries the cards the rest of the way
+      // slow motion: the drum keeps turning on its own, pausing while the pointer is on a card
+      const idle = performance.now() - (window.__sbTouch || 0) > 2200;
+      if (mode === 'cyl' && idle && hovered < 0 && !reduceMotion && start !== Infinity && performance.now() - start > 2200) target += spacing * dt / 4.2;
       if (frame.tg === undefined) frame.tg = target;
       frame.tg += (target - frame.tg) * (1 - Math.exp(-dt / 0.11));
       const w = (mode === 'helix' || mode === 'sphere') ? 5.2 : (mode === 'ring' ? 6.2 : 7);
@@ -4260,7 +4285,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       const scale = baseScale; // no hover zoom: cards hold still under the pointer
       const k = us[i] / spacing;
       const kb = wrapB((i % B) * spacing - pos) / spacing;
-      slot[i] = mode === 'ring' ? k : kb;
+      slot[i] = (mode === 'ring' || mode === 'cyl') ? k : kb;
       const goal = poseFor(mode, i, k, kb);
       const p = cur[i];
       if (fromPoses) {
@@ -4418,7 +4443,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     const card = hit && hit.closest('.card');
     if (!card) return;
     const i = cards.indexOf(card);
-    if (mode !== 'helix' && mode !== 'sphere' && Math.abs(slot[i]) > 0.5) {
+    if (mode !== 'helix' && mode !== 'sphere' && mode !== 'cyl' && Math.abs(slot[i]) > 0.5) {
       target = Math.round((pos + slot[i] * spacing) / spacing) * spacing;
     } else {
       openCard(card);
