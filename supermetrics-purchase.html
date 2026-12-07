@@ -1012,6 +1012,16 @@ html body .sbd__img.sbd__img img { width: 100% !important; height: auto !importa
   main > section.row > .figure { max-width: none !important; }
   main > section.row > .figure > * { margin-left: auto !important; margin-right: auto !important; }
 }
+
+/* Research: one clean reading line. Headings and signposts on the left, every line of writing
+   (paragraphs and the four themes) on the right, with signposts level with their text */
+@media (min-width: 1000px) {
+  html body main > section.row[aria-labelledby="s2"] > .body > .pts { grid-column: 2 !important; margin-top: 32px !important; gap: 24px 32px !important; }
+  section[aria-labelledby="s2"] > .body.story-step { align-items: baseline; margin-top: 64px !important; }
+  section[aria-labelledby="s2"] > .body.story-step > .sec-sub { margin: 0 !important; font-size: 19px !important; }
+  section[aria-labelledby="s2"] > .body.story-step > p { margin: 0 !important; }
+  section[aria-labelledby="s2"] > .figure { margin-top: 32px !important; }
+}
 </style>
 </head>
 <body class="project">
