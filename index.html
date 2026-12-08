@@ -3327,7 +3327,10 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   .home > header.nav .nav__intro { grid-column: 9 / -1 !important; grid-row: 1; display: grid; gap: 20px; }
   .home > header.nav .nav__intro nav, .home > header.nav .nav__intro .links { justify-content: flex-start !important; }
 }
-.nav__blurb { margin: 0; max-width: 30em; font-size: clamp(15px, 1.11vw, 17px); line-height: 1.55; color: var(--muted, #76767A); }
+.nav__blurb { margin: 0; font-size: clamp(20px, 1.944vw, 28px); font-weight: 400; -webkit-text-stroke: 0.35px currentColor; line-height: 1.2; letter-spacing: -0.01em; color: #111111; text-wrap: balance; }
+@media (min-width: 761px) { .nav__blurb { position: relative; top: 4px; } }
+@media (max-width: 760px) { .nav__blurb { font-size: 18px; line-height: 1.22; } }
+@media (max-width: 360px) { .nav__blurb { font-size: 17px; } }
 @media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 10px; } }
 /* the grid of cards */
 .stage.stage--grid { display: block !important; overflow: visible !important; perspective: none !important; cursor: auto !important; touch-action: auto !important; user-select: auto !important;
@@ -3388,7 +3391,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     </a>
     <p class="nav__tag nav__tag-1 fade" style="--d:.06">SaaS Product Designer for adoption, retention &amp; growth</p>
     <div class="nav__intro fade" style="--d:.12">
-      <p class="nav__blurb">Placeholder: a short introduction goes here. Two or three lines about the products I design, the teams I work with, and what I am looking for next.</p>
+      <p class="nav__blurb">Placeholder: a short line about you.</p>
     <nav aria-label="Primary">
       <ul class="links fade" style="--d:.16">
         <li><a class="link" href="about.html" data-transition>About</a></li>
