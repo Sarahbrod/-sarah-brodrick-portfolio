@@ -3322,9 +3322,10 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 /* header: name, then the tagline beside a short intro, links under the intro */
 @media (min-width: 761px) {
   .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: 192px !important; }
-  .home > header.nav .brand { grid-column: 1 / 4 !important; grid-row: 1; }
-  .home > header.nav .nav__tag-1 { grid-column: 5 / 9 !important; grid-row: 1; text-align: left !important; justify-self: end !important; width: max-content; max-width: 100%; margin-right: 24px; }
-  .home > header.nav .nav__intro { grid-column: 9 / -1 !important; grid-row: 1; display: grid; gap: 20px; }
+  .home > header.nav .brand { grid-column: 1 / 7 !important; grid-row: 1; }
+  .home > header.nav .nav__tag-1 { grid-column: 7 / -1 !important; grid-row: 1; text-align: left !important; justify-self: start !important; width: auto; max-width: none; margin: 0 !important; }
+  .home > header.nav .nav__intro { grid-column: 7 / -1 !important; grid-row: 2; display: grid; gap: 24px; margin-top: 16px; }
+  .home > header.nav .nav__tag-1, .home > header.nav .nav__blurb { font-size: clamp(20px, 1.667vw, 26px) !important; }
   .home > header.nav .nav__intro nav, .home > header.nav .nav__intro .links { justify-content: flex-start !important; }
 }
 .nav__blurb { margin: 0; font-size: clamp(20px, 1.944vw, 28px); font-weight: 400; -webkit-text-stroke: 0.35px currentColor; line-height: 1.2; letter-spacing: -0.01em; color: #111111; text-wrap: pretty; }
@@ -3332,6 +3333,12 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 @media (max-width: 760px) { .nav__blurb { font-size: 18px; line-height: 1.22; } }
 @media (max-width: 360px) { .nav__blurb { font-size: 17px; } }
 @media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: -6px; } .home > header.nav { padding-bottom: 96px !important; } .home > header.nav .nav__tag-1 { margin-top: 14px !important; } .home > header.nav .nav__tag-1, .home > header.nav .nav__intro { justify-self: start !important; text-align: left !important; } }
+@media (min-width: 1200px) {
+  /* 12 columns: name on 1-3, tagline on 4-6, intro lined up with the right-hand card on 7-12 */
+  .home > header.nav .brand { grid-column: 1 / 4 !important; }
+  .home > header.nav .nav__tag-1 { grid-column: 4 / 7 !important; }
+  .home > header.nav .nav__intro { grid-column: 7 / -1 !important; grid-row: 1; margin-top: 0; }
+}
 /* the grid of cards */
 html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !important; }
 .stage.stage--grid { display: block !important; overflow: visible !important; perspective: none !important; cursor: auto !important; touch-action: auto !important; user-select: auto !important;
@@ -3347,17 +3354,18 @@ html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !im
 @media (prefers-reduced-motion: reduce) { .stage--grid .track .card { transition: none !important; opacity: 1 !important; transform: none !important; } }
 
 
-/* plain dark grey cards, no photos */
+/* plain black cards, nothing inside */
+.stage--grid .track .card .sx { display: none !important; }
 html body .stage--grid .track .card { background: #2B2B2D !important; }
 html body .stage--grid .track .card::before, html body .stage--grid .track .card::after, .stage--grid .track .card .g1-bg, .stage--grid .track .card .card-dim { display: none !important; }
 /* captions under each card */
-.stage--grid .track { row-gap: clamp(48px, 5vw, 80px) !important; }
-.stage--grid .track > .work { display: flex; flex-direction: column; gap: 18px; cursor: pointer; }
+.stage--grid .track { row-gap: clamp(48px, 5.556vw, 80px) !important; }
+.stage--grid .track > .work { display: flex; flex-direction: column; gap: 16px; cursor: pointer; }
 .stage--grid .track .card .card__head, .stage--grid .track .card .card__out, .stage--grid .track .card .card-scrim { display: none !important; }
 .work__cap { display: block; opacity: 0; transform: translateY(12px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s); }
 .work.is-shown .work__cap { opacity: 1; transform: none; }
 .work__title { margin: 0; font-size: clamp(17px, 1.39vw, 20px); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: #111111; }
-.work__about { margin: 4px 0 0; font-size: clamp(15px, 1.11vw, 17px); line-height: 1.45; color: #76767A; }
+.work__about { margin: 8px 0 0; font-size: clamp(15px, 1.11vw, 17px); line-height: 1.45; color: #76767A; }
 .work:hover .work__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 /* gentle load: header drifts in, cards rise and their contents settle */
 body > header.nav .fade { transform: translateY(14px); filter: blur(6px); transition-property: opacity, transform, filter !important; transition-duration: 1.2s !important; }
@@ -3840,7 +3848,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     const gcards = [...document.querySelectorAll('.track .card')];
     gcards.forEach((c, i) => {
       ['card-veil', 'card-scrim'].forEach((cls) => { const v = document.createElement('i'); v.className = cls; v.setAttribute('aria-hidden', 'true'); c.appendChild(v); });
-      c.style.setProperty('background', '#2B2B2D', 'important'); c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
+      c.style.setProperty('background', '#0B0B0B', 'important'); c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
       c.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's'); if (c.parentElement.classList.contains('work')) c.parentElement.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's');
       c.setAttribute('tabindex', '0'); c.setAttribute('role', 'link');
       const go = () => { const href = c.dataset.href; if (!href) return; body.classList.add('is-leaving'); try { sessionStorage.setItem('sb-nav', '1'); } catch (err) {} setTimeout(() => { window.location.href = href; }, reduceMotion ? 0 : 260); };
