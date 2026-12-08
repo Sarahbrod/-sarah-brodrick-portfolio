@@ -3315,6 +3315,62 @@ html body .track .card.sxc.sxc[data-href="sunday.html"][data-href][data-href][da
 body > header.nav .fade { transition-duration: 0.9s !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important; }
 body > header.nav .fade { transform: translateY(8px); }
 body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none; }
+
+/* ===================== Homepage: a scrolling grid ===================== */
+.home { display: block !important; height: auto !important; overflow: visible !important; }
+.modes, .edge, .cursor { display: none !important; }
+/* header: name, then the tagline beside a short intro, links under the intro */
+@media (min-width: 761px) {
+  .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: 72px !important; }
+  .home > header.nav .brand { grid-column: 1 / 4 !important; grid-row: 1; }
+  .home > header.nav .nav__tag-1 { grid-column: 5 / 9 !important; grid-row: 1; text-align: left !important; }
+  .home > header.nav .nav__intro { grid-column: 9 / -1 !important; grid-row: 1; display: grid; gap: 20px; }
+  .home > header.nav .nav__intro nav, .home > header.nav .nav__intro .links { justify-content: flex-start !important; }
+}
+.nav__blurb { margin: 0; max-width: 30em; font-size: clamp(15px, 1.11vw, 17px); line-height: 1.55; color: var(--muted, #76767A); }
+@media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 10px; } }
+/* the grid of cards */
+.stage.stage--grid { display: block !important; overflow: visible !important; perspective: none !important; cursor: auto !important; touch-action: auto !important; user-select: auto !important;
+  --card-w: calc((100vw - 2 * var(--margin) - var(--gap)) / 2) !important; --card-h: calc(var(--card-w) * 1.2) !important; padding: 0 var(--margin) 0; }
+.stage--grid .track { position: static !important; width: auto !important; height: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) var(--gap); transform-style: flat !important; }
+.stage--grid .track .card { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1.2; opacity: 0 !important; transform: translateY(28px) !important; filter: none !important; cursor: pointer !important;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--gd, 0s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--gd, 0s) !important; }
+.stage--grid .track .card.is-shown { opacity: 1 !important; transform: none !important; }
+.stage--grid .track .card .card-veil { display: none !important; }
+.stage--grid .track .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) { .stage--grid .track .card .sx { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); } .stage--grid .track .card:hover .sx { transform: scale(1.025) !important; } }
+@media (max-width: 760px) { .stage.stage--grid { --card-w: calc(100vw - 2 * var(--margin)) !important; } .stage--grid .track { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .stage--grid .track .card { transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* ===================== Footer ===================== */
+.sbf { margin-top: clamp(96px, 12vw, 180px); padding-top: clamp(56px, 6vw, 96px); background: #141414; color: #F4F3EF; overflow: hidden; position: relative; }
+.sbf .grid { row-gap: 28px; }
+.sbf__k { grid-column: 1 / -1; margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.04em; color: rgba(244, 243, 239, 0.62); }
+.sbf__k::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5ED28E; box-shadow: 0 0 0 4px rgba(94, 210, 142, 0.18); animation: sbf-pulse 2.4s ease-in-out infinite; }
+@keyframes sbf-pulse { 50% { box-shadow: 0 0 0 7px rgba(94, 210, 142, 0.06); } }
+.sbf__cta { grid-column: 1 / -1; margin: 0; font-size: clamp(40px, 6vw, 96px); font-weight: 500; line-height: 1; letter-spacing: -0.035em; }
+.sbf__cta span { display: block; }
+.sbf__cta span + span { color: rgba(244, 243, 239, 0.45); }
+.sbf__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 8px; }
+.sbf__btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px 0 26px; border: 0; border-radius: 999px; background: #F4F3EF; color: #141414; font: inherit; font-size: 17px; cursor: pointer; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s; }
+.sbf__btn svg { width: 18px; height: 18px; }
+.sbf__btn:hover { transform: translateY(-2px); background: #FFFFFF; }
+.sbf__link { font-size: 17px; color: #F4F3EF; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(244, 243, 239, 0.3); transition: text-decoration-color 0.3s; }
+.sbf__link:hover { text-decoration-color: currentColor; }
+.sbf__link span { display: inline-block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.sbf__link:hover span { transform: translateX(4px); }
+.sbf__mid { margin-top: clamp(56px, 7vw, 104px); padding-top: 24px; padding-bottom: 8px; border-top: 1px solid rgba(244, 243, 239, 0.14); align-items: baseline; }
+.sbf__list { grid-column: 1 / 7; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.sbf__list a { color: rgba(244, 243, 239, 0.8); transition: color 0.25s; }
+.sbf__list a:hover { color: #FFFFFF; }
+.sbf__meta { grid-column: 7 / 10; margin: 0; color: rgba(244, 243, 239, 0.55); font-variant-numeric: tabular-nums; }
+.sbf__meta--end { grid-column: 10 / -1; text-align: right; }
+.sbf__word { margin: clamp(20px, 3vw, 40px) 0 0; padding: 0 var(--margin); font-size: clamp(48px, 14vw, 250px); font-weight: 600; line-height: 0.78; letter-spacing: -0.055em; white-space: nowrap; color: transparent;
+  background: linear-gradient(180deg, rgba(244, 243, 239, 0.22), rgba(244, 243, 239, 0.04) 85%); -webkit-background-clip: text; background-clip: text; transform: translateY(14%); }
+@media (max-width: 760px) {
+  .sbf__list { grid-column: 1 / -1; } .sbf__meta { grid-column: 1 / 3; } .sbf__meta--end { grid-column: 3 / -1; }
+  .sbf__btn { font-size: 15px; height: 50px; } .sbf__word { font-size: 14.2vw; }
+}
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3331,6 +3387,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       <span>Sarah Brodrick</span>
     </a>
     <p class="nav__tag nav__tag-1 fade" style="--d:.06">SaaS Product Designer for adoption, retention &amp; growth</p>
+    <div class="nav__intro fade" style="--d:.12">
+      <p class="nav__blurb">Placeholder: a short introduction goes here. Two or three lines about the products I design, the teams I work with, and what I am looking for next.</p>
     <nav aria-label="Primary">
       <ul class="links fade" style="--d:.16">
         <li><a class="link" href="about.html" data-transition>About</a></li>
@@ -3340,9 +3398,10 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <li><button class="link email-copy" type="button" data-email="sjebrodrick@gmail.com" aria-label="Copy email address sjebrodrick@gmail.com">Email</button></li>
       </ul>
     </nav>
+    </div>
   </header>
 
-  <main class="stage" id="stage" aria-label="Selected work. Drag, scroll or use arrow keys to browse." tabindex="0">
+  <main class="stage stage--grid" id="stage" aria-label="Selected work">
 
     <div class="edge edge--l" aria-hidden="true"><i class="edge__b1"></i><i class="edge__b2"></i><i class="edge__b3"></i><i class="edge__b4"></i><i class="edge__fade"></i></div><div class="edge edge--r" aria-hidden="true"><i class="edge__b1"></i><i class="edge__b2"></i><i class="edge__b3"></i><i class="edge__b4"></i><i class="edge__fade"></i></div>
     <div class="track" id="track">
@@ -3435,6 +3494,27 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   </main>
 
 
+
+  <footer class="sbf" data-reveal>
+    <div class="sbf__top grid">
+      <p class="sbf__k">Available for new projects</p>
+      <h2 class="sbf__cta"><span>Let&rsquo;s build something</span> <span>people keep using.</span></h2>
+      <div class="sbf__actions">
+        <button class="sbf__btn email-copy" type="button" data-email="sjebrodrick@gmail.com" aria-label="Copy email address sjebrodrick@gmail.com"><span>sjebrodrick@gmail.com</span><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <a class="sbf__link" href="about.html" data-transition>About me <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="sbf__mid grid">
+      <ul class="sbf__list">
+        <li><a href="https://www.linkedin.com/in/s-brodrick/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/sjstudio__/?hl=en" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://github.com/Sarahbrod" target="_blank" rel="noopener">Github</a></li>
+      </ul>
+      <p class="sbf__meta">London <span data-clock>--:--</span></p>
+      <p class="sbf__meta sbf__meta--end">&copy; <span data-year>2026</span> Sarah Brodrick</p>
+    </div>
+    <p class="sbf__word" aria-hidden="true">Sarah Brodrick</p>
+  </footer>
   <canvas class="cursor" id="cursor" aria-hidden="true"></canvas>
 
   <script>
@@ -3694,6 +3774,22 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   /* ---------- Home: carousel ---------- */
   const stage = document.getElementById('stage');
   if (!stage) return;
+  if (stage.classList.contains('stage--grid')) {
+    // Homepage grid: two cards a row down the page, each fading up as it scrolls in, opening on click
+    const gcards = [...document.querySelectorAll('.track .card')];
+    gcards.forEach((c, i) => {
+      ['card-veil', 'card-scrim'].forEach((cls) => { const v = document.createElement('i'); v.className = cls; v.setAttribute('aria-hidden', 'true'); c.appendChild(v); });
+      c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
+      c.style.setProperty('--gd', ((i % 2) * 0.08).toFixed(2) + 's');
+      c.setAttribute('tabindex', '0'); c.setAttribute('role', 'link');
+      const go = () => { const href = c.dataset.href; if (!href) return; body.classList.add('is-leaving'); try { sessionStorage.setItem('sb-nav', '1'); } catch (err) {} setTimeout(() => { window.location.href = href; }, reduceMotion ? 0 : 260); };
+      c.addEventListener('click', go);
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    });
+    const gio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-shown'); gio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+    document.addEventListener('site:open', () => gcards.forEach((c) => (gio ? gio.observe(c) : c.classList.add('is-shown'))));
+    return;
+  }
 
   const track = document.getElementById('track');
   const base = [...track.querySelectorAll('.card')];
