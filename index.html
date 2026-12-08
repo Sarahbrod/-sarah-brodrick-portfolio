@@ -3347,6 +3347,9 @@ html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !im
 @media (prefers-reduced-motion: reduce) { .stage--grid .track .card { transition: none !important; opacity: 1 !important; transform: none !important; } }
 
 
+/* plain dark grey cards, no photos */
+html body .stage--grid .track .card { background: #2B2B2D !important; }
+html body .stage--grid .track .card::before, html body .stage--grid .track .card::after, .stage--grid .track .card .g1-bg, .stage--grid .track .card .card-dim { display: none !important; }
 /* captions under each card */
 .stage--grid .track { row-gap: clamp(48px, 5vw, 80px) !important; }
 .stage--grid .track > .work { display: flex; flex-direction: column; gap: 18px; cursor: pointer; }
@@ -3837,7 +3840,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     const gcards = [...document.querySelectorAll('.track .card')];
     gcards.forEach((c, i) => {
       ['card-veil', 'card-scrim'].forEach((cls) => { const v = document.createElement('i'); v.className = cls; v.setAttribute('aria-hidden', 'true'); c.appendChild(v); });
-      c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
+      c.style.setProperty('background', '#2B2B2D', 'important'); c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
       c.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's'); if (c.parentElement.classList.contains('work')) c.parentElement.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's');
       c.setAttribute('tabindex', '0'); c.setAttribute('role', 'link');
       const go = () => { const href = c.dataset.href; if (!href) return; body.classList.add('is-leaving'); try { sessionStorage.setItem('sb-nav', '1'); } catch (err) {} setTimeout(() => { window.location.href = href; }, reduceMotion ? 0 : 260); };
