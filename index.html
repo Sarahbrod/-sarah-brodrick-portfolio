@@ -3351,16 +3351,11 @@ html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !im
 .stage--grid .track { row-gap: clamp(48px, 5vw, 80px) !important; }
 .stage--grid .track > .work { display: flex; flex-direction: column; gap: 18px; cursor: pointer; }
 .stage--grid .track .card .card__head, .stage--grid .track .card .card__out, .stage--grid .track .card .card-scrim { display: none !important; }
-.work__cap { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; row-gap: 6px; opacity: 0; transform: translateY(12px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s); }
+.work__cap { display: block; opacity: 0; transform: translateY(12px); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gd, 0s) + 0.22s); }
 .work.is-shown .work__cap { opacity: 1; transform: none; }
 .work__title { margin: 0; font-size: clamp(17px, 1.39vw, 20px); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: #111111; }
-.work__title span { color: #8A8A8E; font-weight: 400; }
-.work__title span::before { content: "— "; }
-.work__meta { margin: 0; align-self: baseline; font-size: 14px; line-height: 1.3; color: #8A8A8E; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.work__about { grid-column: 1 / -1; margin: 0; max-width: 38em; font-size: 15px; line-height: 1.5; color: #5E5E63; }
+.work__about { margin: 4px 0 0; font-size: clamp(15px, 1.11vw, 17px); line-height: 1.45; color: #76767A; }
 .work:hover .work__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-@media (max-width: 760px) { .work__cap { grid-template-columns: 1fr; } .work__meta { grid-row: 2; } }
-
 /* gentle load: header drifts in, cards rise and their contents settle */
 body > header.nav .fade { transform: translateY(14px); filter: blur(6px); transition-property: opacity, transform, filter !important; transition-duration: 1.2s !important; }
 body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none; filter: none; }
@@ -3448,9 +3443,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Supermetrics</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2024</span></div><p class="card__out">+22% ARR</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Supermetrics <span>In-product purchase journey</span></h3>
-        <p class="work__meta">2024 · +22% ARR</p>
-        <p class="work__about">Moved buying into the product, built around a flexible new package model.</p>
+        <h3 class="work__title">Supermetrics</h3>
+        <p class="work__about">Moving the buying journey into the product.</p>
       </div>
     </div>
       <div class="work">
@@ -3469,9 +3463,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Go1</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2023</span></div><p class="card__out">29% faster time to value</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Go1 <span>Bulk content uploader</span></h3>
-        <p class="work__meta">2023 · 29% faster time to value</p>
-        <p class="work__about">Lets content creators add a whole catalogue to Go1 in one go, not one item at a time.</p>
+        <h3 class="work__title">Go1</h3>
+        <p class="work__about">Bulk uploading for content creators.</p>
       </div>
     </div>
       <div class="work">
@@ -3490,9 +3483,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Fupay</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2021</span></div><p class="card__out">+17.5% conversion</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Fupay <span>Sign-up flow</span></h3>
-        <p class="work__meta">2021 · +17.5% conversion</p>
-        <p class="work__about">A simpler, more trustworthy sign-up for a responsible buy now, pay later app.</p>
+        <h3 class="work__title">Fupay</h3>
+        <p class="work__about">A simpler sign-up for a buy now, pay later app.</p>
       </div>
     </div>
       <div class="work">
@@ -3511,9 +3503,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Sunday</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2026</span></div><p class="card__out">Coming soon</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Sunday <span>Restaurant dashboard</span></h3>
-        <p class="work__meta">2026 · Coming soon</p>
-        <p class="work__about">Live takings and table payments for restaurant teams. Password protected.</p>
+        <h3 class="work__title">Sunday</h3>
+        <p class="work__about">Live takings for restaurant teams.</p>
       </div>
     </div>
       <div class="work">
@@ -3530,9 +3521,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Supermetrics</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2023</span></div><p class="card__out">+14% retention</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Supermetrics <span>AI insights</span></h3>
-        <p class="work__meta">2023 · +14% retention</p>
-        <p class="work__about">Turns marketing data into a clear written summary, right where customers already work.</p>
+        <h3 class="work__title">Supermetrics</h3>
+        <p class="work__about">AI summaries of marketing data.</p>
       </div>
     </div>
       <div class="work">
@@ -3550,9 +3540,8 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <div class="card__head"><h2 class="card__title">Wrylo</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2025</span></div><p class="card__out">Designed and built solo</p>
       </article>
       <div class="work__cap">
-        <h3 class="work__title">Wrylo <span>Reading tracker app</span></h3>
-        <p class="work__meta">2025 · Designed and built solo</p>
-        <p class="work__about">A personal book tracker for reading streaks, progress and finding your next read by mood.</p>
+        <h3 class="work__title">Wrylo</h3>
+        <p class="work__about">A reading tracker app, designed and built solo.</p>
       </div>
     </div>
     </div>
