@@ -3335,9 +3335,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 /* the grid of cards */
 html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !important; }
 .stage.stage--grid { display: block !important; overflow: visible !important; perspective: none !important; cursor: auto !important; touch-action: auto !important; user-select: auto !important;
-  --card-w: calc((100vw - 2 * var(--margin) - var(--gap)) / 2) !important; --card-h: calc(var(--card-w) * 1.333) !important; padding: 0 var(--margin) 0; }
+  --card-w: calc((100vw - 2 * var(--margin) - var(--gap)) / 2) !important; --card-h: calc(var(--card-w) * 0.75) !important; padding: 0 var(--margin) 0; }
 .stage--grid .track { position: static !important; width: auto !important; height: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) var(--gap); transform-style: flat !important; }
-.stage--grid .track .card { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 3 / 4; opacity: 0 !important; transform: translateY(28px) !important; filter: none !important; cursor: pointer !important;
+.stage--grid .track .card { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; opacity: 0 !important; transform: translateY(28px) !important; filter: none !important; cursor: pointer !important;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--gd, 0s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--gd, 0s) !important; }
 .stage--grid .track .card.is-shown { opacity: 1 !important; transform: none !important; }
 .stage--grid .track .card .card-veil { display: none !important; }
@@ -3789,6 +3789,33 @@ html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !im
       c.addEventListener('click', go);
       c.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     });
+    // landscape cards: shrink each mockup group so it sits below the title and result line
+    const fitCard = (c) => {
+      const sx = c.querySelector('.sx'); if (!sx) return;
+      const kids = [...sx.children];
+      kids.forEach((k) => { k.style.scale = ''; k.style.translate = ''; });
+      const cr = c.getBoundingClientRect(); if (!cr.height) return;
+      const out = c.querySelector('.card__out') || c.querySelector('.card__head');
+      const top = out.getBoundingClientRect().bottom - cr.top + cr.height * 0.05;
+      const bottom = cr.height * 0.9;
+      let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
+      kids.forEach((k) => { const b = k.getBoundingClientRect(); l = Math.min(l, b.left - cr.left); t = Math.min(t, b.top - cr.top); r = Math.max(r, b.right - cr.left); bt = Math.max(bt, b.height > cr.height ? cr.height : b.bottom - cr.top); });
+      sx.querySelectorAll('*').forEach((d) => { const b = d.getBoundingClientRect(), y = b.bottom - cr.top; if (b.height && b.height < cr.height * 0.3 && y > bt && y < cr.height * 1.15) bt = y; });
+      if (!isFinite(l)) return;
+      const s = Math.min(1, (bottom - top) / (bt - t), (cr.width * 0.92) / (r - l));
+      const cx = (l + r) / 2, ty = top - t * s, tx = cr.width / 2 - cx;
+      kids.forEach((k) => {
+        const b = k.getBoundingClientRect(), kx = b.left - cr.left, ky = b.top - cr.top;
+        const nx = cr.width / 2 + (kx - cx) * s, ny = ty + ky * s;
+        k.style.transformOrigin = '0 0';
+        k.style.scale = s.toFixed(4);
+        k.style.translate = (nx - kx).toFixed(1) + 'px ' + (ny - ky).toFixed(1) + 'px';
+      });
+    };
+    const fitAll = () => gcards.forEach(fitCard);
+    fitAll();
+    if ('ResizeObserver' in window) { let rt; new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(fitAll); }).observe(document.querySelector('.track')); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
     const gio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-shown'); gio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
     document.addEventListener('site:open', () => gcards.forEach((c) => (gio ? gio.observe(c) : c.classList.add('is-shown'))));
     return;
