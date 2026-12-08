@@ -3321,9 +3321,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 .modes, .edge, .cursor { display: none !important; }
 /* header: name, then the tagline beside a short intro, links under the intro */
 @media (min-width: 761px) {
-  .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: 72px !important; }
+  .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: 128px !important; }
   .home > header.nav .brand { grid-column: 1 / 4 !important; grid-row: 1; }
-  .home > header.nav .nav__tag-1 { grid-column: 4 / 8 !important; grid-row: 1; text-align: left !important; }
+  .home > header.nav .nav__tag-1 { grid-column: 4 / 8 !important; grid-row: 1; text-align: left !important; justify-self: start !important; }
   .home > header.nav .nav__intro { grid-column: 8 / -1 !important; padding-left: 24px; grid-row: 1; display: grid; gap: 20px; }
   .home > header.nav .nav__intro nav, .home > header.nav .nav__intro .links { justify-content: flex-start !important; }
 }
@@ -3331,8 +3331,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 @media (min-width: 761px) { .nav__blurb { position: relative; top: 4px; } }
 @media (max-width: 760px) { .nav__blurb { font-size: 18px; line-height: 1.22; } }
 @media (max-width: 360px) { .nav__blurb { font-size: 17px; } }
-@media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 10px; } }
+@media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 10px; } .home > header.nav { padding-bottom: 56px !important; } .home > header.nav .nav__tag-1, .home > header.nav .nav__intro { justify-self: start !important; text-align: left !important; } }
 /* the grid of cards */
+html body .stage--grid .track .card.sxc .card__out { top: calc(24px + 3.6em) !important; }
 .stage.stage--grid { display: block !important; overflow: visible !important; perspective: none !important; cursor: auto !important; touch-action: auto !important; user-select: auto !important;
   --card-w: calc((100vw - 2 * var(--margin) - var(--gap)) / 2) !important; --card-h: calc(var(--card-w) * 1.2) !important; padding: 0 var(--margin) 0; }
 .stage--grid .track { position: static !important; width: auto !important; height: auto !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) var(--gap); transform-style: flat !important; }
