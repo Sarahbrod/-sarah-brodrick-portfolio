@@ -3542,19 +3542,31 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
 .sky .play { margin-top: 0 !important; background: none !important; padding-top: clamp(112px, 11vw, 160px); }
 .sky .sbf { background: none !important; margin-top: 0 !important; }
 @media (max-width: 760px) { .sky { margin-top: 112px; } .sky .play { padding-top: 88px; } }
-/* More work: an image preview follows the pointer over the row */
-.more { position: relative; }
-.more__peek { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(220px, 20vw, 300px); aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, linear-gradient(180deg, #2A2026 0%, #22294A 35%, #6F80AE 75%, #C8D3E3 100%);
-  opacity: 0; transform: translate3d(var(--px, 0), var(--py, 0), 0) translate(-50%, -50%) scale(0.86) rotate(-2deg);
-  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 24px 48px -20px rgba(26, 30, 46, 0.45); }
-.more__peek.is-on { opacity: 1; transform: translate3d(var(--px, 0), var(--py, 0), 0) translate(-50%, -50%) scale(1) rotate(0deg); }
-.more__peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.more__peek img[src=""], .more__peek img:not([src]) { display: none; }
-.more__peek span { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: #FFFFFF; letter-spacing: 0.02em; display: none; }
-.more__peek.is-empty span { display: block; }
-@media (hover: none), (max-width: 760px) { .more__peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .more__peek { transition: opacity 0.2s; } }
+
+/* More work: on hover a preview slides in on the line, pushing the name across */
+.more__row { align-items: center !important; min-height: 72px; padding: 16px 0 !important; transition: color 0.4s; }
+.more__name { grid-column: 1 / 5 !important; display: flex; align-items: center; min-width: 0; }
+.more__thumb { flex: none; width: 0; height: clamp(60px, 5vw, 72px); margin-right: 0; overflow: hidden; position: relative;
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1), margin-right 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.more__img { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 3 / 2; display: block; overflow: hidden;
+  background: linear-gradient(180deg, #2A2026 0%, #22294A 35%, #6F80AE 75%, #C8D3E3 100%);
+  transform: translateX(-35%) scale(1.08); opacity: 0; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; }
+.more__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.more__img em { position: absolute; left: 8px; bottom: 6px; font-style: normal; font-size: 10px; letter-spacing: 0.02em; color: #FFFFFF; }
+.more__nm { transition: color 0.4s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) and (min-width: 761px) {
+  .more__row:hover .more__thumb, .more__row:focus-visible .more__thumb { width: calc(clamp(60px, 5vw, 72px) * 1.5); margin-right: 20px; }
+  .more__row:hover .more__img, .more__row:focus-visible .more__img { transform: none; opacity: 1; }
+  .more__row:hover .more__nm { color: #4E5F8F; }
+  .more__row:hover .more__name { text-decoration: none !important; }
+}
+.more__about { grid-column: 5 / 10 !important; }
+@media (max-width: 1000px) { .more__about { grid-column: 5 / 9 !important; } .more__res { grid-column: 9 / 12 !important; } }
+@media (max-width: 760px) { .more__name { grid-column: 1 !important; } .more__about { grid-column: 1 / -1 !important; } .more__res { grid-column: 2 !important; } .more__row { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .more__thumb, .more__img { transition: none; } }
+/* Wrylo: a little wider than the pair above (8 of 12 columns) */
+.stage--grid .track > .work--wrylo { grid-column: 1 / -1; width: calc((100% - 11 * var(--gap)) * 8 / 12 + 7 * var(--gap)); }
+@media (max-width: 760px) { .stage--grid .track > .work--wrylo { width: auto; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3624,7 +3636,7 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
         <ul class="work__tags" aria-label="Tags"><li>EdTech</li><li>Product</li><li>2023</li></ul>
       </div>
     </div>
-      <div class="work work--pair">
+      <div class="work work--pair work--wrylo">
       <article class="card sxc" data-href="wrylo.html">
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -3656,26 +3668,25 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
   <section class="more grid rv" aria-labelledby="more-h">
     <h2 class="sec__k" id="more-h">More work</h2>
     <ul class="more__list">
-        <li><a class="more__row" href="fupay.html" data-transition data-peek="assets/img/fp-cover.webp">
-          <span class="more__name">Fupay</span>
+        <li><a class="more__row" href="fupay.html" data-transition>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay</span></span>
           <span class="more__about">A simpler sign-up for a buy now, pay later app.</span>
           <span class="more__res">+17.5% conversion</span>
           <span class="more__year">2021</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
-        <li><a class="more__row" href="sunday.html" data-transition data-peek="">
-          <span class="more__name">Sunday</span>
-          <span class="more__about">Live takings for restaurant teams.</span>
-          <span class="more__res">Coming soon</span>
-          <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="more__row" href="supermetrics-insights.html" data-transition data-peek="assets/img/qi-home.jpg">
-          <span class="more__name">Supermetrics</span>
+        <li><a class="more__row" href="supermetrics-insights.html" data-transition>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-home.jpg" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics</span></span>
           <span class="more__about">AI summaries of marketing data.</span>
           <span class="more__res">+14% retention</span>
           <span class="more__year">2023</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
+        <li><a class="more__row" href="sunday.html" data-transition>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><em>Coming soon</em></span></span><span class="more__nm">Sunday</span></span>
+          <span class="more__about">Live takings for restaurant teams.</span>
+          <span class="more__res">Coming soon</span>
+          <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
+        </a></li>
     </ul>
-    <div class="more__peek" aria-hidden="true"><img alt="" decoding="async"><span>Coming soon</span></div>
   </section>
 
 
@@ -4032,25 +4043,6 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
     const gio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-shown'); if (en.target.parentElement) en.target.parentElement.classList.add('is-shown'); gio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 
-    // More work: preview image follows the pointer while hovering a row
-    const peek = document.querySelector('.more__peek');
-    if (peek && window.matchMedia('(hover: hover)').matches) {
-      const img = peek.querySelector('img');
-      let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
-      const loop = () => { x += (tx - x) * 0.18; y += (ty - y) * 0.18; peek.style.setProperty('--px', x.toFixed(1) + 'px'); peek.style.setProperty('--py', y.toFixed(1) + 'px'); raf = (on || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) ? requestAnimationFrame(loop) : 0; };
-      document.querySelectorAll('.more__row').forEach((row) => {
-        if (row.dataset.peek) new Image().src = row.dataset.peek;
-        row.addEventListener('mouseenter', (e) => {
-          const src = row.dataset.peek || '';
-          if (src) img.setAttribute('src', src); else img.removeAttribute('src');
-          peek.classList.toggle('is-empty', !src);
-          if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
-          on = true; peek.classList.add('is-on'); if (!raf) raf = requestAnimationFrame(loop);
-        });
-        row.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
-        row.addEventListener('mouseleave', () => { on = false; peek.classList.remove('is-on'); });
-      });
-    }
     const rvs = [...document.querySelectorAll('.rv')];
     const rio = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-shown'); rio.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
     rvs.forEach((el) => rio ? rio.observe(el) : el.classList.add('is-shown'));
