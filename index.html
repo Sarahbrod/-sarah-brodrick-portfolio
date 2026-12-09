@@ -4397,6 +4397,36 @@ html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #E6E8E2; }
 html body .sky .hab { background: linear-gradient(180deg, #F8F8F8 0%, #FFFFFF 14%, #FFFFFF 100%) !important; padding-bottom: clamp(120px, 11vw, 160px) !important; }
 html body .sky .sbf { background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 4%, #F1F3F7 9%, #E3E8F0 15%, #CED6E5 22%, #B3C0D9 31%, #95A5CB 41%, #7788B8 52%, #5A6B9E 63%, #3F4E80 74%, #2A3562 84%, #1C2343 93%, #161A2E 100%) !important; margin-top: -1px !important; }
 html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 8%, #000 30%) !important; mask-image: linear-gradient(180deg, transparent 0%, transparent 8%, #000 30%) !important; }
+
+/* ===== Layout swap: Wrylo pairs with Supermetrics, Go1 runs full width ===== */
+html body .stage--grid .track > .work--wrylo { grid-column: auto !important; width: auto !important; }
+html body .work--wrylo .card { aspect-ratio: 4 / 3 !important; }
+html body .stage--grid .track > .work--full { grid-column: 1 / -1 !important; }
+html body .work--full .card { aspect-ratio: 12 / 5 !important; }
+html body .work--full .lg--g1 .bw { width: auto !important; height: 80% !important; aspect-ratio: 16 / 10; max-width: 86%; }
+html body .stage--grid .track .work--full .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 18, 12, 0.04), rgba(20, 18, 12, 0.12)), url("assets/img/go1-walk.jpg") 50% 42% / cover no-repeat, #D7D6D1; }
+/* Wrylo: phone only, centred, rising from the bottom */
+html body .lg--wr .wr-copy { display: none !important; }
+html body .lg--wr .wr-dev--hero { left: 50% !important; top: 12% !important; height: 150% !important; }
+@media (max-width: 760px) { html body .work--wrylo .card, html body .work--full .card { aspect-ratio: 4 / 5 !important; } html body .lg--wr .wr-dev--hero { top: 12% !important; height: 130% !important; } html body .work--full .lg--g1 .bw { height: auto !important; width: 86% !important; } }
+/* ===== More work hover: black, no glow, dot separator ===== */
+html body .more__dot { color: #9AA0B4; }
+@media (hover: hover) {
+  html body .more__row:hover .more__nm, html body .more__row:hover .more__ft, html body .more__row:hover .more__dot { color: #000000 !important; }
+  html body .more__row:hover .more__arrow { background: #000000 !important; color: #FFFFFF !important; box-shadow: none !important; }
+}
+/* ===== About darker, still fading into the footer ===== */
+html body .sky .hab { background: linear-gradient(180deg, #F8F8F8 0%, #E4E7ED 16%, #E4E7ED 100%) !important; }
+html body .sky .sbf { background: linear-gradient(180deg, #E4E7ED 0%, #DCE1E9 6%, #CED6E5 14%, #B3C0D9 25%, #95A5CB 37%, #7788B8 49%, #5A6B9E 61%, #3F4E80 73%, #2A3562 84%, #1C2343 93%, #161A2E 100%) !important; }
+
+@media (max-width: 760px) {
+  html body .more__row { grid-template-columns: minmax(0, 1fr) auto !important; column-gap: 16px !important; row-gap: 6px !important; }
+  html body .more__name { grid-column: 1 !important; grid-row: 1 !important; }
+  html body .more__arrow { grid-column: 2 !important; grid-row: 1 !important; width: 40px; height: 40px; }
+  html body .more__about { grid-column: 1 / -1 !important; grid-row: 2 !important; }
+  html body .more__res { grid-column: 1 / -1 !important; grid-row: 3 !important; text-align: left !important; }
+  html body .more__year { display: none !important; }
+}
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4447,27 +4477,6 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
         <p class="work__about">+22% ARR by moving the buying journey into the product.</p>
       </div>
     </div>
-      <div class="work work--pair">
-      <article class="card sxc" data-href="go1.html">
-        <div class="lg lg--g1" aria-hidden="true"><div class="bw"><div class="bw__bar"><span class="bw__dots"><i></i><i></i><i></i></span><span class="bw__url">go1.com/content/upload</span></div><div class="bw__view"><i class="bw__f bw__f--a"></i><i class="bw__f bw__f--b"></i><div class="up"><div class="up__head"><b>Upload content</b><span class="up__pill"><span class="up__prog"><span class="up__count"></span> of 24</span><span class="up__done"><i class="up__tick"></i>24 published</span></span></div><div class="up__slot"><div class="up__zone"><span class="up__zin"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5V3M4.8 6.2L8 3l3.2 3.2M3 10.5v2h10v-2" stroke="currentColor" stroke-width="1.3"/></svg><span>Drop your catalogue</span></span></div><div class="up__list"><div class="up__row up__row--1"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--2"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--3"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div></div><div class="up__file"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.1"/><path d="M9 1.5v3h3" stroke="currentColor" stroke-width="1.1"/></svg>catalogue.csv<svg class="up__cursor" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1l9.5 9.2H6.2L3.8 14.6 1 1z" fill="#111111" stroke="#FFFFFF" stroke-width="1"/></svg></div></div><div class="up__bar"><i></i></div></div></div></div></div>
-        <div class="g1-bg" aria-hidden="true"><i></i><i></i></div>
-        <div class="sx sx--g1" aria-hidden="true">
-  <div class="g3-up">
-    <span class="g3-files"><i></i><i></i><i class="g3-doc"><b>PDF</b></i></span>
-    <span class="g3-txt"><b>Onboarding 2025.pdf</b><span class="g3-bar"><i></i></span><small>Uploading · 72%</small></span>
-  </div>
-  <div class="g3-course">
-    <div class="g3-cover"><span class="g3-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12.4 8z" fill="currentColor"/></svg></span><span class="g3-tag">12 lessons</span></div>
-    <div class="g3-meta"><b>Onboarding 2025</b><span class="g3-pub"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>Published</span></div>
-  </div>
-</div>
-        <div class="card__head"><h2 class="card__title">Go1</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2023</span></div><p class="card__out">29% faster time to value</p>
-      </article>
-      <div class="work__cap">
-        <h3 class="work__title">Go1<span class="work__ship">Shipped</span></h3>
-        <p class="work__about">29% faster time to value with bulk uploading for content creators.</p>
-      </div>
-    </div>
       <div class="work work--pair work--wrylo">
       <article class="card sxc" data-href="wrylo.html">
         <div class="lg lg--wr" aria-hidden="true">
@@ -4497,6 +4506,27 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
         <p class="work__about">A reading tracker app, designed and built solo.</p>
       </div>
     </div>
+      <div class="work work--pair work--full">
+      <article class="card sxc" data-href="go1.html">
+        <div class="lg lg--g1" aria-hidden="true"><div class="bw"><div class="bw__bar"><span class="bw__dots"><i></i><i></i><i></i></span><span class="bw__url">go1.com/content/upload</span></div><div class="bw__view"><i class="bw__f bw__f--a"></i><i class="bw__f bw__f--b"></i><div class="up"><div class="up__head"><b>Upload content</b><span class="up__pill"><span class="up__prog"><span class="up__count"></span> of 24</span><span class="up__done"><i class="up__tick"></i>24 published</span></span></div><div class="up__slot"><div class="up__zone"><span class="up__zin"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5V3M4.8 6.2L8 3l3.2 3.2M3 10.5v2h10v-2" stroke="currentColor" stroke-width="1.3"/></svg><span>Drop your catalogue</span></span></div><div class="up__list"><div class="up__row up__row--1"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--2"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--3"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div></div><div class="up__file"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.1"/><path d="M9 1.5v3h3" stroke="currentColor" stroke-width="1.1"/></svg>catalogue.csv<svg class="up__cursor" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1l9.5 9.2H6.2L3.8 14.6 1 1z" fill="#111111" stroke="#FFFFFF" stroke-width="1"/></svg></div></div><div class="up__bar"><i></i></div></div></div></div></div>
+        <div class="g1-bg" aria-hidden="true"><i></i><i></i></div>
+        <div class="sx sx--g1" aria-hidden="true">
+  <div class="g3-up">
+    <span class="g3-files"><i></i><i></i><i class="g3-doc"><b>PDF</b></i></span>
+    <span class="g3-txt"><b>Onboarding 2025.pdf</b><span class="g3-bar"><i></i></span><small>Uploading · 72%</small></span>
+  </div>
+  <div class="g3-course">
+    <div class="g3-cover"><span class="g3-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12.4 8z" fill="currentColor"/></svg></span><span class="g3-tag">12 lessons</span></div>
+    <div class="g3-meta"><b>Onboarding 2025</b><span class="g3-pub"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>Published</span></div>
+  </div>
+</div>
+        <div class="card__head"><h2 class="card__title">Go1</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2023</span></div><p class="card__out">29% faster time to value</p>
+      </article>
+      <div class="work__cap">
+        <h3 class="work__title">Go1<span class="work__ship">Shipped</span></h3>
+        <p class="work__about">29% faster time to value with bulk uploading for content creators.</p>
+      </div>
+    </div>
     </div>
     <div class="modes fade" style="--d:.7" role="group" aria-label="Carousel shape">
       <button class="mode" type="button" data-mode="ring" aria-pressed="true" aria-label="Ring"><svg viewBox="0 0 100 100" width="24" height="24" fill="currentColor" aria-hidden="true"><g> <path d="m53.215 73.797c-0.60938 2.2656 1.1328 3.8477 2.4453 5.4258 1.8633 2.2422 5.5078 0.73438 5.2422-2.168l-1.0039-11.086c-0.17188-1.9062 0.51562-3.793 1.8711-5.1406l4.1914-4.168c2.3086-2.2969 1.2617-6.2344-1.8867-7.0781-2.2539-0.60156-4.5703 0.73438-5.1719 2.9883l-1.8203 6.7891c-0.88281 3.293-2.418 6.1523-4.6094 8.5859-0.89844 0.99609-1.7539 1.7305-2.5703 2.2031-1.9492 1.168-2.4258-0.20313-4.2656-0.69922-1.3867-0.37109-2.957-0.054688-4.7109 0.94922-0.39062 0.22266-0.78906 0.48828-1.1953 0.79687-1.0938 0.82813-3.0781-0.22656-2.7227-1.5508 0.60547-2.2695-1.1328-3.8516-2.4453-5.4297-1.8672-2.2422-5.5078-0.73438-5.2461 2.168l1.0078 11.086c0.17188 1.9062-0.51562 3.793-1.8711 5.1406l-4.1914 4.168c-2.3125 2.2969-1.2617 6.2344 1.8828 7.0781 2.2539 0.60156 4.5703-0.73438 5.1758-2.9883l1.8203-6.7891c0.87891-3.2891 2.418-6.1523 4.6094-8.582 0.89844-0.99609 1.7539-1.7344 2.5703-2.207 1.9492-1.168 2.4258 0.20703 4.2656 0.69922 1.3867 0.37109 2.957 0.054688 4.7109-0.94922 0.39062-0.22266 0.78906-0.48828 1.1953-0.79687 1.0938-0.82422 3.0781 0.22656 2.7227 1.5547z"/> <path d="m64.855 30.355c-0.60938 2.2695 1.1328 3.8516 2.4453 5.4297 1.8633 2.2422 5.5078 0.73438 5.2422-2.168l-1.0039-11.086c-0.17187-1.9062 0.51172-3.793 1.8711-5.1406l4.1914-4.168c2.3086-2.2969 1.2617-6.2344-1.8867-7.0781-2.2539-0.60156-4.5703 0.73438-5.1758 2.9883l-1.8164 6.7891c-0.88281 3.2891-2.418 6.1523-4.6133 8.582-0.89844 0.99609-1.7539 1.7344-2.5664 2.207-1.9492 1.168-2.4258-0.20703-4.2695-0.69922-1.3828-0.37109-2.9531-0.054688-4.707 0.94922-0.39453 0.22266-0.79297 0.48828-1.1953 0.79687-1.0938 0.82422-3.0781-0.22656-2.7227-1.5547 0.60547-2.2656-1.1367-3.8477-2.4492-5.4258-1.8633-2.2422-5.5039-0.73438-5.2422 2.168l1.0039 11.086c0.17578 1.9062-0.51172 3.793-1.8711 5.1406l-4.1914 4.168c-2.3086 2.2969-1.2578 6.2344 1.8867 7.0781 2.2539 0.60156 4.5703-0.73438 5.1758-2.9883l1.8164-6.7891c0.88281-3.293 2.4219-6.1523 4.6133-8.5859 0.89844-0.99609 1.7539-1.7305 2.5664-2.2031 1.9492-1.168 2.4258 0.20313 4.2695 0.69922 1.3867 0.37109 2.9531 0.054688 4.707-0.94922 0.39453-0.22266 0.79297-0.48828 1.1992-0.79687 1.0938-0.82813 3.0742 0.22656 2.7227 1.5508z"/> <path d="m26.203 52.82c-2.2656-0.60547-3.8477 1.1367-5.4258 2.4492-2.2422 1.8633-0.73438 5.5039 2.168 5.2422l11.086-1.0039c1.9062-0.17578 3.793 0.51172 5.1406 1.8672l4.168 4.1914c2.2969 2.3125 6.2344 1.2617 7.0781-1.8828 0.60156-2.2539-0.73438-4.5703-2.9883-5.1758l-6.7891-1.8164c-3.293-0.88281-6.1523-2.4219-8.5859-4.6133-0.99609-0.89844-1.7305-1.7539-2.2031-2.5664-1.168-1.9531 0.20313-2.4258 0.69922-4.2695 0.37109-1.3867 0.054688-2.957-0.94922-4.7109-0.22266-0.39062-0.48828-0.78906-0.79687-1.1953-0.82813-1.0938 0.22656-3.0781 1.5508-2.7227 2.2695 0.60938 3.8516-1.1328 5.4297-2.4453 2.2422-1.8633 0.73438-5.5078-2.168-5.2422l-11.086 1.0039c-1.9062 0.17187-3.793-0.51172-5.1406-1.8711l-4.168-4.1914c-2.2969-2.3086-6.2344-1.2617-7.0781 1.8867-0.60156 2.2539 0.73438 4.5703 2.9883 5.1719l6.7891 1.8203c3.2891 0.88281 6.1523 2.418 8.582 4.6133 0.99609 0.89453 1.7344 1.7539 2.207 2.5664 1.168 1.9492-0.20703 2.4258-0.69922 4.2656-0.37109 1.3867-0.054688 2.957 0.94922 4.7109 0.22266 0.39453 0.48828 0.79297 0.79687 1.1953 0.82422 1.0938-0.22656 3.0781-1.5547 2.7227z"/> <path d="m69.645 64.461c-2.2695-0.60938-3.8516 1.1328-5.4297 2.4453-2.2422 1.8633-0.73438 5.5078 2.168 5.2422l11.086-1.0039c1.9062-0.17188 3.793 0.51172 5.1406 1.8711l4.168 4.1914c2.2969 2.3086 6.2344 1.2617 7.0781-1.8867 0.60156-2.2539-0.73438-4.5703-2.9883-5.1719l-6.7891-1.8203c-3.2891-0.88281-6.1523-2.418-8.582-4.6094-0.99609-0.89844-1.7344-1.7539-2.207-2.5703-1.168-1.9492 0.20703-2.4258 0.69922-4.2656 0.37109-1.3867 0.054688-2.957-0.94922-4.7109-0.22266-0.39062-0.48828-0.78906-0.79687-1.1953-0.82422-1.0938 0.22656-3.0781 1.5547-2.7227 2.2656 0.60547 3.8477-1.1328 5.4258-2.4453 2.2422-1.8672 0.73438-5.5078-2.168-5.2461l-11.086 1.0078c-1.9062 0.17188-3.793-0.51562-5.1406-1.8711l-4.168-4.1914c-2.2969-2.3125-6.2344-1.2617-7.0781 1.8828-0.60156 2.2539 0.73438 4.5703 2.9883 5.1758l6.7891 1.8203c3.293 0.87891 6.1523 2.418 8.5859 4.6094 0.99609 0.89844 1.7305 1.7539 2.2031 2.5664 1.168 1.9531-0.20313 2.4297-0.69922 4.2695-0.37109 1.3867-0.054688 2.957 0.94922 4.7109 0.22266 0.39062 0.48828 0.78906 0.79687 1.1953 0.82813 1.0938-0.22656 3.0781-1.5508 2.7227z"/> </g></svg></button>
@@ -4510,19 +4540,19 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
     <h2 class="sec__k" id="more-h">More work</h2>
     <ul class="more__list">
         <li><a class="more__row more__row--fp" href="fupay.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay <span class="more__ft">Buy now, pay later sign-up</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">Buy now, pay later sign-up</span></span></span>
           <span class="more__about">Fewer steps and less drop-off in mobile onboarding.</span>
           <span class="more__res">+17.5% conversion</span>
           <span class="more__year">2021</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--qi" href="supermetrics-insights.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics <span class="more__ft">AI insights for marketing data</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">AI insights for marketing data</span></span></span>
           <span class="more__about">Plain-language summaries of complex marketing reports.</span>
           <span class="more__res">+14% retention</span>
           <span class="more__year">2023</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--su" href="sunday.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm">Sunday <span class="more__ft">Live takings for restaurants</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm">Sunday<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">Live takings for restaurants</span></span></span>
           <span class="more__about">A live view of the day&rsquo;s revenue for restaurant teams.</span>
           <span class="more__res">Coming soon</span>
           <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
@@ -4535,19 +4565,15 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
     <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open" href="playground.html">See more <span aria-hidden="true">&rarr;</span></a></div>
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
         <div aria-hidden="true" class="play__prev pg pg--dots"><div class="pg-dots"><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.36s"></i><i style="--d:0.24s"></i><i style="--d:0.12s"></i><i style="--d:0.00s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i></div></div>
-        <p class="play__t">Dot field loader</p>
       </div>
       <div class="play__tile rv" style="--ar:318/260; --rd:0.08s">
         <div aria-hidden="true" class="play__prev pg pg--echo"><span class="pg-echo__hint">Move your cursor</span><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i></div>
-        <p class="play__t">Cursor echo</p>
       </div>
       <div class="play__tile rv" style="--ar:318/340; --rd:0.16s">
         <div aria-hidden="true" class="play__prev pg pg--flow"><canvas></canvas><span class="pg-hint">Move to stir</span></div>
-        <p class="play__t">Flow field</p>
       </div>
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
         <div aria-hidden="true" class="play__prev pg pg--needle"><canvas></canvas><span class="pg-hint">Move to steer</span></div>
-        <p class="play__t">Magnetic field</p>
       </div>
   </section>
 
