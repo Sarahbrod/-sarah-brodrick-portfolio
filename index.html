@@ -3917,10 +3917,10 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 .hab__photo::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.18; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* ===== Top three cards share one dusk ground; only the glow position changes ===== */
-.stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 15% 100%, rgba(184, 196, 220, 0.55) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 42%, #4E5F8F 82%, #6F80AE 100%); }
-.stage--grid .track .card[data-href="go1.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 85% 100%, rgba(184, 196, 220, 0.55) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 42%, #4E5F8F 82%, #6F80AE 100%); }
-.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(45% 70% at 50% 105%, rgba(184, 196, 220, 0.5) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 42%, #4E5F8F 82%, #6F80AE 100%); }
+/* ===== Top three cards: one family, three distinct grounds ===== */
+.stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 15% 100%, rgba(184, 196, 220, 0.5) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 45%, #4E5F8F 100%); }
+.stage--grid .track .card[data-href="go1.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(60% 70% at 85% 0%, rgba(255, 250, 240, 0.8) 0%, rgba(255, 250, 240, 0) 70%), linear-gradient(180deg, #EFE4CF 0%, #E2D2B6 55%, #CDB894 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(50% 80% at 78% 110%, rgba(243, 230, 201, 0.75) 0%, rgba(243, 230, 201, 0) 70%), linear-gradient(160deg, #E4E9F2 0%, #C8D3E3 45%, #9FAED0 100%); }
 html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { color: rgba(255, 255, 255, 0.92) !important; }
 /* ===== Go1: uploader inside a browser window, like Supermetrics ===== */
 .lg--g1 { font-size: inherit !important; }
@@ -3948,7 +3948,7 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
 /* ===== Hero, version 1: top bar, then a centred statement ===== */
 html body header.nav.nav--v1 { display: block !important; padding: calc(28px + env(safe-area-inset-top, 0px)) var(--gutter, 48px) clamp(72px, 7.2vw, 104px) !important; }
 html body header.nav.nav--v1 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: #1A1E2E !important; }
+html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: #5A6380 !important; }
 html body header.nav.nav--v1 nav { margin: 0 !important; }
 html body header.nav.nav--v1 .links { justify-content: flex-end !important; flex-wrap: nowrap !important; column-gap: 28px !important; font-size: 15px !important; white-space: nowrap; }
 html body header.nav.nav--v1 .links li + li::before { display: none !important; }
@@ -3963,6 +3963,24 @@ html body header.nav.nav--v1 .hero__intro { margin: 0; max-width: 30em; font-siz
   html body header.nav.nav--v1 .hero { padding-top: 56px; gap: 16px; }
   html body header.nav.nav--v1 .hero__tag br { display: none; }
 }
+
+/* Wrylo on a light ground: ink text */
+html body .lg--wr { color: #1A1E2E !important; }
+html body .lg--wr .wr-tag { top: 9%; color: #1A1E2E; }
+html body .lg--wr .wr-meta { color: rgba(26, 30, 46, 0.62); }
+/* Wrylo: realistic iPhones, titanium rim, black bezel, Dynamic Island, side buttons */
+html body .wr-dev { padding: 0.3em; border-radius: 2.7em; overflow: visible; background: linear-gradient(135deg, #C9CDD6 0%, #6C717E 18%, #2E323B 46%, #555A66 74%, #D3D7DF 100%);
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.55), inset 0 0 0 0.2em rgba(0, 0, 0, 0.35), 0 3.2em 5em -2em rgba(22, 26, 46, 0.6), 0 1em 1.6em -0.8em rgba(22, 26, 46, 0.4); }
+html body .wr-dev img { border: 0.42em solid #050608; border-radius: 2.4em; box-sizing: border-box; background: #FFFFFF; padding-top: 13%; object-position: top; }
+html body .wr-dev::before { content: ""; position: absolute; z-index: 2; left: 50%; top: calc(0.3em + 0.42em + 1.4%); width: 28%; height: 2.7%; transform: translateX(-50%); border-radius: 99px; background: #050608; box-shadow: inset -0.5em 0 0 -0.32em rgba(40, 52, 90, 0.9); }
+html body .wr-dev::after { content: ""; position: absolute; z-index: -1; left: -0.16em; top: 18%; width: 0.2em; height: 5%; border-radius: 0.2em 0 0 0.2em; background: #6C717E;
+  box-shadow: 0 2.8em 0 #6C717E, 0 5.4em 0 #6C717E; }
+html body .wr-dev > span, html body .wr-dev img { position: relative; }
+
+/* Tighter gap between About and the Playground */
+html body .sky { margin-top: clamp(64px, 6.667vw, 96px) !important; }
+html body .sky .play { padding-top: clamp(80px, 7.5vw, 108px) !important; }
+@media (max-width: 760px) { html body .sky { margin-top: 56px !important; } html body .sky .play { padding-top: 64px !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4037,7 +4055,6 @@ html body header.nav.nav--v1 .hero__intro { margin: 0; max-width: 30em; font-siz
       <div class="work work--pair work--wrylo">
       <article class="card sxc" data-href="wrylo.html">
         <div class="lg lg--wr" aria-hidden="true">
-          <div class="wr-brand"><span class="wr-brand__icon">W</span><span class="wr-brand__name">Wrylo</span></div>
           <p class="wr-tag">Your reading life,<br>beautifully organised.</p>
           <div class="wr-trio"><span class="wr-dev wr-dev--l"><img src="assets/img/wr-library.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--c"><img src="assets/img/wr-home.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--r"><img src="assets/img/wr-discover.jpg" alt="" decoding="async"></span></div>
           <p class="wr-meta">iOS &middot; Designed and built solo</p>
