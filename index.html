@@ -3894,9 +3894,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 .pg--echo i { position: absolute; left: 0; top: 0; width: calc(16cqw - var(--k) * 1.1cqw); aspect-ratio: 1; margin: calc((16cqw - var(--k) * 1.1cqw) / -2) 0 0 calc((16cqw - var(--k) * 1.1cqw) / -2); border-radius: 50%; background: rgba(34, 41, 74, calc(0.9 - var(--k) * 0.08)); mix-blend-mode: multiply; will-change: transform; }
 .pg--echo i:first-child + i { background: #22294A; }
 .pg-echo__hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; color: #4F5A7C; opacity: 0.8; }
-.pg--cyl { background: linear-gradient(180deg, #F1ECDF 0%, #C8D3E3 100%) !important; display: grid; place-items: center; perspective: 220cqw; }
   background: linear-gradient(170deg, hsl(calc(222 + var(--i) * 6) 45% calc(30% + var(--i) * 4%)) 0%, hsl(calc(225 + var(--i) * 4) 40% calc(62% + var(--i) * 2%)) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
-.pg--glass { background: #1A1F36 !important; }
 .pg-blob { position: absolute; border-radius: 50%; filter: blur(18px); animation: pg-blob 9s ease-in-out infinite alternate; }
 .pg-blob--a { width: 60%; aspect-ratio: 1; left: -10%; top: 10%; background: #6F80AE; }
 .pg-blob--b { width: 50%; aspect-ratio: 1; right: -8%; top: -6%; background: #F3E6C9; animation-duration: 12s; }
@@ -3905,44 +3903,16 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 @media (prefers-reduced-motion: reduce) { .pg *, .pg { animation: none !important; } }
 
 /* ===== Playground: cylinder carousel (drag with momentum) ===== */
-.pg--cyl { background: radial-gradient(80% 60% at 50% 0%, #2E3A66 0%, #161A2E 75%) !important; display: grid; place-items: center; perspective: 180cqw; cursor: grab; touch-action: pan-y; user-select: none; }
-.pg--cyl.is-drag { cursor: grabbing; }
-.pg-cyl { position: relative; width: 22cqw; height: 48cqw; transform-style: preserve-3d; transform: translateY(-4%) rotateX(-6deg); }
-.pg-cyl__ring { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--a, 0deg)); }
-.pg-cyl__p { position: absolute; inset: 0; border-radius: 2.6cqw; overflow: hidden; transform: rotateY(calc(var(--i) * 36deg)) translateZ(36cqw); backface-visibility: hidden; background: #FFFFFF;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 3cqw 6cqw -2cqw rgba(0, 0, 0, 0.6); -webkit-box-reflect: below 2cqw linear-gradient(transparent 62%, rgba(255, 255, 255, 0.22)); }
-.pg-cyl__p img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; pointer-events: none; }
-.pg-cyl__p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 14, 34, var(--sh, 0)), rgba(10, 14, 34, calc(var(--sh, 0) * 0.4))); pointer-events: none; }
 .pg-hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.6); pointer-events: none; transition: opacity 0.4s; }
 .pg.is-used .pg-hint { opacity: 0; }
 /* ===== Playground: glass cards, light refracts toward the pointer ===== */
-.pg--glass { cursor: crosshair; }
-.pg-gs { position: absolute; inset: 0; perspective: 160cqw; transform-style: preserve-3d; }
-.pg-gc { position: absolute; left: 50%; top: 50%; display: grid; border-radius: 5cqw; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size: 4cqw;
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.07));
   -webkit-backdrop-filter: blur(16px) saturate(190%); backdrop-filter: blur(16px) saturate(190%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 4cqw 8cqw -3cqw rgba(4, 6, 18, 0.55);
   transform: translate(-50%, -50%) translate3d(calc(var(--ox) + var(--px, 0) * var(--z) * 1.6cqw), calc(var(--oy) + var(--py, 0) * var(--z) * 1.6cqw), calc(var(--z) * 4cqw)) rotateX(calc(var(--py, 0) * -10deg)) rotateY(calc(var(--px, 0) * 12deg)) rotate(var(--rot));
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden; }
-.pg-gc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(60% 60% at calc(50% + var(--px, 0) * 60%) calc(30% + var(--py, 0) * 60%), rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 60%); mix-blend-mode: soft-light; }
-.pg-gc small { font-size: 0.72em; opacity: 0.78; } .pg-gc b { font-weight: 600; letter-spacing: -0.02em; }
-.pg-gc--1 { --ox: -8cqw; --oy: -20cqw; --rot: -6deg; width: 62%; padding: 4cqw; gap: 3cqw; }
-.pg-gc__row { display: flex; align-items: center; gap: 3cqw; } .pg-gc__row > span { display: grid; }
-.pg-gc__av { width: 10cqw; height: 10cqw; border-radius: 2.6cqw; background: linear-gradient(140deg, #F3E6C9, #8E9DC4); flex: none; }
-.pg-gc__bar { display: block; height: 1.2cqw; border-radius: 9px; background: rgba(255, 255, 255, 0.25); } .pg-gc__bar i { display: block; width: 58%; height: 100%; border-radius: inherit; background: #FFFFFF; }
-.pg-gc--2 { --ox: 22cqw; --oy: -1cqw; --rot: 5deg; width: 40%; padding: 4cqw; gap: 1.5cqw; }
-.pg-gc--2 b { font-size: 2em; line-height: 1; } .pg-gc--2 sup { font-size: 0.35em; font-weight: 500; margin-left: 0.2em; vertical-align: 1.2em; }
-.pg-gc__tog { position: absolute; right: 4cqw; top: 4cqw; width: 9cqw; height: 5.2cqw; border-radius: 9px; background: #7FD3A4; } .pg-gc__tog i { position: absolute; right: 0.6cqw; top: 0.6cqw; width: 4cqw; height: 4cqw; border-radius: 50%; background: #FFFFFF; }
-.pg-gc--3 { --ox: -14cqw; --oy: 21cqw; --rot: -2deg; width: 50%; padding: 4cqw; gap: 0.5cqw; }
-.pg-gc--3 b { font-size: 2.6em; line-height: 1; font-weight: 300; } .pg-gc__wx { font-size: 0.78em; opacity: 0.85; }
-.pg--glass:not(.is-used) .pg-gc { animation: pg-float 6s ease-in-out infinite alternate; }
-.pg--glass:not(.is-used) .pg-gc--2 { animation-delay: -2s; } .pg--glass:not(.is-used) .pg-gc--3 { animation-delay: -4s; }
-@keyframes pg-float { 0% { --px: -0.35; --py: -0.2; } 100% { --px: 0.35; --py: 0.25; } }
-@property --px { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --py { syntax: "<number>"; inherits: true; initial-value: 0; }
-.pg-hint--l { color: rgba(255, 255, 255, 0.7); }
-@media (prefers-reduced-motion: reduce) { .pg-gc { transition: none; } }
 
 /* Shipped marker beside the project name */
 .work__title .work__ship { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; font-size: 13px; color: #6A7088; vertical-align: 1px; }
@@ -3977,6 +3947,12 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
 .lg--g1 .up__spin { border-color: rgba(221, 227, 236, 0.25) !important; border-top-color: #EEF1F7 !important; }
 .lg--g1 .up__ok, .lg--g1 .up__tick { --olive: #F3E6C9; }
 .lg--g1 .up { --olive: #F3E6C9; }
+
+/* ===== Playground: flow field and elastic strings (canvas) ===== */
+.pg--flow { background: #121629 !important; cursor: crosshair; }
+.pg--harp { background: linear-gradient(170deg, #FFFFFF 0%, #EEF1F7 100%) !important; cursor: pointer; touch-action: pan-y; }
+.pg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pg-hint--d { color: #6A7088; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4128,20 +4104,14 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
         <p class="play__m">Interaction &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/340; --rd:0.16s">
-        <div aria-hidden="true" class="play__prev pg pg--cyl"><div class="pg-cyl"><div class="pg-cyl__ring"><span class="pg-cyl__p" style="--i:0"><img src="assets/img/wr-home.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:1"><img src="assets/img/qi-home.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:2"><img src="assets/img/wr-discover.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:3"><img src="assets/img/qi-builder.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:4"><img src="assets/img/wr-library.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:5"><img src="assets/img/qi-selected.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:6"><img src="assets/img/qi-templates.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:7"><img src="assets/img/wr-home.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:8"><img src="assets/img/qi-home.jpg" alt="" draggable="false" decoding="async"></span><span class="pg-cyl__p" style="--i:9"><img src="assets/img/wr-discover.jpg" alt="" draggable="false" decoding="async"></span></div></div><span class="pg-hint">Drag to spin</span></div>
-        <p class="play__t">Cylinder carousel</p>
-        <p class="play__m">Prototype &middot; 2026</p>
+        <div aria-hidden="true" class="play__prev pg pg--flow"><canvas></canvas><span class="pg-hint">Move to stir</span></div>
+        <p class="play__t">Flow field</p>
+        <p class="play__m">Generative &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
-        <div aria-hidden="true" class="play__prev pg pg--glass"><i class="pg-blob pg-blob--a"></i><i class="pg-blob pg-blob--b"></i><i class="pg-blob pg-blob--c"></i>
-          <div class="pg-gs">
-            <span class="pg-gc pg-gc--1" style="--z:1"><span class="pg-gc__row"><i class="pg-gc__av"></i><span><b>Now playing</b><small>Ambient Works</small></span></span><span class="pg-gc__bar"><i></i></span></span>
-            <span class="pg-gc pg-gc--2" style="--z:2"><small>Focus</small><span class="pg-gc__tog"><i></i></span><b>42<sup>min</sup></b></span>
-            <span class="pg-gc pg-gc--3" style="--z:3"><small>London</small><b>18&deg;</b><span class="pg-gc__wx">Clear skies</span></span>
-          </div>
-          <span class="pg-hint pg-hint--l">Move to refract</span></div>
-        <p class="play__t">Glass cards</p>
-        <p class="play__m">Visual &middot; 2025</p>
+        <div aria-hidden="true" class="play__prev pg pg--harp"><canvas></canvas><span class="pg-hint pg-hint--d">Pluck the strings</span></div>
+        <p class="play__t">Elastic strings</p>
+        <p class="play__m">Interaction &middot; 2026</p>
       </div>
   </section>
 
@@ -4502,29 +4472,58 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
     })();
 
 
-    // Playground: cylinder carousel, auto-turns, drag to spin with momentum, faces shade as they turn away
-    document.querySelectorAll('.pg--cyl').forEach((el) => {
-      const ring = el.querySelector('.pg-cyl__ring'); const ps = [...el.querySelectorAll('.pg-cyl__p')]; const step = 360 / ps.length;
-      let a = 0, v = reduceMotion ? 0 : -0.12, drag = false, lx = 0, vis = false, idle = 0;
-      const shade = () => ps.forEach((p, i) => { const d = (((i * step + a) % 360) + 360) % 360; const f = Math.min(d, 360 - d) / 180; p.style.setProperty('--sh', (f * 0.85).toFixed(3)); });
-      const draw = () => { ring.style.setProperty('--a', a.toFixed(2) + 'deg'); shade(); };
-      const tick = () => {
-        if (!vis) return;
-        if (!drag) { const target = reduceMotion ? 0 : -0.12; if (performance.now() - idle > 1200) v += (target - v) * 0.02; else v *= 0.95; a += v; }
-        draw(); requestAnimationFrame(tick);
-      };
-      el.addEventListener('pointerdown', (e) => { drag = true; lx = e.clientX; v = 0; el.classList.add('is-drag', 'is-used'); el.setPointerCapture(e.pointerId); });
-      el.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; const d = dx * 0.35; a += d; v = d; });
-      const up = () => { if (!drag) return; drag = false; idle = performance.now(); el.classList.remove('is-drag'); };
-      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      draw();
-      new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) requestAnimationFrame(tick); })).observe(el);
+
+    // Playground canvases: sized to the tile, only animate while visible
+    const pgCanvas = (el, draw, setup) => {
+      const cv = el.querySelector('canvas'); const ctx = cv.getContext('2d'); let w = 0, h = 0, vis = false, dpr = 1;
+      const st = { mx: -1, my: -1, used: false };
+      const size = () => { const r = el.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); setup && setup(ctx, w, h, st); };
+      const loop = (t) => { if (!vis) return; draw(ctx, w, h, st, t); requestAnimationFrame(loop); };
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); st.mx = e.clientX - r.left; st.my = e.clientY - r.top; if (!st.used) { st.used = true; el.classList.add('is-used'); } });
+      el.addEventListener('pointerleave', () => { st.mx = -1; st.my = -1; });
+      new ResizeObserver(size).observe(el); size();
+      new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting && !reduceMotion; if (vis && !was) requestAnimationFrame(loop); if (reduceMotion && en.isIntersecting) { for (let i = 0; i < 160; i++) draw(ctx, w, h, st, i * 16); } })).observe(el);
+    };
+    // Flow field: particles follow a slowly shifting current; the pointer stirs a vortex
+    document.querySelectorAll('.pg--flow').forEach((el) => {
+      const cols = ['#4E5F8F', '#6F80AE', '#8E9DC4', '#B8C4DC', '#DDE3EC', '#F3E6C9'];
+      let ps = [];
+      const seed = (w, h) => ({ x: Math.random() * w, y: Math.random() * h, c: cols[(Math.random() * cols.length) | 0], life: 60 + Math.random() * 160 });
+      pgCanvas(el, (ctx, w, h, st, t) => {
+        ctx.fillStyle = 'rgba(18, 22, 41, 0.07)'; ctx.fillRect(0, 0, w, h);
+        const k = 0.0042, z = t * 0.00012;
+        ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+        for (const p of ps) {
+          let a = Math.sin(p.x * k + z) * 2.1 + Math.cos(p.y * k * 1.3 - z * 1.4) * 2.1;
+          let vx = Math.cos(a) * 1.3, vy = Math.sin(a) * 1.3;
+          if (st.mx >= 0) { const dx = p.x - st.mx, dy = p.y - st.my, d2 = dx * dx + dy * dy, f = Math.exp(-d2 / (w * w * 0.03)) * 4; vx += -dy / Math.sqrt(d2 + 1) * f; vy += dx / Math.sqrt(d2 + 1) * f; }
+          ctx.strokeStyle = p.c; ctx.beginPath(); ctx.moveTo(p.x, p.y); p.x += vx; p.y += vy; ctx.lineTo(p.x, p.y); ctx.stroke();
+          if (--p.life < 0 || p.x < -5 || p.x > w + 5 || p.y < -5 || p.y > h + 5) Object.assign(p, seed(w, h));
+        }
+      }, (ctx, w, h) => { ctx.fillStyle = '#121629'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
     });
-    // Playground: glass cards, each layer tilts and shifts with the pointer at its own depth
-    document.querySelectorAll('.pg--glass').forEach((el) => {
-      const set = (x, y) => { el.style.setProperty('--px', x.toFixed(3)); el.style.setProperty('--py', y.toFixed(3)); };
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.classList.add('is-used'); set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5); });
-      el.addEventListener('pointerleave', () => { set(0, 0); el.classList.remove('is-used'); });
+    // Elastic strings: crossing a string plucks it; each one rings out on a damped spring
+    document.querySelectorAll('.pg--harp').forEach((el) => {
+      const N = 11, SEG = 40; let strs = [], px = -1, py = -1, idle = 0;
+      const pluck = (s, x, amp) => { s.v.forEach((_, j) => { const u = j / SEG, c = x; s.v[j] += amp * Math.exp(-Math.pow((u - c) * 6, 2)); }); };
+      pgCanvas(el, (ctx, w, h, st, t) => {
+        ctx.clearRect(0, 0, w, h);
+        const gap = h / (N + 1);
+        if (st.mx >= 0 && px >= 0) strs.forEach((s, i) => { const y = gap * (i + 1); if ((py - y) * (st.my - y) < 0) pluck(s, st.mx / w, Math.max(-9, Math.min(9, (st.my - py) * 1.6))); });
+        if (st.mx < 0 && t - idle > 2200) { idle = t; const s = strs[(Math.random() * N) | 0]; s && pluck(s, 0.2 + Math.random() * 0.6, 14 * (Math.random() > 0.5 ? 1 : -1)); }
+        px = st.mx; py = st.my;
+        strs.forEach((s, i) => {
+          const y0 = gap * (i + 1);
+          for (let j = 1; j < SEG; j++) { const acc = (s.y[j - 1] + s.y[j + 1] - 2 * s.y[j]) * 0.45 - s.y[j] * 0.004; s.v[j] = (s.v[j] + acc) * 0.985; }
+          for (let j = 1; j < SEG; j++) s.y[j] += s.v[j];
+          const e = s.y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+          const a = Math.min(1, e / 10);
+          ctx.strokeStyle = `rgb(${Math.round(34 + a * 44)}, ${Math.round(41 + a * 54)}, ${Math.round(74 + a * 69)})`; ctx.lineWidth = 1.2 + a * 0.8;
+          ctx.beginPath(); ctx.moveTo(0, y0);
+          for (let j = 1; j <= SEG; j++) { const xa = (j - 0.5) / SEG * w, xb = j / SEG * w; ctx.quadraticCurveTo((j - 1) / SEG * w, y0 + s.y[j - 1], xa, y0 + (s.y[j - 1] + s.y[j]) / 2); }
+          ctx.lineTo(w, y0); ctx.stroke();
+        });
+      }, () => { strs = Array.from({ length: N }, () => ({ y: new Float32Array(SEG + 1), v: new Float32Array(SEG + 1) })); });
     });
     // Playground: cursor echo, a trail of circles that follows the pointer (and drifts on its own when idle)
     document.querySelectorAll('.pg--echo').forEach((el) => {
