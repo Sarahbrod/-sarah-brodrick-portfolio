@@ -4539,6 +4539,13 @@ html body .more__row { min-height: 128px !important; padding: 32px 0 !important;
 @media (max-width: 760px) { html body .more__row { min-height: 0 !important; padding: 24px 0 !important; } }
 /* Wider side margins */
 :root { --margin: clamp(24px, 8.333vw, 120px) !important; }
+
+/* Playground: six tiles, three per row, one shape */
+html body .play__tile { grid-column: span 4 !important; --ar: 4 / 3 !important; }
+@media (max-width: 760px) { html body .play__tile { grid-column: span 2 !important; --ar: 1 / 1 !important; } }
+html body .pg--ripple, html body .pg--type { background: #FFFFFF !important; cursor: crosshair; }
+/* Sunday: warm coral instead of navy */
+html body .more__row--su .more__img { background: radial-gradient(70% 60% at 85% 0%, #FFC2A1 0%, transparent 70%), linear-gradient(180deg, #E0563B, #F08A5D) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4686,6 +4693,12 @@ html body .more__row { min-height: 128px !important; padding: 32px 0 !important;
       </div>
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
         <div aria-hidden="true" class="play__prev pg pg--needle"><canvas></canvas><span class="pg-hint">Move to steer</span></div>
+      </div>
+      <div class="play__tile rv" style="--ar:318/300; --rd:0.32s">
+        <div aria-hidden="true" class="play__prev pg pg--ripple"><canvas></canvas><span class="pg-hint">Move to ripple</span></div>
+      </div>
+      <div class="play__tile rv" style="--ar:318/300; --rd:0.40s">
+        <div aria-hidden="true" class="play__prev pg pg--type"><canvas></canvas><span class="pg-hint">Move to scatter</span></div>
       </div>
   </section>
 
@@ -5144,6 +5157,42 @@ html body .more__row { min-height: 128px !important; padding: 32px 0 !important;
         }
       }, (ctx, w, h) => { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
     });
+
+    const PG2 = {
+      rippleInit(w, h) { const g = Math.max(16, w / 15); const cells = []; for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) cells.push({ x, y }); return { g, cells, rings: [], last: -9e9, px: -1, py: -1 }; },
+      ripple(ctx, w, h, s, t, mx, my) {
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+        let tx = mx, ty = my; if (tx < 0) { tx = w / 2 + Math.cos(t * 0.0005) * w * 0.28; ty = h / 2 + Math.sin(t * 0.0008) * h * 0.26; }
+        const moved = s.px < 0 || Math.hypot(tx - s.px, ty - s.py) > s.g * 1.4;
+        if ((mx >= 0 && moved && t - s.last > 140) || t - s.last > 1300) { s.rings.push({ x: tx, y: ty, t0: t }); s.last = t; s.px = tx; s.py = ty; }
+        s.rings = s.rings.filter((r) => t - r.t0 < 2200);
+        const sp = w * 0.00042, sg = s.g * 0.9;
+        for (const c of s.cells) { let v = 0;
+          for (const r of s.rings) { const age = t - r.t0, rad = age * sp, d = Math.hypot(c.x - r.x, c.y - r.y), k = (d - rad) / sg; v += Math.exp(-k * k) * (1 - age / 2200); }
+          v = Math.min(1, v); const sz = s.g * (0.14 + v * 0.42);
+          ctx.fillStyle = v > 0.08 ? `rgba(62, 122, 126, ${0.25 + v * 0.75})` : 'rgba(26, 30, 46, 0.14)';
+          ctx.fillRect(c.x - sz / 2, c.y - sz / 2, sz, sz); }
+      },
+      typeInit(w, h) { const o = document.createElement('canvas'); o.width = Math.round(w); o.height = Math.round(h); const c = o.getContext('2d');
+        c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${Math.round(w * 0.3)}px -apple-system, Inter, system-ui, sans-serif`; c.fillText('play', w / 2, h / 2 + w * 0.01);
+        const d = c.getImageData(0, 0, o.width, o.height).data, step = Math.max(4, Math.round(w / 70)), ps = [];
+        for (let y = 0; y < o.height; y += step) for (let x = 0; x < o.width; x += step) if (d[(y * o.width + x) * 4 + 3] > 128) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 });
+        return { ps, r: step * 0.42 }; },
+      type(ctx, w, h, s, t, mx, my) {
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+        let tx = mx, ty = my; if (tx < 0) { tx = w / 2 + Math.sin(t * 0.0007) * w * 0.42; ty = h / 2 + Math.sin(t * 0.0013) * h * 0.18; }
+        const R = w * 0.16;
+        for (const p of s.ps) { const dx = p.x - tx, dy = p.y - ty, d = Math.hypot(dx, dy) + 0.01;
+          if (d < R) { const f = (1 - d / R) * 2.6; p.vx += dx / d * f; p.vy += dy / d * f; }
+          p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06; p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
+          const off = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
+          ctx.fillStyle = off > 0.15 ? `rgba(214, 60, 60, ${0.55 + off * 0.45})` : '#1A1E2E';
+          ctx.beginPath(); ctx.arc(p.x, p.y, s.r, 0, 6.283); ctx.fill(); }
+      },
+    };
+    
+    document.querySelectorAll('.pg--ripple').forEach((el) => { let s2 = null; pgCanvas(el, (ctx, w, h, st, t) => PG2.ripple(ctx, w, h, s2, t, st.mx, st.my), (ctx, w, h) => { s2 = PG2.rippleInit(w, h); }); });
+    document.querySelectorAll('.pg--type').forEach((el) => { let s2 = null; pgCanvas(el, (ctx, w, h, st, t) => PG2.type(ctx, w, h, s2, t, st.mx, st.my), (ctx, w, h) => { s2 = PG2.typeInit(w, h); }); });
     // Magnetic field: a grid of needles turns to face the pointer, growing as it comes close
     document.querySelectorAll('.pg--needle').forEach((el) => {
       let pts = [];

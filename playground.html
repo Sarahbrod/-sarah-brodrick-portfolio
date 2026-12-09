@@ -76,7 +76,42 @@ a { color: inherit; }
     { t: 'Go1 upload', k: 'EdTech', img: 'assets/img/go1-walk.webp', ar: '1/1' },
     { t: 'Sunday', k: 'Hospitality', img: 'assets/img/sunday-card-bg.webp', ar: '4/5' },
     { t: 'Curved glass', k: 'Study', img: 'assets/img/about.jpg', ar: '4/5' },
+    { t: 'Ripple grid', k: 'Interaction', live: 'ripple', ar: '1/1' },
+    { t: 'Scatter type', k: 'Interaction', live: 'type', ar: '4/3' },
   ];
+
+const PG2 = {
+  rippleInit(w, h) { const g = Math.max(16, w / 15); const cells = []; for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) cells.push({ x, y }); return { g, cells, rings: [], last: -9e9, px: -1, py: -1 }; },
+  ripple(ctx, w, h, s, t, mx, my) {
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+    let tx = mx, ty = my; if (tx < 0) { tx = w / 2 + Math.cos(t * 0.0005) * w * 0.28; ty = h / 2 + Math.sin(t * 0.0008) * h * 0.26; }
+    const moved = s.px < 0 || Math.hypot(tx - s.px, ty - s.py) > s.g * 1.4;
+    if ((mx >= 0 && moved && t - s.last > 140) || t - s.last > 1300) { s.rings.push({ x: tx, y: ty, t0: t }); s.last = t; s.px = tx; s.py = ty; }
+    s.rings = s.rings.filter((r) => t - r.t0 < 2200);
+    const sp = w * 0.00042, sg = s.g * 0.9;
+    for (const c of s.cells) { let v = 0;
+      for (const r of s.rings) { const age = t - r.t0, rad = age * sp, d = Math.hypot(c.x - r.x, c.y - r.y), k = (d - rad) / sg; v += Math.exp(-k * k) * (1 - age / 2200); }
+      v = Math.min(1, v); const sz = s.g * (0.14 + v * 0.42);
+      ctx.fillStyle = v > 0.08 ? `rgba(62, 122, 126, ${0.25 + v * 0.75})` : 'rgba(26, 30, 46, 0.14)';
+      ctx.fillRect(c.x - sz / 2, c.y - sz / 2, sz, sz); }
+  },
+  typeInit(w, h) { const o = document.createElement('canvas'); o.width = Math.round(w); o.height = Math.round(h); const c = o.getContext('2d');
+    c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${Math.round(w * 0.3)}px -apple-system, Inter, system-ui, sans-serif`; c.fillText('play', w / 2, h / 2 + w * 0.01);
+    const d = c.getImageData(0, 0, o.width, o.height).data, step = Math.max(4, Math.round(w / 70)), ps = [];
+    for (let y = 0; y < o.height; y += step) for (let x = 0; x < o.width; x += step) if (d[(y * o.width + x) * 4 + 3] > 128) ps.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 });
+    return { ps, r: step * 0.42 }; },
+  type(ctx, w, h, s, t, mx, my) {
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+    let tx = mx, ty = my; if (tx < 0) { tx = w / 2 + Math.sin(t * 0.0007) * w * 0.42; ty = h / 2 + Math.sin(t * 0.0013) * h * 0.18; }
+    const R = w * 0.16;
+    for (const p of s.ps) { const dx = p.x - tx, dy = p.y - ty, d = Math.hypot(dx, dy) + 0.01;
+      if (d < R) { const f = (1 - d / R) * 2.6; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06; p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
+      const off = Math.min(1, Math.hypot(p.x - p.hx, p.y - p.hy) / 18);
+      ctx.fillStyle = off > 0.15 ? `rgba(214, 60, 60, ${0.55 + off * 0.45})` : '#1A1E2E';
+      ctx.beginPath(); ctx.arc(p.x, p.y, s.r, 0, 6.283); ctx.fill(); }
+  },
+};
   const field = document.getElementById('field');
   const tag = document.getElementById('drag-tag');
   document.getElementById('pg-count').textContent = items.length + ' pieces';
@@ -144,6 +179,8 @@ a { color: inherit; }
     const st = { w: r.width, h: r.height, ctx };
     if (el._live === 'flow') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, r.width, r.height); st.ps = Array.from({ length: Math.round(r.width * r.height / 240) }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height, c: cols1[(Math.random() * 6) | 0], l: Math.random() * 200 })); }
     if (el._live === 'needle') { st.pts = []; const g = r.width / 12; for (let y = g / 2; y < r.height; y += g) for (let x = g / 2; x < r.width; x += g) st.pts.push({ x, y, a: 0 }); }
+    if (el._live === 'ripple') st.s2 = PG2.rippleInit(r.width, r.height);
+    if (el._live === 'type') st.s2 = PG2.typeInit(r.width, r.height);
     if (el._live === 'echo') { st.trail = Array.from({ length: 10 }, () => ({ x: r.width / 2, y: r.height / 2 })); }
     return st;
   };
@@ -170,6 +207,8 @@ a { color: inherit; }
       const n = 9, s = w * 0.07, x0 = w / 2 - s * 4, y0 = h / 2 - s * 4;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const d = Math.hypot(i - 4, j - 4); const v = (Math.sin(t * 0.004 - d * 0.9) + 1) / 2;
         ctx.fillStyle = v > 0.6 ? `rgba(78,95,143,${0.4 + v * 0.6})` : `rgba(181,87,126,${0.3 + v * 0.6})`; ctx.beginPath(); ctx.arc(x0 + i * s, y0 + j * s, 1.5 + v * 2.2, 0, 7); ctx.fill(); }
+    } else if (el._live === 'ripple') { PG2.ripple(ctx, w, h, st.s2, t, mx, my);
+    } else if (el._live === 'type') { PG2.type(ctx, w, h, st.s2, t, mx, my);
     } else if (el._live === 'echo') {
       ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
       let tx = mx, ty = my; if (tx < 0) { tx = w / 2 + Math.sin(t * 0.0011) * w * 0.3; ty = h / 2 + Math.sin(t * 0.0017) * h * 0.28; }
