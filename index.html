@@ -3410,7 +3410,7 @@ html body .stage--grid .track .card::before, html body .stage--grid .track .card
 
 /* card backgrounds: soft grainy gradients, one colour per project */
 .stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(90% 60% at 30% 0%, #3A2418 0%, rgba(58,36,24,0) 70%), linear-gradient(180deg, #2A2026 0%, #22294A 28%, #4E5F8F 62%, #8495BE 100%); }
-.stage--grid .track .card[data-href="go1.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, linear-gradient(180deg, #2B3558 0%, #5A6C9C 35%, #9AABCB 70%, #C8D3E3 100%); }
+.stage--grid .track .card[data-href="go1.html"] { --card-bg: url("assets/img/go1-walk.jpg") 50% 38% / cover no-repeat, #D7D6D1; }
 .stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, linear-gradient(180deg, #7385B2 0%, #A7B6D2 35%, #D6DEE6 68%, #F6F0DF 100%); }
 .stage--grid .track .card[data-href="fupay.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(120% 70% at 50% 100%, #F3E6C9 0%, rgba(243,230,201,0) 60%), linear-gradient(180deg, #1F1D2C 0%, #3D3F63 45%, #9A93A8 80%, #E7D9C0 100%); }
 .stage--grid .track .card[data-href="sunday.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(90% 70% at 80% 10%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #BFCCE0 0%, #DDE3E8 45%, #F7F0DC 100%); }
@@ -3643,6 +3643,24 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
 @media (max-width: 760px) { .lg { font-size: clamp(7px, 2.6cqw, 14px); } }
 .lg--wr .lg__glass { background: linear-gradient(140deg, rgba(255, 255, 255, 0.3) 0%, rgba(40, 52, 96, 0.22) 60%, rgba(40, 52, 96, 0.3) 100%); }
 .lg--wr { font-size: clamp(8px, 1.9cqw, 16px) !important; }
+
+/* Go1 card: the project cover, blurred walking figure with the live uploader in olive glass */
+.lg--g1 { display: grid !important; place-items: center; font-size: clamp(9px, 2.1cqw, 17px) !important; }
+.lg--g1 .up { --olive: #E2EE6E; width: min(30em, 80%); border-radius: 1.1em !important; background: rgba(82, 86, 28, 0.72) !important; -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important; border: 1px solid rgba(255, 255, 255, 0.18) !important; color: #F4F2DC !important; box-shadow: 0 1.6em 3.2em -1.4em rgba(20, 22, 10, 0.45) !important; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.lg--g1 .up__row { background: rgba(255, 255, 255, 0.1) !important; box-shadow: none !important; }
+.lg--g1 .up__lines i { background: rgba(244, 242, 220, 0.22) !important; }
+.lg--g1 .up__lines i:first-child { background: rgba(244, 242, 220, 0.5) !important; }
+.lg--g1 .up__thumb { background: rgba(244, 242, 220, 0.18) !important; box-shadow: none !important; }
+.lg--g1 .up__prog { background: rgba(255, 255, 255, 0.14) !important; color: #F4F2DC !important; }
+.lg--g1 .up__done { background: #E2EE6E !important; color: #2A2C12 !important; }
+.lg--g1 .up__bar { background: rgba(255, 255, 255, 0.14) !important; }
+.lg--g1 .up__bar i { background: #EDEBD2 !important; }
+.lg--g1 .up__spin { border-color: rgba(244, 242, 220, 0.25) !important; border-top-color: #F4F2DC !important; }
+.lg--g1 .up__zone { color: #F4F2DC !important; background-color: rgba(255, 255, 255, 0.08) !important; border-color: rgba(244, 242, 220, 0.45) !important; border-radius: 0.8em !important; }
+.lg--g1 .up__ok, .lg--g1 .up__tick { --olive: #EDEBD2; }
+.lg--g1 .up::before, .lg--g1 .up::after { display: none !important; }
+@media (hover: hover) { .work:hover .lg--g1 .up { transform: translateY(-0.4em); } }
+@media (prefers-reduced-motion: reduce) { .lg--g1 * { animation-delay: -6.6s !important; animation-play-state: paused !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3703,18 +3721,7 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
     </div>
       <div class="work work--pair">
       <article class="card sxc" data-href="go1.html">
-        <div class="lg lg--g1" aria-hidden="true">
-          <i class="lg__orb lg__orb--a"></i><i class="lg__orb lg__orb--b"></i>
-          <div class="lg__glass lg-up">
-            <span class="lg-up__file"><b>PDF</b></span>
-            <span class="lg-up__txt"><b>Onboarding 2025.pdf</b><span class="lg__bar"><i></i></span><small>Uploading &middot; 72%</small></span>
-          </div>
-          <div class="lg__glass lg-course">
-            <div class="lg-course__cover"><span class="lg-course__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12.4 8z" fill="currentColor"/></svg></span><span class="lg__pill">12 lessons</span></div>
-            <div class="lg-course__meta"><b>Onboarding 2025</b><span class="lg-course__ok"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>Published</span></div>
-          </div>
-          <div class="lg__glass lg__chip lg-g1-chip"><b>29%</b><small>faster</small></div>
-        </div>
+        <div class="lg lg--g1" aria-hidden="true"><div class="up"><div class="up__head"><b>Upload content</b><span class="up__pill"><span class="up__prog"><span class="up__count"></span> of 24</span><span class="up__done"><i class="up__tick"></i>24 published</span></span></div><div class="up__slot"><div class="up__zone"><span class="up__zin"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10.5V3M4.8 6.2L8 3l3.2 3.2M3 10.5v2h10v-2" stroke="currentColor" stroke-width="1.3"/></svg><span>Drop your catalogue</span></span></div><div class="up__list"><div class="up__row up__row--1"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--2"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div><div class="up__row up__row--3"><i class="up__thumb"></i><span class="up__lines"><i></i><i></i></span><span class="up__state"><i class="up__spin"></i><i class="up__ok"></i></span></div></div><div class="up__file"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="#FFFFFF" stroke="currentColor" stroke-width="1.1"/><path d="M9 1.5v3h3" stroke="currentColor" stroke-width="1.1"/></svg>catalogue.csv<svg class="up__cursor" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1l9.5 9.2H6.2L3.8 14.6 1 1z" fill="#111111" stroke="#FFFFFF" stroke-width="1"/></svg></div></div><div class="up__bar"><i></i></div></div></div>
         <div class="g1-bg" aria-hidden="true"><i></i><i></i></div>
         <div class="sx sx--g1" aria-hidden="true">
   <div class="g3-up">
