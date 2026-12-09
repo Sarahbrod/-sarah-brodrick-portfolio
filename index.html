@@ -3890,7 +3890,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 .pg-dots { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4.2cqw; }
 .pg-dots i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #DDE3F0; animation: pg-wave 2.4s cubic-bezier(0.45, 0, 0.55, 1) var(--d) infinite; }
 @keyframes pg-wave { 0%, 100% { transform: scale(0.45); opacity: 0.35; } 40% { transform: scale(1.25); opacity: 1; background: #FFFFFF; } }
-.pg--echo { background: linear-gradient(160deg, #FFFFFF 0%, #F3F5FA 55%, #E4E9F2 100%) !important; cursor: none; }
+.pg--echo { background: linear-gradient(160deg, #F7EBD3 0%, #EFDDBB 55%, #E3C99D 100%) !important; cursor: none; }
 .pg--echo i { position: absolute; left: 0; top: 0; width: calc(16cqw - var(--k) * 1.1cqw); aspect-ratio: 1; margin: calc((16cqw - var(--k) * 1.1cqw) / -2) 0 0 calc((16cqw - var(--k) * 1.1cqw) / -2); border-radius: 50%; background: rgba(34, 41, 74, calc(0.9 - var(--k) * 0.08)); mix-blend-mode: multiply; will-change: transform; }
 .pg--echo i:first-child + i { background: #22294A; }
 .pg-echo__hint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; color: #4F5A7C; opacity: 0.8; }
@@ -3920,7 +3920,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 /* ===== Top three cards: one family, three distinct grounds ===== */
 .stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 15% 100%, rgba(184, 196, 220, 0.5) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 45%, #4E5F8F 100%); }
 .stage--grid .track .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 18, 12, 0.12), rgba(20, 18, 12, 0.22)), url("assets/img/go1-walk.jpg") 50% 38% / cover no-repeat, #D7D6D1; }
-.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(50% 80% at 78% 110%, rgba(221, 227, 236, 0.55) 0%, rgba(221, 227, 236, 0) 70%), linear-gradient(160deg, #C9D5EC 0%, #A2B4DE 45%, #7489C2 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(45% 75% at 70% 55%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(160deg, #EEF2FA 0%, #D9E2F3 50%, #BCCBEA 100%); }
 html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { color: rgba(255, 255, 255, 0.92) !important; }
 /* ===== Go1: uploader inside a browser window, like Supermetrics ===== */
 .lg--g1 { font-size: inherit !important; }
@@ -3941,14 +3941,14 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
 
 /* ===== Playground: flow field and elastic strings (canvas) ===== */
 .pg--flow { background: #0F2A30 !important; cursor: crosshair; }
-.pg--harp { background: linear-gradient(170deg, #FFFFFF 0%, #EEF1F7 100%) !important; cursor: pointer; touch-action: pan-y; }
+.pg--needle { background: radial-gradient(80% 70% at 30% 20%, #6F80AE 0%, #3E4C7E 60%, #2E3A66 100%) !important; cursor: crosshair; }
 .pg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .pg-hint--d { color: #6A7088; }
 
 /* ===== Hero, version 1: top bar, then a centred statement ===== */
 html body header.nav.nav--v1 { display: block !important; padding: calc(28px + env(safe-area-inset-top, 0px)) var(--gutter, 48px) clamp(72px, 7.2vw, 104px) !important; }
 html body header.nav.nav--v1 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; letter-spacing: -0.01em !important; text-transform: uppercase !important; color: #1A1E2E !important; font-size: 15px !important; letter-spacing: 0.06em !important; }
+html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 400 !important; -webkit-text-stroke: 0.45px currentColor !important; letter-spacing: -0.01em !important; text-transform: uppercase !important; color: #1A1E2E !important; font-size: 15px !important; letter-spacing: 0.06em !important; }
 html body header.nav.nav--v1 nav { margin: 0 !important; }
 html body header.nav.nav--v1 .links { justify-content: flex-end !important; flex-wrap: nowrap !important; column-gap: 28px !important; font-size: 15px !important; white-space: nowrap; }
 html body header.nav.nav--v1 .links li + li::before { display: none !important; }
@@ -4014,6 +4014,44 @@ html body .lg--g1 .bw__view { background: linear-gradient(160deg, #23251D 0%, #1
 html body .lg--g1 .bw__f--a { background: #5A6230; opacity: 0.45; } html body .lg--g1 .bw__f--b { background: #3E4236; opacity: 0.6; }
 html body .lg--g1 .bw__bar { background: rgba(40, 42, 34, 0.98) !important; border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
 html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; color: rgba(244, 242, 230, 0.7) !important; }
+
+/* ===== Wrylo: one phone, tapping through the app ===== */
+html body .lg--wr .wr-stage { position: absolute; inset: 0; }
+html body .lg--wr .wr-dev--hero { position: absolute; left: 60%; top: 7%; height: 98%; aspect-ratio: 0.44; transform: translateX(-50%); animation: wr-float 7s ease-in-out infinite alternate; }
+html body .lg--wr .wr-scr { position: relative; display: block; width: 100%; height: 100%; border: 0.42em solid #050608; border-radius: 2.4em; overflow: hidden; background: #FFFFFF; box-sizing: border-box; }
+html body .lg--wr .wr-scr .wr-s { position: absolute; left: 0; top: 4.5%; width: 100%; height: auto; border: 0; padding: 0; border-radius: 0; background: none; opacity: 0; transform: translateX(6%);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
+html body .lg--wr .wr-scr .wr-s.is-on { opacity: 1; transform: translateX(0) translateY(var(--sy, 0%)); transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1.4s cubic-bezier(0.45, 0, 0.2, 1); }
+html body .lg--wr .wr-scr .wr-s.is-out { opacity: 0; transform: translateX(-6%); }
+html body .lg--wr .wr-scr .wr-s.is-fade { transform: none !important; transition: opacity 0.35s ease; }
+html body .lg--wr .wr-tap { position: absolute; z-index: 3; left: var(--tx, 50%); top: var(--ty, 50%); width: 2.6em; height: 2.6em; margin: -1.3em 0 0 -1.3em; border-radius: 50%;
+  background: rgba(26, 30, 46, 0.22); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); opacity: 0; pointer-events: none; }
+html body .lg--wr .wr-tap.is-down { animation: wr-tap 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes wr-tap { 0% { opacity: 0; transform: scale(1.4); } 25% { opacity: 1; transform: scale(0.8); } 55% { opacity: 1; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes wr-float { from { translate: 0 0; } to { translate: 0 -1.2%; } }
+html body .lg--wr .wr-sat { position: absolute; z-index: 4; display: flex; align-items: center; gap: 0.8em; padding: 0.8em 1.1em 0.8em 0.8em; border-radius: 1.1em; color: #1A1E2E;
+  background: rgba(255, 255, 255, 0.85); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1.6em 3em -1.4em rgba(34, 41, 74, 0.45), 0 0 0 1px rgba(34, 41, 74, 0.05);
+  left: calc(60% + 7.6em); top: 58%; animation: wr-float 6s ease-in-out -2s infinite alternate; }
+html body .lg--wr .wr-sat > span:last-child { display: grid; gap: 0.25em; }
+html body .lg--wr .wr-sat small { font-size: 0.8em; color: #6A7088; } html body .lg--wr .wr-sat b { font-size: 1em; font-weight: 600; letter-spacing: -0.01em; }
+html body .lg--wr .wr-sat__ic { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 0.8em; background: #FDEBDD; font-size: 1em; }
+html body .lg--wr .wr-sat--b { animation-delay: -4s; }
+html body .lg--wr .wr-sat__cv { width: 2.2em; height: 3.1em; border-radius: 0.35em; background: url("assets/img/wr-cover-midnight.jpg") center / cover, #22294A; box-shadow: 0 0.4em 0.8em -0.3em rgba(0, 0, 0, 0.4); }
+html body .lg--wr .wr-sat__bar { display: block; width: 8em; height: 0.35em; border-radius: 9px; background: rgba(26, 30, 46, 0.1); overflow: hidden; }
+html body .lg--wr .wr-sat__bar i { display: block; height: 100%; width: 45%; border-radius: inherit; background: #E8743B; }
+@media (max-width: 760px) {
+  .work--wrylo .card { aspect-ratio: 4 / 5 !important; }
+  html body .lg--wr { font-size: clamp(6px, 2.1cqw, 11px) !important; }
+  html body .lg--wr .wr-tag { font-size: 2.4em !important; left: 6%; top: 6%; }
+  html body .lg--wr .wr-meta { display: none; }
+  html body .lg--wr .wr-dev--hero { left: 50%; top: 24%; height: 88%; }
+  html body .lg--wr .wr-sat--b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html body .lg--wr .wr-dev--hero, html body .lg--wr .wr-sat { animation: none; } }
+
+html body .lg--wr .wr-scr::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 4.6%; background: #FFFFFF; }
+html body .lg--wr .wr-dev--hero::before { z-index: 5; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4089,7 +4127,7 @@ html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; c
       <article class="card sxc" data-href="wrylo.html">
         <div class="lg lg--wr" aria-hidden="true">
           <p class="wr-tag">Your reading life,<br>beautifully organised.</p>
-          <div class="wr-trio"><span class="wr-dev wr-dev--l"><img src="assets/img/wr-library.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--c"><img src="assets/img/wr-home.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--r"><img src="assets/img/wrv-forum.jpg" alt="" decoding="async"></span></div>
+          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-library.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-reading.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-forum.jpg" alt="" decoding="async"><i class="wr-tap"></i></span></span><div class="wr-sat wr-sat--b"><span class="wr-sat__cv"></span><span><b>The Midnight Library</b><small>Matt Haig &middot; 45% read</small><span class="wr-sat__bar"><i></i></span></span></div></div>
           <p class="wr-meta">iOS &middot; Designed and built solo</p>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
@@ -4161,8 +4199,8 @@ html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; c
         <p class="play__m">Generative &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
-        <div aria-hidden="true" class="play__prev pg pg--harp"><canvas></canvas><span class="pg-hint pg-hint--d">Pluck the strings</span></div>
-        <p class="play__t">Elastic strings</p>
+        <div aria-hidden="true" class="play__prev pg pg--needle"><canvas></canvas><span class="pg-hint">Move to steer</span></div>
+        <p class="play__t">Magnetic field</p>
         <p class="play__m">Interaction &middot; 2026</p>
       </div>
   </section>
@@ -4535,6 +4573,26 @@ html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; c
 
 
 
+    // Wrylo card: a short tap-through of the app. Each change has a cause: a scroll, a tab tap, a filter tap.
+    document.querySelectorAll('.lg--wr').forEach((el) => {
+      const ss = [...el.querySelectorAll('.wr-s')]; const tap = el.querySelector('.wr-tap'); if (!ss.length || !tap || reduceMotion) return;
+      let cur = 0, vis = false, timer = 0, k = 0;
+      const show = (i, mode) => { const o = ss[cur]; if (i === cur) return; o.classList.remove('is-on'); o.style.removeProperty('--sy');
+        if (mode === 'fade') { o.classList.add('is-fade'); ss[i].classList.add('is-fade'); } else { o.classList.add('is-out'); ss[i].classList.remove('is-fade'); }
+        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 700); cur = i; };
+      const press = (x, y) => { tap.style.setProperty('--tx', x + '%'); tap.style.setProperty('--ty', y + '%'); tap.classList.remove('is-down'); void tap.offsetWidth; tap.classList.add('is-down'); };
+      const sy = (v) => { const r = el.querySelector('.wr-scr').getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * v; };
+      const beats = [
+        [1600, () => ss[cur].style.setProperty('--sy', '-12%')],
+        [2000, () => ss[cur].style.setProperty('--sy', '0%')],
+        [1600, () => press(33, sy(0.905))], [350, () => show(1)],
+        [2200, () => press(27, sy(0.133))], [300, () => show(2, 'fade')],
+        [2200, () => press(68, sy(0.905))], [350, () => show(3)],
+        [2400, () => press(14, sy(0.905))], [350, () => show(0)],
+      ];
+      const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
+      new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
+    });
     // Playground canvases: sized to the tile, only animate while visible
     const pgCanvas = (el, draw, setup) => {
       const cv = el.querySelector('canvas'); const ctx = cv.getContext('2d'); let w = 0, h = 0, vis = false, dpr = 1;
@@ -4564,28 +4622,23 @@ html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; c
         }
       }, (ctx, w, h) => { ctx.fillStyle = '#0F2A30'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
     });
-    // Elastic strings: crossing a string plucks it; each one rings out on a damped spring
-    document.querySelectorAll('.pg--harp').forEach((el) => {
-      const N = 11, SEG = 40; let strs = [], px = -1, py = -1, idle = 0;
-      const pluck = (s, x, amp) => { s.v.forEach((_, j) => { const u = j / SEG, c = x; s.v[j] += amp * Math.exp(-Math.pow((u - c) * 6, 2)); }); };
+    // Magnetic field: a grid of needles turns to face the pointer, growing as it comes close
+    document.querySelectorAll('.pg--needle').forEach((el) => {
+      let pts = [];
       pgCanvas(el, (ctx, w, h, st, t) => {
         ctx.clearRect(0, 0, w, h);
-        const gap = h / (N + 1);
-        if (st.mx >= 0 && px >= 0) strs.forEach((s, i) => { const y = gap * (i + 1); if ((py - y) * (st.my - y) < 0) pluck(s, st.mx / w, Math.max(-9, Math.min(9, (st.my - py) * 1.6))); });
-        if (st.mx < 0 && t - idle > 2200) { idle = t; const s = strs[(Math.random() * N) | 0]; s && pluck(s, 0.2 + Math.random() * 0.6, 14 * (Math.random() > 0.5 ? 1 : -1)); }
-        px = st.mx; py = st.my;
-        strs.forEach((s, i) => {
-          const y0 = gap * (i + 1);
-          for (let j = 1; j < SEG; j++) { const acc = (s.y[j - 1] + s.y[j + 1] - 2 * s.y[j]) * 0.45 - s.y[j] * 0.004; s.v[j] = (s.v[j] + acc) * 0.985; }
-          for (let j = 1; j < SEG; j++) s.y[j] += s.v[j];
-          const e = s.y.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-          const a = Math.min(1, e / 10);
-          ctx.strokeStyle = `rgb(${Math.round(34 + a * 44)}, ${Math.round(41 + a * 54)}, ${Math.round(74 + a * 69)})`; ctx.lineWidth = 1.2 + a * 0.8;
-          ctx.beginPath(); ctx.moveTo(0, y0);
-          for (let j = 1; j <= SEG; j++) { const xa = (j - 0.5) / SEG * w, xb = j / SEG * w; ctx.quadraticCurveTo((j - 1) / SEG * w, y0 + s.y[j - 1], xa, y0 + (s.y[j - 1] + s.y[j]) / 2); }
-          ctx.lineTo(w, y0); ctx.stroke();
-        });
-      }, () => { strs = Array.from({ length: N }, () => ({ y: new Float32Array(SEG + 1), v: new Float32Array(SEG + 1) })); });
+        let tx = st.mx, ty = st.my;
+        if (tx < 0) { tx = w / 2 + Math.cos(t * 0.0006) * w * 0.32; ty = h / 2 + Math.sin(t * 0.0009) * h * 0.3; }
+        const R = Math.hypot(w, h) * 0.45; ctx.lineCap = 'round';
+        for (const p of pts) {
+          const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), target = Math.atan2(dy, dx);
+          let da = target - p.a; da = Math.atan2(Math.sin(da), Math.cos(da)); p.a += da * 0.12;
+          const f = Math.max(0, 1 - d / R), len = 3 + f * f * 13;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.35 + f * 0.65})`; ctx.lineWidth = 1.4 + f * 1.4;
+          ctx.beginPath(); ctx.moveTo(p.x - Math.cos(p.a) * len / 2, p.y - Math.sin(p.a) * len / 2); ctx.lineTo(p.x + Math.cos(p.a) * len / 2, p.y + Math.sin(p.a) * len / 2); ctx.stroke();
+        }
+        ctx.fillStyle = '#F3E6C9'; ctx.beginPath(); ctx.arc(tx, ty, 4, 0, Math.PI * 2); ctx.fill();
+      }, (ctx, w, h) => { pts = []; const g = Math.max(18, w / 14); for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) pts.push({ x, y, a: 0 }); });
     });
     // Playground: cursor echo, a trail of circles that follows the pointer (and drifts on its own when idle)
     document.querySelectorAll('.pg--echo').forEach((el) => {
