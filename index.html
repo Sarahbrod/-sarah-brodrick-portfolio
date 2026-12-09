@@ -4306,6 +4306,48 @@ html body .sbf__mid { border-top-color: rgba(26, 30, 46, 0.16) !important; }
 html body .sbf__list a { color: #1A1E2E !important; } html body .sbf__list a:hover { color: #000000 !important; }
 html body .sbf__meta { color: #3A4566 !important; }
 html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%); mask-image: linear-gradient(180deg, transparent 0%, #000 14%); }
+
+/* Wrylo backdrop v3: static, crisp, textured */
+html body .stage--grid .track .card[data-href="wrylo.html"]::before { animation: none !important; transform: none !important; inset: 0 !important; filter: none !important; }
+html body .stage--grid .track .card[data-href="wrylo.html"]::after { filter: none !important; background-repeat: repeat, no-repeat !important; background-position: 0 0, 0 0 !important; opacity: 1 !important; mix-blend-mode: soft-light !important; }
+
+/* About photo: original colour */
+html body .hab__photo img { filter: none !important; }
+html body .hab__photo::after, html body .hab__photo::before { display: none !important; }
+/* Wrylo: richer grain */
+html body .stage--grid .track .card[data-href="wrylo.html"] .lg::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px; opacity: 0.35; mix-blend-mode: multiply; }
+html body .lg--wr .wr-copy, html body .lg--wr .wr-stage { z-index: 1; }
+/* Wrylo phone: crisp. No filters or sub-pixel float on the device */
+html body .lg--wr .wr-dev--hero { filter: none !important; animation: none !important; translate: none !important; will-change: auto !important; box-shadow: 0 2.4em 4em -1.6em rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) !important; }
+html body .lg--wr .wr-scr { transform: translateZ(0); }
+/* Wrylo screens: a clean horizontal push, no scaling or rounding */
+html body .lg--wr .wr-scr .wr-s { image-rendering: auto; backface-visibility: hidden; border-radius: 0 !important; box-shadow: none !important; filter: none !important; }
+@keyframes wr-in { from { transform: translate3d(100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes wr-out { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@keyframes wr-in-back { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes wr-out-back { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+html body .lg--wr .wr-scr .wr-s.is-on, html body .lg--wr .wr-scr .wr-s.is-out { animation-duration: 0.75s !important; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1) !important; }
+/* Card reveal: no inner zoom, so nothing gets cropped */
+html.sr-ready .sr-card:not(.sr-in) .lg { scale: 1 !important; }
+html.sr-ready .sr-card:not(.sr-in) { clip-path: inset(0) !important; transform: translateY(40px) !important; }
+/* Supermetrics + Go1 browsers sit dead centre */
+html body .lg--sm .bw, html body .lg--g1 .bw { margin: 0 !important; align-self: center !important; justify-self: center !important; }
+/* Go1: enterprise dark grey and green */
+html body .lg--g1 .bw__view { background: linear-gradient(160deg, #2C2F2E 0%, #222524 55%, #191B1A 100%) !important; }
+html body .lg--g1 .bw__f--a { background: #2F6B4F !important; opacity: 0.55 !important; } html body .lg--g1 .bw__f--b { background: #4A4F4D !important; opacity: 0.6 !important; }
+html body .lg--g1 .bw__bar { background: rgba(38, 41, 40, 0.98) !important; border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
+html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; color: rgba(230, 236, 232, 0.7) !important; }
+html body .lg--g1 .bw__view .up { border-color: rgba(255, 255, 255, 0.1) !important; box-shadow: 0 1.6em 3em -1.4em rgba(0, 0, 0, 0.55) !important; }
+/* About white, fading into a footer that darkens toward the bottom */
+html body .sky .hab { background: linear-gradient(180deg, #F8F8F8 0%, #FFFFFF 18%, #FFFFFF 100%) !important; }
+html body .sky .sbf { background: linear-gradient(180deg, #FFFFFF 0%, #E9EDF3 10%, #C9D2E3 24%, #A3B2D2 40%, #7F90BC 54%, #4E5F8F 70%, #2E3A66 84%, #1B2140 93%, #161A2E 100%) !important; }
+html body .sky .sbf::before { opacity: 0.8; }
+html body .sbf__cta span:first-child { color: #1A1E2E !important; }
+html body .sbf__cta span + span { color: #3E4C7E !important; opacity: 1 !important; }
+html body .sbf__btn { background: #161A2E !important; color: #FFFFFF !important; }
+html body .sbf__mid { border-top-color: rgba(255, 255, 255, 0.16) !important; }
+html body .sbf__list a { color: #DDE3EC !important; } html body .sbf__list a:hover { color: #FFFFFF !important; }
+html body .sbf__meta { color: #B8C4DC !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4387,7 +4429,7 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
             <p class="wr-tag">Find your<br>reading people.</p>
             <span class="wr-dots"><i class="is-on"></i><i></i><i></i><i></i></span>
           </div>
-          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.webp" alt="" loading="lazy" decoding="async"><img class="wr-s" src="assets/img/wrv-library.webp" alt="" loading="lazy" decoding="async"><img class="wr-s" src="assets/img/wrv-reading.webp" alt="" loading="lazy" decoding="async"><img class="wr-s" src="assets/img/wrv-forum.webp" alt="" loading="lazy" decoding="async"><i class="wr-tap"></i></span></span></div>
+          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-library.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-reading.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-forum.webp" alt="" decoding="sync"><i class="wr-tap"></i></span></span></div>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -4445,22 +4487,18 @@ html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transp
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
         <div aria-hidden="true" class="play__prev pg pg--dots"><div class="pg-dots"><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.36s"></i><i style="--d:0.24s"></i><i style="--d:0.12s"></i><i style="--d:0.00s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i></div></div>
         <p class="play__t">Dot field loader</p>
-        <p class="play__m">Motion &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/260; --rd:0.08s">
         <div aria-hidden="true" class="play__prev pg pg--echo"><span class="pg-echo__hint">Move your cursor</span><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i></div>
         <p class="play__t">Cursor echo</p>
-        <p class="play__m">Interaction &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/340; --rd:0.16s">
         <div aria-hidden="true" class="play__prev pg pg--flow"><canvas></canvas><span class="pg-hint">Move to stir</span></div>
         <p class="play__t">Flow field</p>
-        <p class="play__m">Generative &middot; 2026</p>
       </div>
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
         <div aria-hidden="true" class="play__prev pg pg--needle"><canvas></canvas><span class="pg-hint">Move to steer</span></div>
         <p class="play__t">Magnetic field</p>
-        <p class="play__m">Interaction &middot; 2026</p>
       </div>
   </section>
 
