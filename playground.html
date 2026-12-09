@@ -15,13 +15,13 @@ a { color: inherit; }
 
 /* Bar */
 .pg-bar { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: calc(24px + env(safe-area-inset-top, 0px)) 48px 40px; pointer-events: none; background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0.92) 55%, rgba(248, 248, 248, 0) 100%); }
+  padding: calc(24px + env(safe-area-inset-top, 0px)) clamp(24px, 8.333vw, 120px) 40px; pointer-events: none; background: linear-gradient(180deg, #F8F8F8 0%, rgba(248, 248, 248, 0.92) 55%, rgba(248, 248, 248, 0) 100%); }
 .pg-bar > * { pointer-events: auto; }
 .pg-brand { font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; -webkit-text-stroke: 0.45px currentColor; }
 .pg-title { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 15px; font-weight: 400; }
 .pg-back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: #FFFFFF; font-size: 14px; text-decoration: none; transition: transform 0.3s var(--ease); }
 .pg-back:hover { transform: translateY(-1px); }
-.pg-foot { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 40px 48px calc(24px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(0deg, #F8F8F8 0%, rgba(248, 248, 248, 0.9) 50%, rgba(248, 248, 248, 0) 100%); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); pointer-events: none; }
+.pg-foot { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; padding: 40px clamp(24px, 8.333vw, 120px) calc(24px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(0deg, #F8F8F8 0%, rgba(248, 248, 248, 0.9) 50%, rgba(248, 248, 248, 0) 100%); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); pointer-events: none; }
 
 /* Field */
 .field { position: fixed; inset: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }

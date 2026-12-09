@@ -4533,6 +4533,12 @@ html body .more__about, html body .more__res { font-size: clamp(16px, 1.25vw, 18
 /* Wrylo: rounder iPhone corners */
 html body .lg--wr .wr-dev--hero { border-radius: 4em !important; }
 html body .lg--wr .wr-scr { border-radius: 3.72em !important; }
+
+/* Taller More work rows */
+html body .more__row { min-height: 128px !important; padding: 32px 0 !important; }
+@media (max-width: 760px) { html body .more__row { min-height: 0 !important; padding: 24px 0 !important; } }
+/* Wider side margins */
+:root { --margin: clamp(24px, 8.333vw, 120px) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
