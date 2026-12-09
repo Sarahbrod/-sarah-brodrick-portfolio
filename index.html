@@ -3567,6 +3567,82 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
 /* Wrylo: a little wider than the pair above (8 of 12 columns) */
 .stage--grid .track > .work--wrylo { grid-column: 1 / -1; width: calc((100% - 11 * var(--gap)) * 8 / 12 + 7 * var(--gap)); }
 @media (max-width: 760px) { .stage--grid .track > .work--wrylo { width: auto; } }
+
+/* ===== Liquid glass visuals on the first three cards ===== */
+.stage--grid .track .card { container-type: inline-size; }
+.lg { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; transform: none !important; z-index: 2; pointer-events: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size: clamp(8px, 2.5cqw, 19px); color: #FFFFFF; -webkit-font-smoothing: antialiased; }
+.lg p { margin: 0; }
+.lg__orb { position: absolute; border-radius: 50%; filter: blur(2.4em); opacity: 0.85; animation: lg-drift 14s ease-in-out infinite alternate; }
+.lg__orb--b { animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes lg-drift { to { transform: translate3d(6%, -5%, 0) scale(1.08); } }
+.lg__glass { position: absolute; border-radius: 1.5em; overflow: hidden;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0.06) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 1.6em 3.2em -1.2em rgba(12, 16, 36, 0.45);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.lg__glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 60% at 15% -10%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 45%), radial-gradient(80% 50% at 100% 120%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%); }
+.lg__glass > * { position: relative; }
+.lg__k { font-size: 0.82em; font-weight: 500; opacity: 0.85; }
+.lg__pill { display: inline-flex; align-items: center; height: 1.9em; padding: 0 0.8em; border-radius: 99em; font-size: 0.72em; font-weight: 600; letter-spacing: 0.01em; background: rgba(255, 255, 255, 0.24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.lg__btn { display: flex; align-items: center; justify-content: center; height: 2.9em; border-radius: 99em; font-size: 0.9em; font-weight: 600; color: #1A1E2E; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0.6em 1.4em -0.6em rgba(12, 16, 36, 0.5); }
+.lg__bar { display: block; height: 0.42em; border-radius: 99em; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.lg__bar i { display: block; height: 100%; width: 72%; border-radius: inherit; background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), #FFFFFF); }
+.lg__chip { display: grid; gap: 0.1em; padding: 0.85em 1.1em; border-radius: 1.1em; }
+.lg__chip b { font-size: 1.35em; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+.lg__chip small { font-size: 0.72em; opacity: 0.8; }
+@media (hover: hover) { .work:hover .lg__glass { transform: translateY(-0.4em); } .work:hover .lg__chip { transform: translateY(-0.8em); } }
+@media (prefers-reduced-motion: reduce) { .lg__orb { animation: none; } .lg__glass { transition: none; } }
+/* Supermetrics: pricing */
+.lg--sm .lg__orb--a { width: 42%; aspect-ratio: 1; left: 18%; top: 24%; background: #E8A06E; }
+.lg--sm .lg__orb--b { width: 34%; aspect-ratio: 1; right: 14%; top: 8%; background: #7D8FCB; }
+.lg-price { left: 50%; top: 50%; width: 19em; padding: 1.4em; transform: translate(-50%, -50%); display: grid; gap: 1em; }
+.work:hover .lg-price { transform: translate(-50%, calc(-50% - 0.4em)); }
+.lg-price__top { display: flex; align-items: center; justify-content: space-between; }
+.lg-price__num { font-size: 3.4em; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.lg-price__num span { font-size: 0.5em; vertical-align: 0.6em; margin-right: 0.05em; font-weight: 500; }
+.lg-price__num small { font-size: 0.3em; font-weight: 500; opacity: 0.8; letter-spacing: 0; margin-left: 0.15em; }
+.lg-price__src { display: flex; align-items: center; gap: 0.7em; font-size: 0.8em; opacity: 0.92; }
+.lg-stack { display: flex; }
+.lg-stack i { width: 2em; height: 2em; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; margin-left: -0.5em; box-shadow: 0 0 0 0.14em rgba(255, 255, 255, 0.5); }
+.lg-stack i:first-child { margin-left: 0; }
+.lg-stack img { width: 60%; height: 60%; object-fit: contain; }
+.lg-sm-chip { right: 7%; bottom: 9%; }
+/* Go1: upload and course */
+.lg--g1 .lg__orb--a { width: 40%; aspect-ratio: 1; left: 10%; top: 12%; background: #9FB2DA; }
+.lg--g1 .lg__orb--b { width: 30%; aspect-ratio: 1; right: 16%; bottom: 10%; background: #E9C9A8; }
+.lg-up { left: 8%; top: 12%; width: 20em; padding: 1em 1.1em; display: flex; align-items: center; gap: 0.9em; border-radius: 1.2em; }
+.lg-up__file { flex: none; width: 2.6em; height: 3.1em; border-radius: 0.5em; display: grid; place-items: end center; padding-bottom: 0.4em; background: rgba(255, 255, 255, 0.9); color: #C2473A; font-size: 0.85em; }
+.lg-up__file b { font-size: 0.7em; }
+.lg-up__txt { flex: 1; display: grid; gap: 0.45em; font-size: 0.86em; }
+.lg-up__txt small { opacity: 0.8; font-size: 0.85em; }
+.lg-course { right: 8%; bottom: 10%; width: 17em; padding: 0.7em; display: grid; gap: 0.8em; }
+.lg-course__cover { position: relative; height: 7.2em; border-radius: 1em; background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1)), linear-gradient(140deg, #6F80AE, #2E3A66); display: flex; align-items: flex-end; padding: 0.6em; }
+.lg-course__play { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 2.6em; height: 2.6em; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.85); color: #1A1E2E; }
+.lg-course__play svg { width: 1.1em; height: 1.1em; }
+.lg-course__meta { display: flex; justify-content: space-between; align-items: center; padding: 0 0.4em 0.3em; font-size: 0.85em; }
+.lg-course__ok { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.85em; opacity: 0.92; }
+.lg-course__ok em { width: 1.3em; height: 1.3em; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: #2E3A66; }
+.lg-course__ok svg { width: 0.9em; height: 0.9em; }
+.lg-g1-chip { left: 8%; bottom: 10%; }
+/* Wrylo: phone */
+.lg--wr .lg__orb--a { width: 38%; aspect-ratio: 1; left: 22%; top: 30%; background: #8C9CCB; }
+.lg--wr .lg__orb--b { width: 30%; aspect-ratio: 1; right: 22%; top: 10%; background: #F1DDB8; }
+.lg-phone { left: 50%; top: 10%; width: 15em; height: 100%; border-radius: 2.4em; padding: 2.8em 1.1em 1em; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0.9em; }
+.work:hover .lg-phone { transform: translate(-50%, -0.4em); }
+.lg-phone__island { position: absolute; left: 50%; top: 0.8em; width: 4.6em; height: 1.3em; border-radius: 99em; transform: translateX(-50%); background: rgba(12, 16, 36, 0.85); }
+.lg-phone__h { font-size: 1.45em; font-weight: 600; letter-spacing: -0.02em; }
+.lg-phone__streak { display: flex; align-items: center; gap: 0.7em; padding: 0.8em; border-radius: 1.1em; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); font-size: 0.85em; }
+.lg-phone__st { flex: 1; display: grid; } .lg-phone__st small { opacity: 0.8; font-size: 0.85em; }
+.lg-phone__days { font-size: 1.6em; font-weight: 600; line-height: 1; text-align: center; } .lg-phone__days small { display: block; font-size: 0.45em; font-weight: 500; opacity: 0.8; }
+.lg-phone__book { display: flex; gap: 0.8em; padding: 0.8em; border-radius: 1.1em; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); font-size: 0.85em; }
+.lg-phone__book img { width: 3.4em; height: 5em; object-fit: cover; border-radius: 0.4em; flex: none; box-shadow: 0 0.4em 0.8em -0.3em rgba(12, 16, 36, 0.5); }
+.lg-phone__book > span { flex: 1; display: grid; gap: 0.3em; align-content: center; } .lg-phone__book small { opacity: 0.8; font-size: 0.85em; }
+.lg-phone__book .lg__bar i { width: 45%; }
+.lg-wr-chip { right: 12%; top: 44%; }
+@media (max-width: 760px) { .lg { font-size: clamp(7px, 2.6cqw, 14px); } }
+.lg--wr .lg__glass { background: linear-gradient(140deg, rgba(255, 255, 255, 0.3) 0%, rgba(40, 52, 96, 0.22) 60%, rgba(40, 52, 96, 0.3) 100%); }
+.lg--wr { font-size: clamp(8px, 1.9cqw, 16px) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -3598,6 +3674,16 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
     <div class="track" id="track">
       <div class="work work--pair">
       <article class="card sxc" data-href="supermetrics-purchase.html">
+        <div class="lg lg--sm" aria-hidden="true">
+          <i class="lg__orb lg__orb--a"></i><i class="lg__orb lg__orb--b"></i>
+          <div class="lg__glass lg-price">
+            <div class="lg-price__top"><span class="lg__k">Growth plan</span><span class="lg__pill">Recommended</span></div>
+            <p class="lg-price__num"><span>&euro;</span>159<small>/mo</small></p>
+            <div class="lg-price__src"><span class="lg-stack"><i><img src="assets/img/smi-fb.png" alt=""></i><i><img src="assets/img/smi-ga.png" alt=""></i><i><img src="assets/img/smi-gads.png" alt=""></i><i><img src="assets/img/smi-tt.png" alt=""></i></span><small>6 data sources</small></div>
+            <span class="lg__btn">Purchase package</span>
+          </div>
+          <div class="lg__glass lg__chip lg-sm-chip"><b>+22%</b><small>ARR</small></div>
+        </div>
         <div class="sx sx--sp4" aria-hidden="true">
   <div class="sp4-card">
     <span class="sp4-rec">Recommended</span>
@@ -3617,6 +3703,18 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
     </div>
       <div class="work work--pair">
       <article class="card sxc" data-href="go1.html">
+        <div class="lg lg--g1" aria-hidden="true">
+          <i class="lg__orb lg__orb--a"></i><i class="lg__orb lg__orb--b"></i>
+          <div class="lg__glass lg-up">
+            <span class="lg-up__file"><b>PDF</b></span>
+            <span class="lg-up__txt"><b>Onboarding 2025.pdf</b><span class="lg__bar"><i></i></span><small>Uploading &middot; 72%</small></span>
+          </div>
+          <div class="lg__glass lg-course">
+            <div class="lg-course__cover"><span class="lg-course__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.8v8.4L12.4 8z" fill="currentColor"/></svg></span><span class="lg__pill">12 lessons</span></div>
+            <div class="lg-course__meta"><b>Onboarding 2025</b><span class="lg-course__ok"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>Published</span></div>
+          </div>
+          <div class="lg__glass lg__chip lg-g1-chip"><b>29%</b><small>faster</small></div>
+        </div>
         <div class="g1-bg" aria-hidden="true"><i></i><i></i></div>
         <div class="sx sx--g1" aria-hidden="true">
   <div class="g3-up">
@@ -3638,6 +3736,16 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
     </div>
       <div class="work work--pair work--wrylo">
       <article class="card sxc" data-href="wrylo.html">
+        <div class="lg lg--wr" aria-hidden="true">
+          <i class="lg__orb lg__orb--a"></i><i class="lg__orb lg__orb--b"></i>
+          <div class="lg__glass lg-phone">
+            <i class="lg-phone__island"></i>
+            <p class="lg-phone__h">Your reading life.</p>
+            <div class="lg-phone__streak"><span>&#128293;</span><span class="lg-phone__st"><small>Current streak</small><b>Keep it going</b></span><span class="lg-phone__days">8<small>days</small></span></div>
+            <div class="lg-phone__book"><img src="assets/img/wr-cover-midnight.jpg" alt=""><span><b>The Midnight Library</b><small>Matt Haig</small><span class="lg__bar"><i></i></span><small>45% read</small></span></div>
+          </div>
+          <div class="lg__glass lg__chip lg-wr-chip"><b>Find my next read</b><small>Mood curator</small></div>
+        </div>
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
     <i class="fp-island"></i>
