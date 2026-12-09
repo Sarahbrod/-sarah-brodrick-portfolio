@@ -4493,6 +4493,38 @@ html body .more__thumb .more__img { position: absolute !important; inset: 0 !imp
 html body .more__nm, html body .more__row:hover .more__nm { transform: none !important; transition: color 0.3s ease !important; }
 html body .more__ft, html body .more__dot { transition: color 0.3s ease !important; }
 @media (hover: none), (max-width: 760px) { html body .more__thumb { display: none !important; } }
+
+/* Go1: textured greys */
+html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px, radial-gradient(70% 90% at 20% 10%, rgba(150, 154, 160, 0.45), rgba(150, 154, 160, 0) 70%), linear-gradient(160deg, #5A5D62 0%, #45484D 55%, #33363A 100%) !important; }
+html body .lg--g1 .bw__bar { background: rgba(40, 42, 46, 0.98) !important; }
+/* More work: inline preview again, moved with transforms so nothing reflows */
+html body .more__thumb, html body .more__row:hover .more__thumb, html body .more__row:focus-visible .more__thumb {
+  left: 0 !important; width: clamp(126px, 10.8vw, 156px) !important; box-shadow: none !important; border-radius: 4px;
+  transform: translate3d(0, -50%, 0) !important; opacity: 1 !important; clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+html body .more__thumb .more__img { transform: scale(1.12) !important; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+html body .more__nm { display: inline-block; transition: color 0.3s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+@media (hover: hover) and (min-width: 761px) {
+  html body .more__row:hover .more__thumb, html body .more__row:focus-visible .more__thumb { clip-path: inset(0 0 0 0); }
+  html body .more__row:hover .more__thumb .more__img { transform: scale(1) !important; }
+  html body .more__row:hover .more__nm, html body .more__row:focus-visible .more__nm { transform: translate3d(calc(clamp(126px, 10.8vw, 156px) + 24px), 0, 0) !important; }
+}
+/* Footer blue reaches up into About */
+html body .sky .hab { background: linear-gradient(180deg, #E4E7ED 0%, #E4E7ED 40%, #DCE1E9 62%, #CED6E5 82%, #C3CDE0 100%) !important; }
+html body .sky .sbf { background: linear-gradient(180deg, #C3CDE0 0%, #B3C0D9 12%, #95A5CB 26%, #7788B8 40%, #5A6B9E 55%, #3F4E80 69%, #2A3562 82%, #1C2343 92%, #161A2E 100%) !important; }
+html body .sbf__cta span:first-child { color: #FFFFFF !important; }
+html body .sbf__cta span + span { color: #1A1E2E !important; opacity: 0.85 !important; }
+html body .sbf__cta span { display: inline-block; will-change: transform; }
+
+html body .lg--g1 .bw__f--a { background: #8A8E94 !important; opacity: 0.45 !important; } html body .lg--g1 .bw__f--b { background: #2E3034 !important; opacity: 0.6 !important; }
+/* More work: stable grid so the inline preview never collides */
+@media (min-width: 1001px) {
+  html body .more__name { grid-column: 1 / 7 !important; }
+  html body .more__about { grid-column: 7 / 10 !important; }
+  html body .more__res { grid-column: 10 / 12 !important; }
+  html body .more__year { display: none !important; }
+}
+@media (min-width: 761px) { html body .more__nm { max-width: calc(100% - clamp(126px, 10.8vw, 156px) - 24px); font-size: clamp(20px, 1.67vw, 24px) !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -5045,14 +5077,11 @@ html body .more__ft, html body .more__dot { transition: color 0.3s ease !importa
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
     });
 
-    // More work: the preview follows the pointer along the row, with a slight lean
-    if (window.matchMedia('(hover: hover)').matches) document.querySelectorAll('.more__row').forEach((row) => {
-      const th = row.querySelector('.more__thumb'); if (!th) return; let lx = null;
-      row.addEventListener('pointermove', (e) => { const r = row.getBoundingClientRect(); const w = th.offsetWidth;
-        const x = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2)); const v = lx == null ? 0 : Math.max(-6, Math.min(6, (x - lx) * 0.4)); lx = x;
-        th.style.setProperty('--px', x + 'px'); th.style.setProperty('--rot', v.toFixed(2) + 'deg'); });
-      row.addEventListener('pointerleave', () => { lx = null; th.style.setProperty('--rot', '0deg'); });
-    });
+    // Footer: the headline drifts into place as the footer arrives, second line a touch behind
+    (() => { const f = document.querySelector('.sbf'); const sp = [...document.querySelectorAll('.sbf__cta span')]; if (!f || sp.length < 2 || reduceMotion) return;
+      let raf = 0; const upd = () => { raf = 0; const r = f.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.9)));
+        const e = 1 - Math.pow(1 - p, 3); sp[0].style.transform = `translate3d(0, ${((1 - e) * 48).toFixed(1)}px, 0)`; sp[1].style.transform = `translate3d(0, ${((1 - e) * 88).toFixed(1)}px, 0)`; };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); addEventListener('resize', upd); upd(); })();
     // Scroll motion: cards rise in with a soft clip, rows and tiles stagger, About photo drifts
     (() => {
       if (reduceMotion || !('IntersectionObserver' in window)) return;
