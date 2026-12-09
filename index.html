@@ -6112,22 +6112,24 @@ html body .sbf__btn:hover svg { transform: translate(2px, -2px); opacity: 1; }
 
 
   // About -> footer: one continuous dusk gradient across both sections, measured so there is no seam.
-  // Colours are mixed in linear light with a smootherstep curve, so the fade has no muddy band or visible edge.
+  // Colours are mixed in OKLab (perceptual) with a sine ease, so the fade has no muddy band or visible edge.
   (() => {
     const hab = document.querySelector('.sky .hab'), f = document.querySelector('.sky .sbf'), cta = f && f.querySelector('.sbf__cta'); if (!hab || !f || !cta) return;
     const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
     const lin = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    const srgb = (c) => c.map((v) => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)));
-    const ramp = (list) => list.map((h) => lin(hx(h)));
+    const srgb = (c) => c.map((v) => Math.round(255 * Math.max(0, Math.min(1, v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))));
+    const toLab = ([r, g, b]) => { const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * q, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * q, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * q]; };
+    const fromLab = ([L, A, Bb]) => { const l = (L + 0.3963377774 * A + 0.2158037573 * Bb) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * Bb) ** 3, q = (L - 0.0894841775 * A - 1.291485548 * Bb) ** 3; return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * q]; };
+    const ramp = (list) => list.map((h) => toLab(lin(hx(h))));
     const at = (r, t) => { t = Math.max(0, Math.min(1, t)); const x = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(x)), u = x - i; return r[i].map((v, k) => v + (r[i + 1][k] - v) * u); };
-    const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
-    const rampA = ramp(['#E4E7ED', '#D9DEE8', '#C3CCDE', '#A5B2D0', '#8695C0', '#6B7DAE', '#5F70A3']);
+    const smoother = (t) => (1 - Math.cos(Math.PI * t)) / 2; // gentle sine ease, mixed in OKLab so each step looks equally sized
+    const rampA = ramp(['#E4E7ED', '#5F70A3']);
     const rampB = ramp(['#5F70A3', '#53639A', '#46558A', '#3A4779', '#2F3A66', '#252E54', '#1C2343']);
     const paint = () => {
       const y0 = hab.offsetTop, hh = hab.offsetHeight, fy = f.offsetTop, fh = f.offsetHeight;
-      const B = fy + cta.offsetTop - 4, A = Math.max(y0 + hh * 0.78, B - Math.min(440, Math.max(280, innerHeight * 0.42))), C = fy + fh;
+      const B = fy + cta.offsetTop - 4, lk = hab.querySelector('.hab__link'), lb = lk ? y0 + lk.getBoundingClientRect().bottom - hab.getBoundingClientRect().top + 32 : y0 + hh * 0.5, A = Math.max(lb, B - 1000), C = fy + fh;
       const col = (y) => y <= A ? rampA[0] : y <= B ? at(rampA, smoother((y - A) / (B - A))) : at(rampB, (y - B) / (C - B));
-      const grad = (top, h) => { const st = []; for (let k = 0; k <= 64; k++) { const c = srgb(col(top + h * k / 64)); st.push(`rgb(${c}) ${(k * 100 / 64).toFixed(2)}%`); } return `linear-gradient(180deg, ${st.join(', ')})`; };
+      const grad = (top, h) => { const st = []; for (let k = 0; k <= 64; k++) { const c = srgb(fromLab(col(top + h * k / 64))); st.push(`rgb(${c}) ${(k * 100 / 64).toFixed(2)}%`); } return `linear-gradient(180deg, ${st.join(', ')})`; };
       hab.style.setProperty('background', grad(y0, hh), 'important');
       f.style.setProperty('background', grad(fy, fh), 'important');
     };
