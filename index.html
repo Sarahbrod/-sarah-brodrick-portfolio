@@ -4544,7 +4544,7 @@ html body .more__row { min-height: 128px !important; padding: 32px 0 !important;
 @media (max-width: 760px) { html body .play__tile { grid-column: span 2 !important; --ar: 1 / 1 !important; } }
 html body .pg--ripple, html body .pg--type { background: #FFFFFF !important; cursor: crosshair; }
 /* Sunday: warm coral instead of navy */
-html body .more__row--su .more__img { background: radial-gradient(70% 60% at 85% 0%, #FFC2A1 0%, transparent 70%), linear-gradient(180deg, #E0563B, #F08A5D) !important; }
+html body .more__row--su .more__img { background: #161618 !important; }
 
 /* Footer, See more and email: same text-link hover as the top nav */
 button:hover .roll__ch > span, button:focus-visible .roll__ch > span { transform: translateY(-100%); }
@@ -4558,7 +4558,7 @@ html body .sbf__list .link:hover { color: #FFFFFF !important; }
 html body .play__tile { grid-column: span 2 !important; }
 @media (max-width: 760px) { html body .play__tile { grid-column: span 2 !important; } }
 /* Go1: cooler slate that sits with the dusk palette */
-html body .stage--grid .track .work--full .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(46, 58, 102, 0.10), rgba(22, 26, 46, 0.22)), url("assets/img/go1-walk.jpg") 50% 42% / cover no-repeat, #C9CED8; }
+html body .stage--grid .track .work--full .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 20, 22, 0.02), rgba(20, 20, 22, 0.10)), url("assets/img/go1-walk-wide.webp") 50% 50% / cover no-repeat, #D3D3D1; }
 html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px, radial-gradient(70% 90% at 18% 10%, rgba(200, 211, 227, 0.55), rgba(200, 211, 227, 0) 70%), linear-gradient(160deg, #8A95A8 0%, #6C7790 55%, #555F78 100%) !important; }
 html body .lg--g1 .bw__f--a { background: #B8C4DC !important; opacity: 0.45 !important; } html body .lg--g1 .bw__f--b { background: #3E4C7E !important; opacity: 0.35 !important; }
 html body .lg--g1 .bw__bar { background: rgba(238, 240, 245, 0.97) !important; border-bottom-color: rgba(22, 26, 46, 0.08) !important; }
@@ -4570,6 +4570,38 @@ html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #2E3A66; }
 html body .lg--g1 .up__thumb { background: linear-gradient(160deg, #DDE3EC, #B8C4DC) !important; }
 html body .play__open { display: inline-block !important; gap: 0 !important; }
 html body .sbf__actions { margin-top: clamp(32px, 3.33vw, 48px) !important; position: relative; z-index: 1; }
+/* About -> footer: tighter hand-off */
+html body .sky .hab { padding-bottom: calc(var(--S) * 0.5) !important; }
+html body .sky .sbf { padding-top: calc(var(--S) * 0.5) !important; }
+/* Playground: five on one line */
+html body section.play { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+html body .play__head { grid-column: 1 / -1 !important; }
+html body .play__tile, html body .play__tile:nth-child(n) { grid-column: auto / span 1 !important; }
+@media (max-width: 760px) { html body section.play { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } html body .play__tile:last-child { grid-column: 1 / -1 !important; } }
+/* See more: arrow chip that fills and slides */
+html body .play__open { display: inline-flex !important; align-items: center; gap: 12px !important; }
+html body .play__txt { position: relative; }
+html body .play__arr { position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(26, 30, 46, 0.22); transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .play__arr::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1A1E2E; transform: scale(0); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .play__arr svg { position: relative; width: 14px; height: 14px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s; }
+html body .play__open:hover .play__arr::before, html body .play__open:focus-visible .play__arr::before { transform: scale(1); }
+html body .play__open:hover .play__arr, html body .play__open:focus-visible .play__arr { box-shadow: inset 0 0 0 1px #1A1E2E; }
+html body .play__open:hover .play__arr svg, html body .play__open:focus-visible .play__arr svg { color: #FFFFFF; animation: arr-through 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes arr-through { 0% { transform: translateX(0); } 45% { transform: translateX(160%); } 46% { transform: translateX(-160%); } 100% { transform: translateX(0); } }
+html body .play__txt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .play__open:hover .play__txt::after { transform: scaleX(1); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { html body .play__open:hover .play__arr svg { animation: none; } }
+/* Go1 window: neutral greys */
+html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px, radial-gradient(70% 90% at 18% 10%, rgba(232, 232, 232, 0.55), rgba(232, 232, 232, 0) 70%), linear-gradient(160deg, #A2A2A4, #858588 55%, #6A6A6E) !important; }
+html body .lg--g1 .bw__f--a { background: #D0D0D2 !important; } html body .lg--g1 .bw__f--b { background: #4A4A4E !important; }
+html body .lg--g1 .bw__bar { background: rgba(242, 242, 242, 0.97) !important; border-bottom-color: rgba(0, 0, 0, 0.07) !important; }
+html body .lg--g1 .bw__url { background: rgba(0, 0, 0, 0.05) !important; color: #6B6B70 !important; }
+html body .lg--g1 .bw__view .up, html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #2A2A2C; }
+html body .lg--g1 .up__done { background: rgba(0, 0, 0, 0.07) !important; color: #2A2A2C !important; }
+html body .lg--g1 .up__bar i { background: #2A2A2C !important; }
+html body .lg--g1 .up__thumb { background: linear-gradient(160deg, #E8E8E8, #BDBDBF) !important; }
+/* Sunday thumb: graphite, grain */
+html body .more__row--su .th-sun { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px 120px, radial-gradient(90% 80% at 20% 0%, #5A5A5E 0%, rgba(90, 90, 94, 0) 70%), linear-gradient(160deg, #2E2E31, #121214) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4705,7 +4737,7 @@ html body .sbf__actions { margin-top: clamp(32px, 3.33vw, 48px) !important; posi
 
 
   <section class="play grid" aria-labelledby="play-h">
-    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open link" href="playground.html">See more</a></div>
+    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open" href="playground.html"><span class="play__txt">See more</span><span class="play__arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
         <div aria-hidden="true" class="play__prev pg pg--dots"><div class="pg-dots"><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.36s"></i><i style="--d:0.24s"></i><i style="--d:0.12s"></i><i style="--d:0.00s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i></div></div>
       </div>
@@ -4718,10 +4750,7 @@ html body .sbf__actions { margin-top: clamp(32px, 3.33vw, 48px) !important; posi
       <div class="play__tile rv" style="--ar:318/300; --rd:0.24s">
         <div aria-hidden="true" class="play__prev pg pg--needle"><canvas></canvas><span class="pg-hint">Move to steer</span></div>
       </div>
-      <div class="play__tile rv" style="--ar:318/380; --rd:0.32s">
-        <div aria-hidden="true" class="play__prev pg pg--ripple"><canvas></canvas><span class="pg-hint">Move to ripple</span></div>
-      </div>
-      <div class="play__tile rv" style="--ar:318/280; --rd:0.40s">
+      <div class="play__tile rv" style="--ar:318/340; --rd:0.32s">
         <div aria-hidden="true" class="play__prev pg pg--type"><canvas></canvas><span class="pg-hint">Move to scatter</span></div>
       </div>
   </section>
@@ -5107,22 +5136,22 @@ html body .sbf__actions { margin-top: clamp(32px, 3.33vw, 48px) !important; posi
         an.finished.then(() => { try { an.commitStyles(); } catch (x) {} an.cancel(); }).catch(() => {}); return an; };
       const pt = (im, xPct, imgY) => { const k2 = im.clientWidth / 780; return [scr.clientWidth * xPct / 100, im.offsetTop + imgY * k2 + (sy / 100) * im.offsetHeight]; };
       const finger = (x0, y0, x1, y1, ms) => { tap.style.left = x0 + 'px'; tap.style.top = y0 + 'px';
-        run(tap, [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(0.88)', offset: 0.16 }, { opacity: 1, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.88)`, offset: 0.84 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.2)` }], ms, 0, 'linear'); };
-      const press = (x, y) => finger(x, y, x, y, 560);
+        run(tap, [{ opacity: 0, transform: 'scale(1.12)' }, { opacity: 0.55, transform: 'scale(0.94)', offset: 0.2 }, { opacity: 0.55, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.94)`, offset: 0.8 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.04)` }], ms, 0, 'cubic-bezier(0.45, 0, 0.55, 1)'); };
+      const press = (x, y) => finger(x, y, x, y, 720);
       const scroll = (to) => { const im = ss[cur]; const d = (to - sy) * im.offsetHeight / 100; const y0 = d < 0 ? scr.clientHeight * 0.62 : scr.clientHeight * 0.3;
-        finger(scr.clientWidth * 0.56, y0, scr.clientWidth * 0.56, y0 + d * 0.85, 1300);
-        run(im, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1400, 160, 'cubic-bezier(0.22, 1, 0.36, 1)'); sy = to; };
+        finger(scr.clientWidth * 0.56, y0, scr.clientWidth * 0.56, y0 + d * 0.85, 1700);
+        run(im, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1900, 200, 'cubic-bezier(0.33, 0, 0.15, 1)'); sy = to; };
       const dissolve = (i, delay = 0) => { const o = ss[cur], n = ss[i]; if (o === n) return;
         n.style.transform = 'none'; n.style.zIndex = 3; o.style.zIndex = 2;
-        run(n, [{ opacity: 0, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }], 700, delay, 'cubic-bezier(0.22, 1, 0.36, 1)');
-        run(o, [{ opacity: 1, transform: `translate3d(0, ${sy}%, 0) scale(1)` }, { opacity: 0, transform: `translate3d(0, ${sy}%, 0) scale(0.985)` }], 520, delay, 'cubic-bezier(0.4, 0, 1, 1)');
+        run(n, [{ opacity: 0, transform: 'scale(1.008)' }, { opacity: 1, transform: 'scale(1)' }], 950, delay, 'cubic-bezier(0.4, 0, 0.2, 1)');
+        run(o, [{ opacity: 1 }, { opacity: 0 }], 500, delay + 650, 'linear');
         cur = i; sy = 0; };
       const beats = [
-        [1400, () => scroll(-14)],
-        [2200, () => { const [x, y] = pt(ss[0], 50, 1290); press(x, y); dissolve(2, 240); }],   // tap "Currently reading"
-        [2600, () => { const [x, y] = pt(ss[2], 9, 228); press(x, y); dissolve(1, 240); }],     // tap "All"
-        [2600, () => dissolve(3)],
-        [2800, () => dissolve(0)],
+        [2000, () => scroll(-10)],
+        [3000, () => { const [x, y] = pt(ss[0], 50, 1290); press(x, y); dissolve(2, 300); }],   // tap "Currently reading"
+        [3400, () => { const [x, y] = pt(ss[2], 9, 228); press(x, y); dissolve(1, 300); }],     // tap "All"
+        [3400, () => dissolve(3)],
+        [3600, () => dissolve(0)],
       ];
       const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
