@@ -4293,6 +4293,19 @@ html body .stage--grid .track .card[data-href="wrylo.html"]::after { opacity: 1 
   html body .hab__photo { grid-column: 1 / -1 !important; max-width: 320px; }
   html body .sbf__cta { font-size: clamp(36px, 10vw, 44px) !important; }
 }
+
+/* Footer: dusk linear fade back, grain on top */
+html body .sky .sbf { position: relative; isolation: isolate; color: #1A1E2E;
+  background: linear-gradient(180deg, #ECEEF2 0%, #C6D0E2 8%, #A3B2D2 18%, #8E9EC6 30%, #7F90BC 44%, #7889B6 56%, #8696BE 68%, #A2AFCE 80%, #C4CCDE 90%, #E2E5EB 100%) !important; border-top: 0 !important; box-shadow: none !important; }
+html body .sky .sbf::before { content: ""; display: block !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.2 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 120px 120px / 240px 240px; }
+html body .sbf__cta span:first-child { color: #FFFFFF !important; }
+html body .sbf__cta span + span { color: #1A1E2E !important; opacity: 0.85 !important; }
+html body .sbf__btn { background: #1A1E2E !important; color: #FFFFFF !important; }
+html body .sbf__btn svg { color: #FFFFFF; }
+html body .sbf__mid { border-top-color: rgba(26, 30, 46, 0.16) !important; }
+html body .sbf__list a { color: #1A1E2E !important; } html body .sbf__list a:hover { color: #000000 !important; }
+html body .sbf__meta { color: #3A4566 !important; }
+html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%); mask-image: linear-gradient(180deg, transparent 0%, #000 14%); }
 </style>
 <script>document.body.classList.add("home")</script>
 
