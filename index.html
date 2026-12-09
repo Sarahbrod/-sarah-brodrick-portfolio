@@ -4122,6 +4122,24 @@ html.has-intro, html.has-intro body { overflow: hidden; }
 .play__open { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 99px; background: #1A1E2E; color: #FFFFFF; font-size: 14px; text-decoration: none; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease; align-self: center; }
 .play__open:hover { transform: translateY(-1px); background: #2E3A66; }
 .play__open span { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .play__open:hover span { transform: translateX(3px); }
+
+/* Slim "See more" link */
+html body .play__open { padding: 6px 14px !important; font-size: 13px !important; background: transparent !important; color: #1A1E2E !important; box-shadow: inset 0 0 0 1px rgba(26, 30, 46, 0.25); }
+html body .play__open:hover { background: #1A1E2E !important; color: #FFFFFF !important; box-shadow: none; transform: none; }
+/* Wrylo: phone rises from the bottom edge, larger */
+html body .lg--wr .wr-dev--hero { left: 66% !important; top: 14% !important; height: 150% !important; animation: none !important; }
+html body .lg--wr .wr-tap.is-swipe { animation: wr-swipe 0.75s cubic-bezier(0.45, 0, 0.2, 1); }
+@keyframes wr-swipe { 0% { opacity: 0; transform: scale(1.3); translate: 0 0; } 15% { opacity: 1; transform: scale(0.85); translate: 0 0; } 80% { opacity: 1; transform: scale(0.85); translate: var(--dx) 0; } 100% { opacity: 0; transform: scale(1.2); translate: var(--dx) 0; } }
+@media (max-width: 760px) { html body .lg--wr .wr-dev--hero { left: 50% !important; top: 34% !important; height: 125% !important; } }
+/* Go1: no white rim on the browser */
+html body .lg--g1 .bw { box-shadow: 0 2.2em 4em -1.6em rgba(10, 14, 34, 0.6), 0 0.6em 1.2em -0.6em rgba(10, 14, 34, 0.35) !important; }
+/* Playground: white tiles, coloured marks */
+html body .pg--dots, html body .pg--echo, html body .pg--flow, html body .pg--needle { background: #FFFFFF !important; }
+html body .pg-dots i { background: #B5577E; }
+@keyframes pg-wave { 0%, 100% { transform: scale(0.45); opacity: 0.3; } 40% { transform: scale(1.25); opacity: 1; background: #4E5F8F; } }
+html body .pg--echo i { background: rgba(232, 116, 59, calc(0.55 - var(--k) * 0.045)) !important; mix-blend-mode: normal !important; }
+html body .pg--echo i:first-child + i { background: #E8743B !important; }
+html body .pg-hint { color: #8A90A6 !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4203,7 +4221,7 @@ html.has-intro, html.has-intro body { overflow: hidden; }
             <p class="wr-tag">Find your<br>reading people.</p>
             <span class="wr-dots"><i class="is-on"></i><i></i><i></i><i></i></span>
           </div>
-          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-library.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-reading.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-forum.jpg" alt="" decoding="async"><i class="wr-tap"></i></span></span><div class="wr-sat wr-sat--b"><span class="wr-sat__cv"></span><span><b>The Midnight Library</b><small>Matt Haig &middot; 45% read</small><span class="wr-sat__bar"><i></i></span></span></div></div>
+          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-library.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-reading.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-forum.jpg" alt="" decoding="async"><i class="wr-tap"></i></span></span></div>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -4257,7 +4275,7 @@ html.has-intro, html.has-intro body { overflow: hidden; }
 
 
   <section class="play grid" aria-labelledby="play-h">
-    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open" href="playground.html">Open playground <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open" href="playground.html">See more <span aria-hidden="true">&rarr;</span></a></div>
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
         <div aria-hidden="true" class="play__prev pg pg--dots"><div class="pg-dots"><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.36s"></i><i style="--d:0.24s"></i><i style="--d:0.12s"></i><i style="--d:0.00s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i></div></div>
         <p class="play__t">Dot field loader</p>
@@ -4659,14 +4677,15 @@ html.has-intro, html.has-intro body { overflow: hidden; }
       const copy = (i) => { tags.forEach((t, j) => { t.classList.toggle('is-out', t.classList.contains('is-on') && j !== i); t.classList.toggle('is-on', j === i); });
         dots.forEach((d, j) => { d.classList.remove('is-on'); if (j === i) { void d.offsetWidth; d.classList.add('is-on'); } }); };
       const press = (x, y) => { tap.style.setProperty('--tx', x + '%'); tap.style.setProperty('--ty', y + '%'); tap.classList.remove('is-down'); void tap.offsetWidth; tap.classList.add('is-down'); };
+      const swipe = (x0, x1) => { tap.style.setProperty('--tx', x0 + '%'); tap.style.setProperty('--ty', '42%'); tap.style.setProperty('--dx', ((x1 - x0) / 100 * el.querySelector('.wr-scr').offsetWidth) + 'px'); tap.classList.remove('is-down', 'is-swipe'); void tap.offsetWidth; tap.classList.add('is-swipe'); };
       const sy = (v) => { const r = el.querySelector('.wr-scr').getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * v; };
       const beats = [
         [1600, () => ss[cur].style.setProperty('--sy', '-12%')],
         [2000, () => ss[cur].style.setProperty('--sy', '0%')],
-        [1600, () => press(33, sy(0.905))], [350, () => show(1)],
+        [1600, () => swipe(78, 22)], [420, () => show(1)],
         [2200, () => press(27, sy(0.133))], [300, () => show(2, 'fade')],
-        [2200, () => press(68, sy(0.905))], [350, () => show(3)],
-        [2400, () => press(14, sy(0.905))], [350, () => show(0)],
+        [2200, () => swipe(78, 22)], [420, () => show(3)],
+        [2400, () => swipe(22, 78)], [420, () => show(0)],
       ];
       const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
@@ -4684,11 +4703,11 @@ html.has-intro, html.has-intro body { overflow: hidden; }
     };
     // Flow field: particles follow a slowly shifting current; the pointer stirs a vortex
     document.querySelectorAll('.pg--flow').forEach((el) => {
-      const cols = ['#3E7A7E', '#6FA8A4', '#9FCBC3', '#CFE5DD', '#F3E6C9', '#E9C9A8'];
+      const cols = ['#3E7A7E', '#6FA8A4', '#4E5F8F', '#8E9DC4', '#E8743B', '#B5577E'];
       let ps = [];
       const seed = (w, h) => ({ x: Math.random() * w, y: Math.random() * h, c: cols[(Math.random() * cols.length) | 0], life: 60 + Math.random() * 160 });
       pgCanvas(el, (ctx, w, h, st, t) => {
-        ctx.fillStyle = 'rgba(15, 42, 48, 0.07)'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fillRect(0, 0, w, h);
         const k = 0.0042, z = t * 0.00012;
         ctx.lineWidth = 1.1; ctx.lineCap = 'round';
         for (const p of ps) {
@@ -4698,7 +4717,7 @@ html.has-intro, html.has-intro body { overflow: hidden; }
           ctx.strokeStyle = p.c; ctx.beginPath(); ctx.moveTo(p.x, p.y); p.x += vx; p.y += vy; ctx.lineTo(p.x, p.y); ctx.stroke();
           if (--p.life < 0 || p.x < -5 || p.x > w + 5 || p.y < -5 || p.y > h + 5) Object.assign(p, seed(w, h));
         }
-      }, (ctx, w, h) => { ctx.fillStyle = '#0F2A30'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
+      }, (ctx, w, h) => { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
     });
     // Magnetic field: a grid of needles turns to face the pointer, growing as it comes close
     document.querySelectorAll('.pg--needle').forEach((el) => {
@@ -4712,10 +4731,10 @@ html.has-intro, html.has-intro body { overflow: hidden; }
           const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), target = Math.atan2(dy, dx);
           let da = target - p.a; da = Math.atan2(Math.sin(da), Math.cos(da)); p.a += da * 0.12;
           const f = Math.max(0, 1 - d / R), len = 3 + f * f * 13;
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.35 + f * 0.65})`; ctx.lineWidth = 1.4 + f * 1.4;
+          ctx.strokeStyle = f > 0.55 ? `rgba(232, 116, 59, ${0.5 + f * 0.5})` : `rgba(78, 95, 143, ${0.3 + f * 0.7})`; ctx.lineWidth = 1.4 + f * 1.4;
           ctx.beginPath(); ctx.moveTo(p.x - Math.cos(p.a) * len / 2, p.y - Math.sin(p.a) * len / 2); ctx.lineTo(p.x + Math.cos(p.a) * len / 2, p.y + Math.sin(p.a) * len / 2); ctx.stroke();
         }
-        ctx.fillStyle = '#F3E6C9'; ctx.beginPath(); ctx.arc(tx, ty, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#E8743B'; ctx.beginPath(); ctx.arc(tx, ty, 4, 0, Math.PI * 2); ctx.fill();
       }, (ctx, w, h) => { pts = []; const g = Math.max(18, w / 14); for (let y = g / 2; y < h; y += g) for (let x = g / 2; x < w; x += g) pts.push({ x, y, a: 0 }); });
     });
     // Playground: cursor echo, a trail of circles that follows the pointer (and drifts on its own when idle)
