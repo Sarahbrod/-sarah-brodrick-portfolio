@@ -3336,6 +3336,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
   .home > header.nav .nav__intro .links { column-gap: 12px !important; }
   .home > header.nav .nav__intro, .home > header.nav .nav__tag-1 { width: min(100%, 19em) !important; }
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  .home > header.nav .nav__intro, .home > header.nav .nav__tag-1 { grid-column: 5 / -1 !important; }
+}
 .nav__blurb { margin: 0; font-size: clamp(20px, 1.944vw, 28px); font-weight: 400; -webkit-text-stroke: 0.35px currentColor; line-height: 1.2; letter-spacing: -0.01em; color: #111111; text-wrap: pretty; }
 @media (min-width: 761px) { .nav__blurb { position: relative; top: 4px; } }
 @media (max-width: 760px) { .nav__blurb { font-size: 18px; line-height: 1.22; } }
@@ -3404,6 +3407,19 @@ html body .stage--grid .track .card::before, html body .stage--grid .track .card
   .work--feat .work__about { font-size: 20px; }
 }
 
+
+/* card backgrounds: soft grainy gradients, one colour per project */
+.stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(120% 90% at 8% 6%, #F6EEE8 0%, rgba(246,238,232,0) 42%), radial-gradient(90% 80% at 70% 30%, #E07A3E 0%, rgba(224,122,62,0) 70%), linear-gradient(165deg, #D9A27E 0%, #C8622F 45%, #5A2414 100%); }
+.stage--grid .track .card[data-href="go1.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(100% 70% at 50% 0%, #9DB4C8 0%, rgba(157,180,200,0) 70%), linear-gradient(180deg, #7F97AE 0%, #4F6E8E 55%, #2F4A66 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(45% 40% at 22% 30%, #6F8F5E 0%, rgba(111,143,94,0) 100%), radial-gradient(50% 45% at 78% 70%, #4E7446 0%, rgba(78,116,70,0) 100%), radial-gradient(40% 35% at 70% 18%, #8DA66F 0%, rgba(141,166,111,0) 100%), linear-gradient(160deg, #2E4A2B 0%, #1E3320 100%); }
+.stage--grid .track .card[data-href="fupay.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(110% 80% at 85% 10%, #EDE6F7 0%, rgba(237,230,247,0) 50%), linear-gradient(170deg, #B9A8DE 0%, #8E7BC4 55%, #4D3F7E 100%); }
+.stage--grid .track .card[data-href="sunday.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(110% 85% at 15% 90%, #F6D7DF 0%, rgba(246,215,223,0) 50%), linear-gradient(200deg, #E99AB0 0%, #CF5E82 50%, #6E2440 100%); }
+.stage--grid .track .card[data-href="supermetrics-insights.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(100% 80% at 80% 90%, #CFE6E0 0%, rgba(207,230,224,0) 50%), linear-gradient(150deg, #7DB8AE 0%, #3F8A84 50%, #1D4B4C 100%); }
+/* smaller caption text under the cards */
+.work--pair .work__title { font-size: 14px !important; }
+.work--pair .work__about { margin-top: 6px !important; font-size: clamp(15px, 1.111vw, 17px) !important; line-height: 1.4 !important; letter-spacing: 0 !important; max-width: 30em !important; }
+.work--pair .work__tags { margin-top: 14px !important; }
+.work__tags li { font-size: 11px; padding: 5px 10px; }
 /* Sections under the work: More work index, About, Playground */
 .sec__k { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.15; color: #76767A; }
 .rv { opacity: 0; transform: translateY(18px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0s), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--rd, 0s); }
@@ -3565,6 +3581,26 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       </div>
     </div>
       <div class="work work--pair">
+      <article class="card sxc" data-href="wrylo.html">
+        <div class="sx sx--fp" aria-hidden="true">
+  <div class="fp-phone"><div class="fp-screen wq">
+    <i class="fp-island"></i>
+    <p class="wq-h">Your reading life.</p>
+    <div class="wq-streak"><span class="wq-flame">🔥</span><span class="wq-st"><small>Current streak</small><b>Keep it going!</b></span><span class="wq-days">8<small>days</small></span></div>
+    <div class="wq-mood"><small>Mood curator</small><b>What are you in the mood to read?</b><span class="wq-cta">Find my next read →</span></div>
+    <div class="wq-cur"><div class="wq-curh"><small>Currently reading</small><span>In Progress</span></div>
+      <div class="wq-book"><img src="assets/img/wr-cover-midnight.jpg" alt="" draggable="false"><span><b>The Midnight Library</b><small>Matt Haig</small><span class="wq-pl"><small>Progress</small><small>45%</small></span><span class="wq-bar"><i></i></span></span></div></div>
+  </div></div>
+</div>
+        <div class="card__head"><h2 class="card__title">Wrylo</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2025</span></div><p class="card__out">Designed and built solo</p>
+      </article>
+      <div class="work__cap">
+        <h3 class="work__title">Wrylo</h3>
+        <p class="work__about">A reading tracker app, designed and built solo.</p>
+        <ul class="work__tags" aria-label="Tags"><li>Mobile</li><li>Side project</li><li>2025</li></ul>
+      </div>
+    </div>
+      <div class="work work--pair">
       <article class="card sxc" data-href="fupay.html">
         <div class="sx sx--fy" aria-hidden="true">
   <div class="fy-prod"><img src="assets/img/fp-polo.svg" alt="" draggable="false"><span class="fy-cash">$5 cashback</span></div>
@@ -3624,27 +3660,6 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <p class="work__about">+14% retention from AI summaries of marketing data.</p>
         <ul class="work__tags" aria-label="Tags"><li>SaaS</li><li>AI</li><li>2023</li></ul>
       </div>
-    </div>
-      <div class="work work--pair">
-      <article class="card sxc" data-href="wrylo.html">
-        <div class="sx sx--fp" aria-hidden="true">
-  <div class="fp-phone"><div class="fp-screen wq">
-    <i class="fp-island"></i>
-    <p class="wq-h">Your reading life.</p>
-    <div class="wq-streak"><span class="wq-flame">🔥</span><span class="wq-st"><small>Current streak</small><b>Keep it going!</b></span><span class="wq-days">8<small>days</small></span></div>
-    <div class="wq-mood"><small>Mood curator</small><b>What are you in the mood to read?</b><span class="wq-cta">Find my next read →</span></div>
-    <div class="wq-cur"><div class="wq-curh"><small>Currently reading</small><span>In Progress</span></div>
-      <div class="wq-book"><img src="assets/img/wr-cover-midnight.jpg" alt="" draggable="false"><span><b>The Midnight Library</b><small>Matt Haig</small><span class="wq-pl"><small>Progress</small><small>45%</small></span><span class="wq-bar"><i></i></span></span></div></div>
-  </div></div>
-</div>
-        <div class="card__head"><h2 class="card__title">Wrylo</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2025</span></div><p class="card__out">Designed and built solo</p>
-      </article>
-      <div class="work__cap">
-        <h3 class="work__title">Wrylo</h3>
-        <p class="work__about">A reading tracker app, designed and built solo.</p>
-        <ul class="work__tags" aria-label="Tags"><li>Mobile</li><li>Side project</li><li>2025</li></ul>
-      </div>
-    </div>
     </div>
     </div>
     <div class="modes fade" style="--d:.7" role="group" aria-label="Carousel shape">
@@ -3970,9 +3985,9 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     const gcards = [...document.querySelectorAll('.track .card')];
     gcards.forEach((c, i) => {
       ['card-veil', 'card-scrim'].forEach((cls) => { const v = document.createElement('i'); v.className = cls; v.setAttribute('aria-hidden', 'true'); c.appendChild(v); });
-      c.style.setProperty('background', '#0B0B0B', 'important'); c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
+      c.classList.add('is-settled'); c.style.setProperty('--in', '1'); c.style.setProperty('--veil', '0');
       c.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's'); if (c.parentElement.classList.contains('work')) c.parentElement.style.setProperty('--gd', ((i % 2) * 0.14).toFixed(2) + 's');
-      c.setAttribute('tabindex', '0'); c.setAttribute('role', 'link');
+      c.style.setProperty('background', 'var(--card-bg, #0B0B0B)', 'important'); c.setAttribute('tabindex', '0'); c.setAttribute('role', 'link');
       const go = () => { const href = c.dataset.href; if (!href) return; body.classList.add('is-leaving'); try { sessionStorage.setItem('sb-nav', '1'); } catch (err) {} setTimeout(() => { window.location.href = href; }, reduceMotion ? 0 : 260); };
       (c.closest('.work') || c).addEventListener('click', go);
       c.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
