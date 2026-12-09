@@ -3950,9 +3950,9 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 
 /* About photo: graded toward the dusk palette, soft blue wash and grain */
 .hab__photo { position: relative; margin: 0; overflow: hidden; border-radius: 4px; isolation: isolate; }
-.hab__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 62%; filter: saturate(0.7) contrast(1.05) brightness(1.04) sepia(0.06); }
+.hab__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%; transform: scale(1.12); transform-origin: 68% 72%; filter: saturate(0.55) contrast(1.04) brightness(1.05); }
 .hab__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(180deg, rgba(184, 196, 220, 0.38) 0%, rgba(142, 157, 196, 0.12) 45%, rgba(46, 58, 102, 0.28) 100%); mix-blend-mode: soft-light; }
+  background: linear-gradient(180deg, #B8C4DC 0%, #8E9DC4 50%, #4E5F8F 100%); mix-blend-mode: color; opacity: 0.32; }
 .hab__photo::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.18; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
@@ -4111,7 +4111,7 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
       <p class="hab__lede">I&rsquo;m Sarah, a product designer in London. I help teams turn complex products into ones people adopt and keep using.</p>
       <a class="hab__link" href="about.html" data-transition>More about me <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <figure class="hab__photo rv" style="--rd:.16s"><img src="assets/img/sarah-gallery.jpg" alt="Sarah reading a book on a bench in a gallery" width="1500" height="2000" loading="lazy" decoding="async" onerror="this.remove()"></figure>
+    <figure class="hab__photo rv" style="--rd:.16s"><img src="assets/img/sarah-gallery.jpg" alt="Sarah reading a book on a bench in a gallery" width="1050" height="1400" decoding="async"></figure>
   </section>
 
   <div class="sky">
