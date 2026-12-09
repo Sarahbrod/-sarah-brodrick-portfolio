@@ -4634,6 +4634,16 @@ html body .lg--wr.wr-js .wr-scr .wr-s { box-shadow: 0 -14cqw 0 0 #FFFFFF !import
 html body .lg--wr .wr-sb { transition: background-color 0.45s ease, -webkit-backdrop-filter 0.45s ease, backdrop-filter 0.45s ease, box-shadow 0.45s ease; }
 html body .lg--wr .wr-sb.is-glass { background: rgba(250, 250, 252, 0.72) !important; -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.12); }
 html body .lg--wr .wr-rip { position: absolute; z-index: 4; width: 30cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(20, 22, 30, 0.22) 0%, rgba(20, 22, 30, 0.12) 45%, rgba(20, 22, 30, 0) 70%); opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.2); }
+/* Footer polish: room for the fade above the headline, calmer bottom bar */
+html body .sky .sbf { padding-top: clamp(112px, 10vw, 152px) !important; }
+@media (max-width: 760px) { html body .sky .sbf { padding-top: 96px !important; } }
+html body .sbf__cta span + span { color: #D6DCEA !important; opacity: 1 !important; }
+html body .sbf__mid { border-top-color: rgba(255, 255, 255, 0.12) !important; margin-top: clamp(72px, 7.5vw, 112px) !important; padding-top: 28px !important; }
+html body .sbf__list { gap: 8px 32px !important; }
+html body .sbf__list .link, html body .sbf__list a { font-size: 15px; color: #E3E8F1 !important; }
+html body .sbf__meta { font-size: 14px; color: #A9B4CE !important; letter-spacing: 0.01em; }
+html body .sbf__btn svg { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s; }
+html body .sbf__btn:hover svg { transform: translate(2px, -2px); opacity: 1; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -6101,20 +6111,23 @@ html body .lg--wr .wr-rip { position: absolute; z-index: 4; width: 30cqw; aspect
 
 
 
-  // About -> footer: one continuous dusk gradient across both sections, measured so there is no seam
+  // About -> footer: one continuous dusk gradient across both sections, measured so there is no seam.
+  // Colours are mixed in linear light with a smootherstep curve, so the fade has no muddy band or visible edge.
   (() => {
     const hab = document.querySelector('.sky .hab'), f = document.querySelector('.sky .sbf'), cta = f && f.querySelector('.sbf__cta'); if (!hab || !f || !cta) return;
-    const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    const rampA = ['#E4E7ED', '#DFE3EB', '#D4DAE6', '#C3CCDF', '#ADB9D4', '#96A4C8', '#8292BD', '#7081B0', '#6475A7'].map(hx);
-    const rampB = ['#6475A7', '#5A6B9E', '#4E5E90', '#424F7F', '#36416C', '#2A3358', '#1E2544'].map(hx);
-    const at = (ramp, t) => { t = Math.max(0, Math.min(1, t)); const x = t * (ramp.length - 1), i = Math.min(ramp.length - 2, Math.floor(x)); return mix(ramp[i], ramp[i + 1], x - i); };
-    const ease = (t) => t * t * (3 - 2 * t);
+    const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    const lin = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    const srgb = (c) => c.map((v) => Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)));
+    const ramp = (list) => list.map((h) => lin(hx(h)));
+    const at = (r, t) => { t = Math.max(0, Math.min(1, t)); const x = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(x)), u = x - i; return r[i].map((v, k) => v + (r[i + 1][k] - v) * u); };
+    const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    const rampA = ramp(['#E4E7ED', '#D9DEE8', '#C3CCDE', '#A5B2D0', '#8695C0', '#6B7DAE', '#5F70A3']);
+    const rampB = ramp(['#5F70A3', '#53639A', '#46558A', '#3A4779', '#2F3A66', '#252E54', '#1C2343']);
     const paint = () => {
       const y0 = hab.offsetTop, hh = hab.offsetHeight, fy = f.offsetTop, fh = f.offsetHeight;
-      const A = y0 + hh * 0.68, B = fy + cta.offsetTop - 8, C = fy + fh;
-      const col = (y) => y <= A ? hx('#E4E7ED') : y <= B ? at(rampA, ease((y - A) / (B - A))) : at(rampB, (y - B) / (C - B));
-      const grad = (top, h) => { const st = []; for (let k = 0; k <= 40; k++) { const y = top + h * k / 40; const c = col(y); st.push(`rgb(${c}) ${(k * 2.5).toFixed(1)}%`); } return `linear-gradient(180deg, ${st.join(', ')})`; };
+      const B = fy + cta.offsetTop - 4, A = Math.max(y0 + hh * 0.78, B - Math.min(440, Math.max(280, innerHeight * 0.42))), C = fy + fh;
+      const col = (y) => y <= A ? rampA[0] : y <= B ? at(rampA, smoother((y - A) / (B - A))) : at(rampB, (y - B) / (C - B));
+      const grad = (top, h) => { const st = []; for (let k = 0; k <= 64; k++) { const c = srgb(col(top + h * k / 64)); st.push(`rgb(${c}) ${(k * 100 / 64).toFixed(2)}%`); } return `linear-gradient(180deg, ${st.join(', ')})`; };
       hab.style.setProperty('background', grad(y0, hh), 'important');
       f.style.setProperty('background', grad(fy, fh), 'important');
     };
