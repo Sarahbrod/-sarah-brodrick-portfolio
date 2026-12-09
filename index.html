@@ -3920,7 +3920,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 /* ===== Top three cards: one family, three distinct grounds ===== */
 .stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 15% 100%, rgba(184, 196, 220, 0.5) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 45%, #4E5F8F 100%); }
 .stage--grid .track .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 18, 12, 0.12), rgba(20, 18, 12, 0.22)), url("assets/img/go1-walk.jpg") 50% 38% / cover no-repeat, #D7D6D1; }
-.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(50% 80% at 78% 110%, rgba(243, 230, 201, 0.75) 0%, rgba(243, 230, 201, 0) 70%), linear-gradient(160deg, #E4E9F2 0%, #C8D3E3 45%, #9FAED0 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(50% 80% at 78% 110%, rgba(221, 227, 236, 0.55) 0%, rgba(221, 227, 236, 0) 70%), linear-gradient(160deg, #C9D5EC 0%, #A2B4DE 45%, #7489C2 100%); }
 html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { color: rgba(255, 255, 255, 0.92) !important; }
 /* ===== Go1: uploader inside a browser window, like Supermetrics ===== */
 .lg--g1 { font-size: inherit !important; }
@@ -4002,6 +4002,18 @@ html body .lg--g1 .up__bar i { background: #4E5424 !important; }
 html body .lg--g1 .up__spin { border-color: rgba(15, 17, 20, 0.14) !important; border-top-color: #16171A !important; }
 html body .lg--g1 .up__zone { color: #5E6168 !important; background-color: rgba(15, 17, 20, 0.025) !important; border-color: rgba(15, 17, 20, 0.22) !important; }
 html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #4E5424; }
+
+/* ===== Order: Playground before About; About now sits in the sky band above the footer ===== */
+html body section.play { margin-top: clamp(144px, 13.333vw, 192px) !important; padding-top: 0 !important; padding-bottom: 0 !important; background: none !important; }
+html body .play__prev { background: #EEF0F4; box-shadow: none; }
+html body .sky { margin-top: clamp(144px, 13.333vw, 192px) !important; }
+html body .sky .hab { margin-top: 0 !important; padding-top: clamp(96px, 9vw, 128px); }
+@media (max-width: 760px) { html body section.play { margin-top: 112px !important; } html body .sky { margin-top: 96px !important; } html body .sky .hab { padding-top: 72px; } }
+/* Go1: dark website inside the browser, light product panel on top */
+html body .lg--g1 .bw__view { background: linear-gradient(160deg, #23251D 0%, #1A1C16 55%, #121310 100%) !important; }
+html body .lg--g1 .bw__f--a { background: #5A6230; opacity: 0.45; } html body .lg--g1 .bw__f--b { background: #3E4236; opacity: 0.6; }
+html body .lg--g1 .bw__bar { background: rgba(40, 42, 34, 0.98) !important; border-bottom-color: rgba(255, 255, 255, 0.06) !important; }
+html body .lg--g1 .bw__url { background: rgba(255, 255, 255, 0.08) !important; color: rgba(244, 242, 230, 0.7) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4131,16 +4143,6 @@ html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #4E5424; }
   </section>
 
 
-  <section class="hab grid" aria-labelledby="hab-h">
-    <h2 class="sec__k hab__k rv" id="hab-h">About</h2>
-    <div class="hab__text rv" style="--rd:.08s">
-      <p class="hab__lede">I&rsquo;m Sarah, a product designer in London. I help teams turn complex products into ones people adopt and keep using.</p>
-      <a class="hab__link" href="about.html" data-transition>More about me <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <figure class="hab__photo rv" style="--rd:.16s"><img src="assets/img/sarah-gallery.jpg" alt="Sarah reading a book on a bench in a gallery" width="1050" height="1400" decoding="async"></figure>
-  </section>
-
-  <div class="sky">
   <section class="play grid" aria-labelledby="play-h">
     <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p></div>
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
@@ -4163,6 +4165,16 @@ html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #4E5424; }
         <p class="play__t">Elastic strings</p>
         <p class="play__m">Interaction &middot; 2026</p>
       </div>
+  </section>
+
+  <div class="sky">
+  <section class="hab grid" aria-labelledby="hab-h">
+    <h2 class="sec__k hab__k rv" id="hab-h">About</h2>
+    <div class="hab__text rv" style="--rd:.08s">
+      <p class="hab__lede">I&rsquo;m Sarah, a product designer in London. I help teams turn complex products into ones people adopt and keep using.</p>
+      <a class="hab__link" href="about.html" data-transition>More about me <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <figure class="hab__photo rv" style="--rd:.16s"><img src="assets/img/sarah-gallery.jpg" alt="Sarah reading a book on a bench in a gallery" width="1050" height="1400" decoding="async"></figure>
   </section>
 
   <footer class="sbf" data-reveal>
