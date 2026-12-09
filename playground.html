@@ -65,16 +65,16 @@ a { color: inherit; }
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [
     { t: 'Flow field', k: 'Generative', live: 'flow', ar: '4/5' },
-    { t: 'Wrylo home', k: 'iOS app', img: 'assets/img/wrv-home.jpg', ar: '9/16', bg: '#FFFFFF' },
+    { t: 'Wrylo home', k: 'iOS app', img: 'assets/img/wrv-home.webp', ar: '9/16', bg: '#FFFFFF' },
     { t: 'Magnetic field', k: 'Interaction', live: 'needle', ar: '1/1' },
-    { t: 'Gallery afternoon', k: 'Photo', img: 'assets/img/sarah-gallery.jpg', ar: '3/4' },
+    { t: 'Gallery afternoon', k: 'Photo', img: 'assets/img/sarah-gallery.webp', ar: '3/4' },
     { t: 'Dot field loader', k: 'Motion', live: 'dots', ar: '4/5' },
     { t: 'Fupay sign-up', k: 'Fintech', img: 'assets/img/fp-cover.webp', ar: '4/3', bg: '#FFFFFF' },
     { t: 'Cursor echo', k: 'Interaction', live: 'echo', ar: '4/3' },
-    { t: 'Wrylo forum', k: 'iOS app', img: 'assets/img/wrv-forum.jpg', ar: '9/16', bg: '#FFFFFF' },
+    { t: 'Wrylo forum', k: 'iOS app', img: 'assets/img/wrv-forum.webp', ar: '9/16', bg: '#FFFFFF' },
     { t: 'Quick insights', k: 'AI summaries', img: 'assets/img/qi-cover-cut.webp', ar: '4/3', bg: '#FFFFFF' },
-    { t: 'Go1 upload', k: 'EdTech', img: 'assets/img/go1-walk.jpg', ar: '1/1' },
-    { t: 'Sunday', k: 'Hospitality', img: 'assets/img/sunday-card-bg.jpg', ar: '4/5' },
+    { t: 'Go1 upload', k: 'EdTech', img: 'assets/img/go1-walk.webp', ar: '1/1' },
+    { t: 'Sunday', k: 'Hospitality', img: 'assets/img/sunday-card-bg.webp', ar: '4/5' },
     { t: 'Curved glass', k: 'Study', img: 'assets/img/about.jpg', ar: '4/5' },
   ];
   const field = document.getElementById('field');
@@ -136,7 +136,7 @@ a { color: inherit; }
   addEventListener('pointerleave', () => { pointer.x = pointer.y = -1; });
 
   // Live pieces
-  const cols1 = ['#3E7A7E', '#6FA8A4', '#4E5F8F', '#8E9DC4', '#E8743B', '#B5577E'];
+  const cols1 = ['#D63C3C', '#E86464', '#EE8FB0', '#F4B8CB', '#7D828C', '#B4B8C0'];
   const prep = (el) => {
     const cv = el.querySelector('canvas'); if (!cv) return null;
     const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
