@@ -4618,10 +4618,10 @@ html body .play__open.hab__link { display: inline-block !important; font-size: 1
 /* Hero keywords: each one acts out its word on hover */
 html body .hw { display: inline-block; position: relative; cursor: default; }
 html body .hw > span { display: inline-block; }
-/* adoption: the word gets picked up like a selected layer: a soft grey-blue box with handles snaps around it */
-html body .hw--adopt::before { content: ""; position: absolute; z-index: -1; inset: 0.02em -0.08em -0.04em -0.1em; border: 1px solid #A9B6C9; border-radius: 2px; background: rgba(216, 223, 233, 0.55); opacity: 0; transform: scale(1.06); transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
-html body .hw--adopt::after { content: ""; position: absolute; z-index: 1; inset: calc(0.02em - 3px) calc(-0.08em - 3px) calc(-0.04em - 3px) calc(-0.1em - 3px); background: linear-gradient(#FFFFFF, #FFFFFF) 1px 1px / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 0 0 / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 1px calc(100% - 1px) / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 0 100% / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) calc(100% - 1px) 1px / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 100% 0 / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) calc(100% - 1px) calc(100% - 1px) / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 100% 100% / 7px 7px no-repeat; opacity: 0; transform: scale(1.06); transition: opacity 0.3s ease 0.08s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s; pointer-events: none; }
-html body .hw--adopt:hover::before, html body .hw--adopt:hover::after { opacity: 1; transform: none; }
+/* adoption: letters drop in and take their place one by one, landing in grey-blue before settling to ink */
+html body .hw--adopt:hover > span { animation: hw-join 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 55ms) both; }
+@keyframes hw-join { 0% { transform: translateY(-0.35em); opacity: 0; color: #A9B6C9; } 55% { transform: translateY(0.03em); opacity: 1; color: #A9B6C9; } 100% { transform: none; opacity: 1; color: inherit; } }
+@media (prefers-reduced-motion: reduce) { html body .hw--adopt:hover > span { animation: none; } }
 html body .hero__tag { isolation: isolate; }
 /* retention: every letter loops round and comes back */
 html body .hw--ret { perspective: 500px; } html body .hw--ret > span { transform-origin: 50% 55%; backface-visibility: visible; }
@@ -4653,7 +4653,7 @@ html body .hw--grow:hover > span { transform: translateY(calc(var(--i) * -0.045e
     </nav>
     </div>
     <div class="hero">
-      <h1 class="hero__tag fade" style="--d:.1" aria-label="SaaS Product Designer for adoption, retention &amp; growth"><span aria-hidden="true">SaaS Product Designer for<br> <span class="hw hw--adopt">adoption</span>, <span class="hw hw--ret"><span style="--i:0">r</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">t</span><span style="--i:6">i</span><span style="--i:7">o</span><span style="--i:8">n</span></span> &amp; <span class="hw hw--grow"><span style="--i:0">g</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">w</span><span style="--i:4">t</span><span style="--i:5">h</span></span></span></h1>
+      <h1 class="hero__tag fade" style="--d:.1" aria-label="SaaS Product Designer for adoption, retention &amp; growth"><span aria-hidden="true">SaaS Product Designer for<br> <span class="hw hw--adopt"><span style="--i:0">a</span><span style="--i:1">d</span><span style="--i:2">o</span><span style="--i:3">p</span><span style="--i:4">t</span><span style="--i:5">i</span><span style="--i:6">o</span><span style="--i:7">n</span></span>, <span class="hw hw--ret"><span style="--i:0">r</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">t</span><span style="--i:6">i</span><span style="--i:7">o</span><span style="--i:8">n</span></span> &amp; <span class="hw hw--grow"><span style="--i:0">g</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">w</span><span style="--i:4">t</span><span style="--i:5">h</span></span></span></h1>
       <p class="hero__intro fade" style="--d:.2">I love collaborating with great teams, solving business problems through design, and turning ideas into real products.</p>
     </div>
   </header>
