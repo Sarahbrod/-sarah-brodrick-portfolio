@@ -4618,9 +4618,11 @@ html body .play__open.hab__link { display: inline-block !important; font-size: 1
 /* Hero keywords: each one acts out its word on hover */
 html body .hw { display: inline-block; position: relative; cursor: default; }
 html body .hw > span { display: inline-block; }
-/* adoption: a highlight is taken up behind the word, left to right */
-html body .hw--adopt { background: linear-gradient(#C3CDE0, #C3CDE0) 0 88% / 0% 0.32em no-repeat; transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-html body .hw--adopt:hover { background-size: 100% 0.32em; }
+/* adoption: the word gets picked up like a selected layer: a soft grey-blue box with handles snaps around it */
+html body .hw--adopt::before { content: ""; position: absolute; z-index: -1; inset: 0.02em -0.08em -0.04em -0.1em; border: 1px solid #A9B6C9; border-radius: 2px; background: rgba(216, 223, 233, 0.55); opacity: 0; transform: scale(1.06); transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
+html body .hw--adopt::after { content: ""; position: absolute; z-index: 1; inset: calc(0.02em - 3px) calc(-0.08em - 3px) calc(-0.04em - 3px) calc(-0.1em - 3px); background: linear-gradient(#FFFFFF, #FFFFFF) 1px 1px / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 0 0 / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) 1px calc(100% - 1px) / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 0 100% / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) calc(100% - 1px) 1px / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 100% 0 / 7px 7px no-repeat, linear-gradient(#FFFFFF, #FFFFFF) calc(100% - 1px) calc(100% - 1px) / 5px 5px no-repeat, linear-gradient(#A9B6C9, #A9B6C9) 100% 100% / 7px 7px no-repeat; opacity: 0; transform: scale(1.06); transition: opacity 0.3s ease 0.08s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s; pointer-events: none; }
+html body .hw--adopt:hover::before, html body .hw--adopt:hover::after { opacity: 1; transform: none; }
+html body .hero__tag { isolation: isolate; }
 /* retention: every letter loops round and comes back */
 html body .hw--ret { perspective: 500px; } html body .hw--ret > span { transform-origin: 50% 55%; backface-visibility: visible; }
 html body .hw--ret:hover > span { animation: hw-loop 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 45ms) both; }
