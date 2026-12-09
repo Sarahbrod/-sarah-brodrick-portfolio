@@ -3321,7 +3321,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 .modes, .edge, .cursor { display: none !important; }
 /* header: name, then the tagline beside a short intro, links under the intro */
 @media (min-width: 761px) {
-  .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: clamp(128px, 11.111vw, 160px) !important; }
+  .home > header.nav { align-items: start; row-gap: 0 !important; padding-bottom: clamp(152px, 13.333vw, 192px) !important; }
   .home > header.nav .brand { grid-column: 1 / 7 !important; grid-row: 1; }
   .home > header.nav .nav__tag-1 { grid-column: 7 / -1 !important; grid-row: 1; text-align: left !important; justify-self: end !important; width: min(100%, 17em); max-width: none; margin: 0 !important; }
   .home > header.nav .nav__intro { grid-column: 7 / -1 !important; grid-row: 2; display: grid; gap: 24px; margin-top: 16px; }
@@ -3340,7 +3340,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 @media (min-width: 761px) { .nav__blurb { position: relative; top: 4px; } }
 @media (max-width: 760px) { .nav__blurb { font-size: 18px; line-height: 1.22; } }
 @media (max-width: 360px) { .nav__blurb { font-size: 17px; } }
-@media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 12px; } .home > header.nav { padding-bottom: 72px !important; } .home > header.nav .nav__tag-1 { margin-top: 14px !important; } .home > header.nav .nav__tag-1, .home > header.nav .nav__intro { justify-self: start !important; text-align: left !important; } }
+@media (max-width: 760px) { .nav__intro { display: grid; gap: 14px; margin-top: 12px; } .home > header.nav { padding-bottom: 88px !important; } .home > header.nav .nav__tag-1 { margin-top: 14px !important; } .home > header.nav .nav__tag-1, .home > header.nav .nav__intro { justify-self: start !important; text-align: left !important; } }
 @media (min-width: 1200px) {
   /* 12 columns: name on 1-3, tagline on 4-6, intro lined up with the right-hand card on 7-12 */
   .home > header.nav .brand { grid-column: 1 / 4 !important; }
@@ -3419,7 +3419,7 @@ html body .stage--grid .track .card::before, html body .stage--grid .track .card
 .more__arrow { grid-column: 12; grid-row: 1; justify-self: end; font-size: 18px; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 @media (hover: hover) { .more__row:hover .more__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .more__row:hover .more__arrow { transform: translateX(4px); } }
 .more__row:focus-visible { outline: 2px solid #111111; outline-offset: 4px; }
-.hab { margin-top: clamp(128px, 13.333vw, 192px); align-items: start; row-gap: 24px; }
+.hab { margin-top: clamp(144px, 13.333vw, 192px); align-items: start; row-gap: 24px; }
 .hab__k { grid-column: 1 / 4; }
 .hab__text { grid-column: 4 / 10; }
 .hab__lede { margin: 0; font-size: clamp(24px, 2.222vw, 32px); line-height: 1.25; letter-spacing: -0.015em; color: #111111; max-width: 21em; }
@@ -3507,7 +3507,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     </a>
     <p class="nav__tag nav__tag-1 fade" style="--d:.1">SaaS Product Designer for<br> adoption, retention &amp; growth</p>
     <div class="nav__intro fade" style="--d:.2">
-      <p class="nav__blurb">Placeholder: a short line about you, the products you design and the teams you work with.</p>
+      <p class="nav__blurb">I love collaborating with great teams, solving business problems through design, and turning ideas into real products.</p>
     <nav aria-label="Primary">
       <ul class="links fade" style="--d:.16">
         <li><a class="link" href="about.html" data-transition>About</a></li>
@@ -3564,7 +3564,68 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <ul class="work__tags" aria-label="Tags"><li>EdTech</li><li>Product</li><li>2023</li></ul>
       </div>
     </div>
-      <div class="work work--feat">
+      <div class="work work--pair">
+      <article class="card sxc" data-href="fupay.html">
+        <div class="sx sx--fy" aria-hidden="true">
+  <div class="fy-prod"><img src="assets/img/fp-polo.svg" alt="" draggable="false"><span class="fy-cash">$5 cashback</span></div>
+  <p class="fy-total"><span>$</span>79<small>.60</small></p>
+  <p class="fy-k">Pay in 4 · 0% interest</p>
+  <div class="fy-plan">
+    <div class="fy-pay is-paid"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em><span>Today</span><b>$19.90</b></div>
+    <div class="fy-pay"><i></i><span>15 May</span><b>$19.90</b></div>
+    <div class="fy-pay"><i></i><span>29 May</span><b>$19.90</b></div>
+    <div class="fy-pay"><i></i><span>12 Jun</span><b>$19.90</b></div>
+  </div>
+</div>
+        <div class="card__head"><h2 class="card__title">Fupay</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2021</span></div><p class="card__out">+17.5% conversion</p>
+      </article>
+      <div class="work__cap">
+        <h3 class="work__title">Fupay</h3>
+        <p class="work__about">+17.5% conversion from a simpler sign-up for a buy now, pay later app.</p>
+        <ul class="work__tags" aria-label="Tags"><li>Fintech</li><li>Growth</li><li>2021</li></ul>
+      </div>
+    </div>
+      <div class="work work--pair">
+      <article class="card sxc" data-href="sunday.html">
+        <div class="sx sx--su4" aria-hidden="true">
+  <div class="su4-card">
+    <p class="su4-k">Revenue <span>Today</span></p>
+    <p class="su4-num"><span>€</span>12,480</p>
+    <span class="su4-delta">+18% vs last Friday</span>
+    <svg class="su4-chart" viewBox="0 0 200 80" preserveAspectRatio="none"><defs><linearGradient id="su4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1F21" stop-opacity="0.14"/><stop offset="1" stop-color="#1E1F21" stop-opacity="0"/></linearGradient></defs><path d="M0 66 C20 64 30 58 45 60 S70 44 88 46 S118 30 134 34 S165 14 200 10 L200 80 L0 80Z" fill="url(#su4g)"/><path d="M0 66 C20 64 30 58 45 60 S70 44 88 46 S118 30 134 34 S165 14 200 10" fill="none" stroke="#1E1F21" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+    <i class="su4-dot"></i>
+    <div class="su4-axis"><span>12pm</span><span>4pm</span><span>8pm</span></div>
+    <span class="su4-chip"><em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em>Table 12 paid<b>€86</b></span>
+  </div>
+</div>
+        <div class="card__head"><h2 class="card__title">Sunday</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2026</span></div><p class="card__out">Coming soon</p>
+      </article>
+      <div class="work__cap">
+        <h3 class="work__title">Sunday</h3>
+        <p class="work__about">Live takings for restaurant teams. Coming soon.</p>
+        <ul class="work__tags" aria-label="Tags"><li>Hospitality</li><li>Data</li><li>2026</li></ul>
+      </div>
+    </div>
+      <div class="work work--pair">
+      <article class="card sxc" data-href="supermetrics-insights.html">
+        <div class="sx sx--sb" aria-hidden="true">
+  <div class="sb-list"><p class="sb-list__t">Insights <sup>3</sup></p>
+    <div class="sb-row is-on"><span><b>Meta Ads</b><i>Spend up 18%</i></span><em class="sb-tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></div>
+    <div class="sb-row"><span><b>Google Ads</b><i>Best channel this week</i></span><em class="sb-ring"></em></div>
+    <div class="sb-row is-dim"><span><b>TikTok Ads</b><i>Clicks rising</i></span><em class="sb-ring"></em></div>
+  </div>
+  <div class="sb-trend"><small>Leads</small><svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 L16 34 L32 36 L48 26 L64 22 L80 13 L100 8" fill="none" stroke="#8DB7FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M0 38 L16 34 L32 36 L48 26 L64 22 L80 13 L100 8 L100 46 L0 46Z" fill="rgba(141,183,255,0.16)"/></svg><b>+31%</b></div>
+  <div class="sb-glass"><p>Meta spend rose 18% while cost per lead fell to €4.20.</p><span class="sb-chip">AI summary</span></div>
+</div>
+        <div class="card__head"><h2 class="card__title">Supermetrics</h2><span class="card__sep" aria-hidden="true">/</span><span class="card__year">2023</span></div><p class="card__out">+14% retention</p>
+      </article>
+      <div class="work__cap">
+        <h3 class="work__title">Supermetrics</h3>
+        <p class="work__about">+14% retention from AI summaries of marketing data.</p>
+        <ul class="work__tags" aria-label="Tags"><li>SaaS</li><li>AI</li><li>2023</li></ul>
+      </div>
+    </div>
+      <div class="work work--pair">
       <article class="card sxc" data-href="wrylo.html">
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -3585,6 +3646,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
       </div>
     </div>
     </div>
+    </div>
     <div class="modes fade" style="--d:.7" role="group" aria-label="Carousel shape">
       <button class="mode" type="button" data-mode="ring" aria-pressed="true" aria-label="Ring"><svg viewBox="0 0 100 100" width="24" height="24" fill="currentColor" aria-hidden="true"><g> <path d="m53.215 73.797c-0.60938 2.2656 1.1328 3.8477 2.4453 5.4258 1.8633 2.2422 5.5078 0.73438 5.2422-2.168l-1.0039-11.086c-0.17188-1.9062 0.51562-3.793 1.8711-5.1406l4.1914-4.168c2.3086-2.2969 1.2617-6.2344-1.8867-7.0781-2.2539-0.60156-4.5703 0.73438-5.1719 2.9883l-1.8203 6.7891c-0.88281 3.293-2.418 6.1523-4.6094 8.5859-0.89844 0.99609-1.7539 1.7305-2.5703 2.2031-1.9492 1.168-2.4258-0.20313-4.2656-0.69922-1.3867-0.37109-2.957-0.054688-4.7109 0.94922-0.39062 0.22266-0.78906 0.48828-1.1953 0.79687-1.0938 0.82813-3.0781-0.22656-2.7227-1.5508 0.60547-2.2695-1.1328-3.8516-2.4453-5.4297-1.8672-2.2422-5.5078-0.73438-5.2461 2.168l1.0078 11.086c0.17188 1.9062-0.51562 3.793-1.8711 5.1406l-4.1914 4.168c-2.3125 2.2969-1.2617 6.2344 1.8828 7.0781 2.2539 0.60156 4.5703-0.73438 5.1758-2.9883l1.8203-6.7891c0.87891-3.2891 2.418-6.1523 4.6094-8.582 0.89844-0.99609 1.7539-1.7344 2.5703-2.207 1.9492-1.168 2.4258 0.20703 4.2656 0.69922 1.3867 0.37109 2.957 0.054688 4.7109-0.94922 0.39062-0.22266 0.78906-0.48828 1.1953-0.79687 1.0938-0.82422 3.0781 0.22656 2.7227 1.5547z"/> <path d="m64.855 30.355c-0.60938 2.2695 1.1328 3.8516 2.4453 5.4297 1.8633 2.2422 5.5078 0.73438 5.2422-2.168l-1.0039-11.086c-0.17187-1.9062 0.51172-3.793 1.8711-5.1406l4.1914-4.168c2.3086-2.2969 1.2617-6.2344-1.8867-7.0781-2.2539-0.60156-4.5703 0.73438-5.1758 2.9883l-1.8164 6.7891c-0.88281 3.2891-2.418 6.1523-4.6133 8.582-0.89844 0.99609-1.7539 1.7344-2.5664 2.207-1.9492 1.168-2.4258-0.20703-4.2695-0.69922-1.3828-0.37109-2.9531-0.054688-4.707 0.94922-0.39453 0.22266-0.79297 0.48828-1.1953 0.79687-1.0938 0.82422-3.0781-0.22656-2.7227-1.5547 0.60547-2.2656-1.1367-3.8477-2.4492-5.4258-1.8633-2.2422-5.5039-0.73438-5.2422 2.168l1.0039 11.086c0.17578 1.9062-0.51172 3.793-1.8711 5.1406l-4.1914 4.168c-2.3086 2.2969-1.2578 6.2344 1.8867 7.0781 2.2539 0.60156 4.5703-0.73438 5.1758-2.9883l1.8164-6.7891c0.88281-3.293 2.4219-6.1523 4.6133-8.5859 0.89844-0.99609 1.7539-1.7305 2.5664-2.2031 1.9492-1.168 2.4258 0.20313 4.2695 0.69922 1.3867 0.37109 2.9531 0.054688 4.707-0.94922 0.39453-0.22266 0.79297-0.48828 1.1992-0.79687 1.0938-0.82813 3.0742 0.22656 2.7227 1.5508z"/> <path d="m26.203 52.82c-2.2656-0.60547-3.8477 1.1367-5.4258 2.4492-2.2422 1.8633-0.73438 5.5039 2.168 5.2422l11.086-1.0039c1.9062-0.17578 3.793 0.51172 5.1406 1.8672l4.168 4.1914c2.2969 2.3125 6.2344 1.2617 7.0781-1.8828 0.60156-2.2539-0.73438-4.5703-2.9883-5.1758l-6.7891-1.8164c-3.293-0.88281-6.1523-2.4219-8.5859-4.6133-0.99609-0.89844-1.7305-1.7539-2.2031-2.5664-1.168-1.9531 0.20313-2.4258 0.69922-4.2695 0.37109-1.3867 0.054688-2.957-0.94922-4.7109-0.22266-0.39062-0.48828-0.78906-0.79687-1.1953-0.82813-1.0938 0.22656-3.0781 1.5508-2.7227 2.2695 0.60938 3.8516-1.1328 5.4297-2.4453 2.2422-1.8633 0.73438-5.5078-2.168-5.2422l-11.086 1.0039c-1.9062 0.17187-3.793-0.51172-5.1406-1.8711l-4.168-4.1914c-2.2969-2.3086-6.2344-1.2617-7.0781 1.8867-0.60156 2.2539 0.73438 4.5703 2.9883 5.1719l6.7891 1.8203c3.2891 0.88281 6.1523 2.418 8.582 4.6133 0.99609 0.89453 1.7344 1.7539 2.207 2.5664 1.168 1.9492-0.20703 2.4258-0.69922 4.2656-0.37109 1.3867-0.054688 2.957 0.94922 4.7109 0.22266 0.39453 0.48828 0.79297 0.79687 1.1953 0.82422 1.0938-0.22656 3.0781-1.5547 2.7227z"/> <path d="m69.645 64.461c-2.2695-0.60938-3.8516 1.1328-5.4297 2.4453-2.2422 1.8633-0.73438 5.5078 2.168 5.2422l11.086-1.0039c1.9062-0.17188 3.793 0.51172 5.1406 1.8711l4.168 4.1914c2.2969 2.3086 6.2344 1.2617 7.0781-1.8867 0.60156-2.2539-0.73438-4.5703-2.9883-5.1719l-6.7891-1.8203c-3.2891-0.88281-6.1523-2.418-8.582-4.6094-0.99609-0.89844-1.7344-1.7539-2.207-2.5703-1.168-1.9492 0.20703-2.4258 0.69922-4.2656 0.37109-1.3867 0.054688-2.957-0.94922-4.7109-0.22266-0.39062-0.48828-0.78906-0.79687-1.1953-0.82422-1.0938 0.22656-3.0781 1.5547-2.7227 2.2656 0.60547 3.8477-1.1328 5.4258-2.4453 2.2422-1.8672 0.73438-5.5078-2.168-5.2461l-11.086 1.0078c-1.9062 0.17188-3.793-0.51562-5.1406-1.8711l-4.168-4.1914c-2.2969-2.3125-6.2344-1.2617-7.0781 1.8828-0.60156 2.2539 0.73438 4.5703 2.9883 5.1758l6.7891 1.8203c3.293 0.87891 6.1523 2.418 8.5859 4.6094 0.99609 0.89844 1.7305 1.7539 2.2031 2.5664 1.168 1.9531-0.20313 2.4297-0.69922 4.2695-0.37109 1.3867-0.054688 2.957 0.94922 4.7109 0.22266 0.39062 0.48828 0.78906 0.79687 1.1953 0.82813 1.0938-0.22656 3.0781-1.5508 2.7227z"/> </g></svg></button>
       <button class="mode" type="button" data-mode="coverflow" aria-pressed="false" aria-label="Coverflow"><svg viewBox="14 3 72 94" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m27.84 39.238c0.33594 9.3359 5.6953 17.863 15.66 17.891-5.3398 5.0898-8.3164 11.344-8.4844 17.828l-0.57031 22.043-0.78516-22.047c-0.33594-9.3359-5.6953-17.867-15.66-17.895 5.3398-5.0898 8.3164-11.344 8.4844-17.824l0.57031-22.043z"/> <path d="m47.09 32.145c0.33203 9.3359 5.6953 17.863 15.66 17.891-5.3398 5.0898-8.3164 11.344-8.4844 17.828l-0.57031 22.043-0.78516-22.047c-0.33594-9.3359-5.6953-17.867-15.66-17.895 5.3398-5.0898 8.3164-11.344 8.4844-17.824l0.57031-22.043z"/> <path d="m66.34 25.047c0.33203 9.3359 5.6953 17.867 15.66 17.895-5.3398 5.0898-8.3164 11.344-8.4844 17.824l-0.57031 22.043-0.78516-22.047c-0.33594-9.3359-5.6953-17.863-15.66-17.891 5.3398-5.0898 8.3164-11.344 8.4844-17.828l0.57031-22.043z"/></svg></button>
@@ -3593,34 +3655,11 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
     </div>
   </main>
 
-  <section class="more grid rv" aria-labelledby="more-h">
-    <h2 class="sec__k" id="more-h">More work</h2>
-    <ul class="more__list">
-        <li><a class="more__row" href="supermetrics-insights.html" data-transition>
-          <span class="more__name">Supermetrics</span>
-          <span class="more__about">AI summaries of marketing data.</span>
-          <span class="more__res">+14% retention</span>
-          <span class="more__year">2023</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="more__row" href="fupay.html" data-transition>
-          <span class="more__name">Fupay</span>
-          <span class="more__about">A simpler sign-up for a buy now, pay later app.</span>
-          <span class="more__res">+17.5% conversion</span>
-          <span class="more__year">2021</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="more__row" href="sunday.html" data-transition>
-          <span class="more__name">Sunday</span>
-          <span class="more__about">Live takings for restaurant teams.</span>
-          <span class="more__res">Coming soon</span>
-          <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-    </ul>
-  </section>
 
   <section class="hab grid" aria-labelledby="hab-h">
     <h2 class="sec__k hab__k rv" id="hab-h">About</h2>
     <div class="hab__text rv" style="--rd:.08s">
-      <p class="hab__lede">I&rsquo;m Sarah, a product designer in London. I help SaaS teams turn complex products into ones people adopt and keep using.</p>
+      <p class="hab__lede">I&rsquo;m Sarah, a product designer in London. I help teams turn complex products into ones people adopt and keep using.</p>
       <a class="hab__link" href="about.html" data-transition>More about me <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="hab__photo rv" style="--rd:.16s" role="img" aria-label="Portrait placeholder"></div>
