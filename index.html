@@ -4348,6 +4348,55 @@ html body .sbf__btn { background: #161A2E !important; color: #FFFFFF !important;
 html body .sbf__mid { border-top-color: rgba(255, 255, 255, 0.16) !important; }
 html body .sbf__list a { color: #DDE3EC !important; } html body .sbf__list a:hover { color: #FFFFFF !important; }
 html body .sbf__meta { color: #B8C4DC !important; }
+
+/* ===== Wrylo phone v4: script-driven, crisp ===== */
+html body .lg--wr.wr-js .wr-scr .wr-s { animation: none !important; transition: none !important; opacity: 1 !important; filter: none !important; box-shadow: none !important; border-radius: 0 !important; will-change: transform; }
+html body .lg--wr.wr-js .wr-tap { left: 0; top: 0; margin: -1.1em 0 0 -1.1em; animation: none !important; opacity: 0; z-index: 6; }
+html body .lg--wr .wr-copy .wr-tag { filter: none !important; }
+html body .lg--wr .wr-copy .wr-tag.is-out { transform: translateY(-0.35em) !important; }
+/* Wrylo backdrop: softer merge between the colours */
+html body .stage--grid .track .card[data-href="wrylo.html"]::before {
+  background: radial-gradient(70% 95% at 22% 26%, rgba(212, 194, 174, 0.62) 0%, rgba(212, 194, 174, 0.34) 30%, rgba(212, 194, 174, 0.12) 58%, rgba(212, 194, 174, 0) 85%),
+    radial-gradient(75% 100% at 80% 76%, rgba(104, 122, 134, 0.72) 0%, rgba(104, 122, 134, 0.36) 35%, rgba(104, 122, 134, 0.12) 62%, rgba(104, 122, 134, 0) 90%),
+    radial-gradient(80% 70% at 8% 100%, rgba(86, 102, 114, 0.5) 0%, rgba(86, 102, 114, 0) 80%),
+    radial-gradient(70% 70% at 100% 0%, rgba(40, 45, 54, 0.75) 0%, rgba(40, 45, 54, 0) 80%) !important; }
+/* ===== More work rows ===== */
+html body .more__row { min-height: 96px !important; padding: 20px 0 !important; }
+html body .more__name { grid-column: 1 / 6 !important; }
+html body .more__about { grid-column: 6 / 9 !important; }
+html body .more__res { grid-column: 9 / 11 !important; }
+html body .more__year { grid-column: 11 !important; }
+html body .more__nm { font-size: clamp(20px, 1.8vw, 26px) !important; font-weight: 500; letter-spacing: -0.015em; color: #1A1E2E; white-space: normal !important; line-height: 1.2; transition: color 0.35s ease; }
+html body .more__ft { color: #6A7088; font-weight: 400; transition: color 0.35s ease; }
+html body .more__thumb { height: clamp(84px, 7.2vw, 104px) !important; }
+@media (hover: hover) {
+  html body .more__row:hover .more__thumb, html body .more__row:focus-visible .more__thumb { width: calc(clamp(84px, 7.2vw, 104px) * 1.5) !important; margin-right: 24px !important; }
+  html body .more__row:hover .more__nm { color: #2F55E4 !important; } html body .more__row:hover .more__ft { color: #6E8BF5; }
+}
+html body .more__arrow { display: grid !important; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 18px !important; color: #1A1E2E; box-shadow: inset 0 0 0 1px rgba(26, 30, 46, 0.2); transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+@media (hover: hover) { html body .more__row:hover .more__arrow { background: #2F55E4; color: #FFFFFF; box-shadow: 0 8px 20px -8px rgba(47, 85, 228, 0.7); transform: rotate(-45deg) scale(1.1) !important; } }
+@media (max-width: 1000px) { html body .more__name { grid-column: 1 / 6 !important; } html body .more__about { grid-column: 6 / 10 !important; } html body .more__res { grid-column: 10 / 12 !important; } html body .more__year { display: none; } }
+@media (max-width: 760px) { html body .more__name { grid-column: 1 / -1 !important; } html body .more__res { grid-column: 1 / -1 !important; grid-row: 3 !important; text-align: left !important; } html body .more__about { grid-row: 2 !important; } html body .more__nm { font-size: 20px !important; } html body .more__row { min-height: 0 !important; } }
+/* ===== Go1: olive browser, black and grey UI, clearer photo ===== */
+html body .stage--grid .track .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 18, 12, 0.04), rgba(20, 18, 12, 0.12)), url("assets/img/go1-walk.jpg") 50% 62% / cover no-repeat, #D7D6D1; }
+html body .lg--g1 .bw__view { background: linear-gradient(160deg, #4A4F2C 0%, #3A3E22 55%, #2B2E19 100%) !important; }
+html body .lg--g1 .bw__f--a { background: #6B7340 !important; opacity: 0.6 !important; } html body .lg--g1 .bw__f--b { background: #2A2C20 !important; opacity: 0.7 !important; }
+html body .lg--g1 .bw__bar { background: rgba(34, 36, 24, 0.98) !important; }
+html body .lg--g1 .bw__view .up { --olive: #E6E8E2; color: #F2F3EF !important; background: rgba(22, 23, 22, 0.94) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: 0 1.6em 3em -1.4em rgba(0, 0, 0, 0.6) !important; }
+html body .lg--g1 .up__head b { color: #F2F3EF !important; }
+html body .lg--g1 .up__row { background: rgba(255, 255, 255, 0.05) !important; }
+html body .lg--g1 .up__thumb { background: linear-gradient(160deg, #3A3C38, #545751) !important; }
+html body .lg--g1 .up__lines i { background: rgba(255, 255, 255, 0.16) !important; } html body .lg--g1 .up__lines i:first-child { background: rgba(255, 255, 255, 0.32) !important; }
+html body .lg--g1 .up__prog { background: rgba(255, 255, 255, 0.07) !important; color: #A9ADA5 !important; }
+html body .lg--g1 .up__done { background: rgba(255, 255, 255, 0.1) !important; color: #E6E8E2 !important; }
+html body .lg--g1 .up__bar { background: rgba(255, 255, 255, 0.1) !important; } html body .lg--g1 .up__bar i { background: #D9DCD4 !important; }
+html body .lg--g1 .up__spin { border-color: rgba(255, 255, 255, 0.15) !important; border-top-color: #F2F3EF !important; }
+html body .lg--g1 .up__zone { color: #A9ADA5 !important; background-color: rgba(255, 255, 255, 0.03) !important; border-color: rgba(255, 255, 255, 0.2) !important; }
+html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #E6E8E2; }
+/* ===== About fades seamlessly into the footer ===== */
+html body .sky .hab { background: linear-gradient(180deg, #F8F8F8 0%, #FFFFFF 14%, #FFFFFF 100%) !important; padding-bottom: clamp(120px, 11vw, 160px) !important; }
+html body .sky .sbf { background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 4%, #F1F3F7 9%, #E3E8F0 15%, #CED6E5 22%, #B3C0D9 31%, #95A5CB 41%, #7788B8 52%, #5A6B9E 63%, #3F4E80 74%, #2A3562 84%, #1C2343 93%, #161A2E 100%) !important; margin-top: -1px !important; }
+html body .sky .sbf::before { -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 8%, #000 30%) !important; mask-image: linear-gradient(180deg, transparent 0%, transparent 8%, #000 30%) !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4461,20 +4510,20 @@ html body .sbf__meta { color: #B8C4DC !important; }
     <h2 class="sec__k" id="more-h">More work</h2>
     <ul class="more__list">
         <li><a class="more__row more__row--fp" href="fupay.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay</span></span>
-          <span class="more__about">A simpler sign-up for a buy now, pay later app.</span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay <span class="more__ft">Buy now, pay later sign-up</span></span></span>
+          <span class="more__about">Fewer steps and less drop-off in mobile onboarding.</span>
           <span class="more__res">+17.5% conversion</span>
           <span class="more__year">2021</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--qi" href="supermetrics-insights.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics</span></span>
-          <span class="more__about">AI summaries of marketing data.</span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics <span class="more__ft">AI insights for marketing data</span></span></span>
+          <span class="more__about">Plain-language summaries of complex marketing reports.</span>
           <span class="more__res">+14% retention</span>
           <span class="more__year">2023</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--su" href="sunday.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm">Sunday</span></span>
-          <span class="more__about">Live takings for restaurant teams.</span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm">Sunday <span class="more__ft">Live takings for restaurants</span></span></span>
+          <span class="more__about">A live view of the day&rsquo;s revenue for restaurant teams.</span>
           <span class="more__res">Coming soon</span>
           <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
@@ -4870,32 +4919,50 @@ html body .sbf__meta { color: #B8C4DC !important; }
 
 
 
-    // Wrylo card: a short tap-through of the app. Each change has a cause: a scroll, a tab tap, a filter tap.
+    // Wrylo card: one phone, every screen change caused by the finger and moving with it
     document.querySelectorAll('.lg--wr').forEach((el) => {
-      const ss = [...el.querySelectorAll('.wr-s')]; const tap = el.querySelector('.wr-tap'); if (!ss.length || !tap || reduceMotion) return;
-      let cur = 0, vis = false, timer = 0, k = 0;
-      const show = (i, mode) => { const o = ss[cur]; if (i === cur) return; o.classList.remove('is-on', 'is-scroll'); o.style.removeProperty('--sy'); el.classList.toggle('is-back', mode === 'back'); void ss[i].offsetWidth;
-        if (mode === 'fade') { o.classList.add('is-fade'); ss[i].classList.add('is-fade'); } else { o.classList.add('is-out'); ss[i].classList.remove('is-fade'); }
-        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 900); cur = i; copy(i); };
+      const scr = el.querySelector('.wr-scr'); const ss = [...el.querySelectorAll('.wr-s')]; const tap = el.querySelector('.wr-tap');
+      if (!scr || !ss.length || !tap) return;
       const tags = [...el.querySelectorAll('.wr-copy .wr-tag')], dots = [...el.querySelectorAll('.wr-dots i')];
       const copy = (i) => { tags.forEach((t, j) => { t.classList.toggle('is-out', t.classList.contains('is-on') && j !== i); t.classList.toggle('is-on', j === i); });
         dots.forEach((d, j) => { d.classList.remove('is-on'); if (j === i) { void d.offsetWidth; d.classList.add('is-on'); } }); };
-      const press = (x, y) => { tap.style.setProperty('--tx', x + '%'); tap.style.setProperty('--ty', y + '%'); tap.classList.remove('is-down'); void tap.offsetWidth; tap.classList.add('is-down'); };
-      const swipe = (x0, x1) => { tap.style.setProperty('--tx', x0 + '%'); tap.style.setProperty('--ty', '42%'); tap.style.setProperty('--dx', ((x1 - x0) / 100 * el.querySelector('.wr-scr').offsetWidth) + 'px'); tap.classList.remove('is-down', 'is-swipe'); void tap.offsetWidth; tap.classList.add('is-swipe'); };
-      const sy = (v) => { const r = el.querySelector('.wr-scr').getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * v; };
-      const scroll = (v) => { ss[cur].classList.add('is-scroll'); ss[cur].style.setProperty('--sy', v); };
+      ss.forEach((im, i) => { im.style.transform = i ? 'translate3d(100%,0,0)' : 'none'; });
+      el.classList.add('wr-js'); if (reduceMotion) return;
+      let cur = 0, vis = false, timer = 0, k = 0, sy = 0;
+      const W = () => scr.clientWidth, H = () => scr.clientHeight;
+      const ease = 'cubic-bezier(0.33, 0, 0.15, 1)';
+      const run = (node, frames, ms, delay = 0, e = ease) => { const an = node.animate(frames, { duration: ms, delay, easing: e, fill: 'forwards' });
+        an.finished.then(() => { try { an.commitStyles(); } catch (x) {} an.cancel(); }).catch(() => {}); return an; };
+      const finger = (x0, y0, x1, y1, ms, delay = 0) => { // press, travel, lift — the finger leads every change
+        tap.style.left = x0 + 'px'; tap.style.top = y0 + 'px';
+        run(tap, [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'scale(0.9)', offset: 0.14 }, { opacity: 1, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.9)`, offset: 0.86 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.15)` }], ms, delay, 'linear'); };
+      const scroll = (to) => { const d = (to - sy) * ss[cur].offsetHeight / 100; const y0 = d < 0 ? H() * 0.72 : H() * 0.4;
+        finger(W() * 0.5, y0, W() * 0.5, y0 + d * 0.9, 1500);
+        run(ss[cur], [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1150, 180, 'cubic-bezier(0.45, 0, 0.2, 1)'); sy = to; };
+      const swipe = (i, dir) => { if (i === cur) return; const o = ss[cur], n = ss[i]; const w = W();
+        const xs = dir > 0 ? [0.82, 0.18] : [0.18, 0.82];
+        finger(w * xs[0], H() * 0.45, w * xs[1], H() * 0.45, 900);
+        n.style.zIndex = 3; o.style.zIndex = 2;
+        run(o, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(${-dir * 100}%, ${sy}%, 0)` }], 640, 130);
+        run(n, [{ transform: `translate3d(${dir * 100}%, 0, 0)` }, { transform: 'translate3d(0, 0, 0)' }], 640, 130);
+        setTimeout(() => copy(i), 260); cur = i; sy = 0; };
+      const open = (i, x, y) => { const o = ss[cur], n = ss[i];  // tap a chip, the screen pushes in
+        finger(x * W() / 100, y * H() / 100, x * W() / 100, y * H() / 100, 520);
+        n.style.zIndex = 3; o.style.zIndex = 2;
+        run(o, [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(-30%, 0, 0)' }], 620, 220);
+        run(n, [{ transform: 'translate3d(100%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }], 620, 220);
+        setTimeout(() => copy(i), 340); cur = i; sy = 0; };
+      const chipY = () => { const r = scr.getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * 0.133; };
       const beats = [
-        [1400, () => scroll('-14%')],
-        [2600, () => scroll('0%')],
-        [2400, () => swipe(80, 20)], [260, () => show(1)],
-        [2600, () => press(27, sy(0.133))], [260, () => show(2)],
-        [2600, () => swipe(80, 20)], [260, () => show(3)],
-        [2800, () => swipe(20, 80)], [260, () => show(0, 'back')],
+        [1500, () => scroll(-14)], [2300, () => scroll(0)],
+        [1900, () => swipe(1, 1)],
+        [2600, () => open(2, 27, chipY())],
+        [2600, () => swipe(3, 1)],
+        [2800, () => swipe(0, -1)],
       ];
       const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
     });
-
     // Scroll motion: cards rise in with a soft clip, rows and tiles stagger, About photo drifts
     (() => {
       if (reduceMotion || !('IntersectionObserver' in window)) return;
