@@ -333,7 +333,28 @@
   .brand::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
   .mode { min-width: 44px; min-height: 44px; }
 }
-</style><meta name="theme-color" content="#F7F7F6"><meta name="color-scheme" content="light"></head><body>
+</style><meta name="theme-color" content="#F8F8F8"><meta name="color-scheme" content="light"></head><body><script>
+(() => {
+  let seen = false; try { seen = sessionStorage.getItem('sb-intro') === '1'; } catch (e) {}
+  if (seen) return;
+  try { sessionStorage.setItem('sb-intro', '1'); } catch (e) {}
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('has-intro');
+  const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<svg class="intro__sig" viewBox="0 0 640 220" role="presentation"><defs><mask id="intro-m" maskUnits="userSpaceOnUse"><path class="intro__pen" d="M-120 120 H640" pathLength="1"/></mask></defs>' +
+    '<text x="320" y="138" text-anchor="middle" mask="url(#intro-m)">Sarah Brodrick</text>' +
+    '<path class="intro__line" d="M150 176 C 250 160, 400 158, 520 168 C 540 170, 552 172, 560 166" pathLength="1"/></svg>';
+  document.body.prepend(el);
+  const go = () => {
+    el.classList.add('is-writing');
+    setTimeout(() => { el.classList.add('is-out'); document.documentElement.classList.remove('has-intro'); }, rm ? 600 : 2500);
+    setTimeout(() => el.remove(), rm ? 1200 : 3500);
+  };
+  const ready = document.fonts && document.fonts.load ? document.fonts.load('120px "Mrs Saint Delafield"') : Promise.resolve();
+  Promise.race([ready, new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(go));
+  setTimeout(() => el.isConnected && el.remove(), 6000);
+})();
+</script>
 <title>Sarah Brodrick Portfolio</title>
   <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
@@ -342,7 +363,7 @@
   <meta name="description" content="Sarah Brodrick, Senior Product Designer helping SaaS teams grow through research-led, outcome-driven design.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" as="image" href="assets/img/sm-bg-laptop.jpg"><link rel="preload" as="image" href="assets/img/go1-walk.jpg"><link rel="preload" as="image" href="assets/img/sunday-card-bg.jpg"><link rel="preload" as="image" href="assets/img/fupay-bg-photo.jpg"><link rel="preload" as="image" href="assets/img/si-orchid-blur.jpg"><link rel="preload" as="image" href="assets/img/sm-insights-bg3-blur.jpg">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=block">
   <style>
 /*
   Layout: one 12-column grid shared by every page (4 columns on phones).
@@ -1080,7 +1101,7 @@ html { background: var(--bg); color-scheme: light; overscroll-behavior-y: none; 
    Coral is for action and emphasis only (CTAs, active states, eyebrows); baby blue for labels, tags and
    highlights; near-black doubles as the CTA background with white text. Pills are 100px, cards 20px. */
 :root {
-  --bg: #F7F7F6;          /* page canvas */
+  --bg: #F8F8F8;          /* page canvas */
   --surface: #FFFFFF;     /* cards and panels */
   --border: #DDE2E8;      /* dividers and card edges */
   --text: #2E3034;        /* headings and body copy */
@@ -3401,7 +3422,7 @@ html body .stage--grid .track .card::before, html body .stage--grid .track .card
 /* card backgrounds: soft grainy gradients, one colour per project */
 .stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(90% 60% at 30% 0%, #3A2418 0%, rgba(58,36,24,0) 70%), linear-gradient(180deg, #2A2026 0%, #22294A 28%, #4E5F8F 62%, #8495BE 100%); }
 .stage--grid .track .card[data-href="go1.html"] { --card-bg: url("assets/img/go1-walk.jpg") 50% 38% / cover no-repeat, #D7D6D1; }
-.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(55% 45% at 50% 108%, rgba(243,230,201,0.9) 0%, rgba(243,230,201,0) 70%), radial-gradient(45% 60% at 88% 0%, rgba(111,128,174,0.9) 0%, rgba(111,128,174,0) 70%), radial-gradient(40% 50% at 8% 30%, rgba(78,95,143,0.7) 0%, rgba(78,95,143,0) 70%), linear-gradient(180deg, #161A2E 0%, #232B4D 55%, #4E5F8F 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: #1D1F24; }
 .stage--grid .track .card[data-href="fupay.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(120% 70% at 50% 100%, #F3E6C9 0%, rgba(243,230,201,0) 60%), linear-gradient(180deg, #1F1D2C 0%, #3D3F63 45%, #9A93A8 80%, #E7D9C0 100%); }
 .stage--grid .track .card[data-href="sunday.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(90% 70% at 80% 10%, #FFFFFF 0%, rgba(255,255,255,0) 55%), linear-gradient(180deg, #BFCCE0 0%, #DDE3E8 45%, #F7F0DC 100%); }
 .stage--grid .track .card[data-href="supermetrics-insights.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 220px 220px, radial-gradient(80% 70% at 75% 85%, #A8B7D6 0%, rgba(168,183,214,0) 70%), linear-gradient(160deg, #1D2238 0%, #2E3A66 50%, #5B6D9E 100%); }
@@ -3503,19 +3524,19 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 }
 
 /* ===== Dusk colour scheme: deep brown and navy, periwinkle, pale sky, warm cream ===== */
-html:has(body.home), body.home { background: #F7F7F6 !important; }
+html:has(body.home), body.home { background: #F8F8F8 !important; }
 .home > header.nav .brand, .home > header.nav .nav__tag-1, .home .nav__blurb { color: #1A1E2E !important; }
 .home > header.nav .link { color: #5C6584; }
 .hab__photo { background: linear-gradient(180deg, #C9D3E4 0%, #E8E9EA 100%); }
 .work__tags li { border-color: rgba(26, 30, 46, 0.2); color: #1A1E2E; }
 /* colour break: playground sits on a pale sky band that deepens toward the footer */
 .play { margin-top: clamp(128px, 13.333vw, 192px); padding-top: clamp(96px, 10vw, 144px); padding-bottom: clamp(96px, 10vw, 144px);
-  background: linear-gradient(180deg, #F7F7F6 0%, #DDE3EC 22%, #B8C4DC 100%); }
+  background: linear-gradient(180deg, #F8F8F8 0%, #DDE3EC 22%, #B8C4DC 100%); }
 .play__prev { background: rgba(255, 255, 255, 0.42); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
 .play .sec__k, .play__m { color: #4F5A7C; }
 /* footer: continues the sky, then settles back into cream at the very bottom */
 .sbf { margin-top: 0 !important; padding-top: clamp(96px, 10vw, 144px);
-  background: linear-gradient(180deg, #B8C4DC 0%, #8E9DC4 30%, #6F80AE 52%, #A9B6D2 78%, #F7F7F6 100%) !important; color: #1A1E2E; }
+  background: linear-gradient(180deg, #B8C4DC 0%, #8E9DC4 30%, #6F80AE 52%, #A9B6D2 78%, #F8F8F8 100%) !important; color: #1A1E2E; }
 .sbf::before { display: none; }
 .sbf__cta span:first-child { color: #FFFFFF; }
 .sbf__cta span + span { color: #1A1E2E; opacity: 0.8; }
@@ -3526,7 +3547,7 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
 @media (max-width: 760px) { .play { margin-top: 112px; padding-top: 80px; padding-bottom: 80px; } .sbf { padding-top: 80px; } }
 
 /* one continuous textured sky behind playground and footer: no seams between sections */
-.sky { position: relative; isolation: isolate; margin-top: clamp(128px, 13.333vw, 192px); background: linear-gradient(180deg, #F7F7F6 0%, #F1F2F4 5%, #E6EAF0 11%, #D6DDE9 19%, #C6D0E2 28%, #B6C2DB 38%, #A3B2D2 48%, #8E9EC6 58%, #7F90BC 65%, #7889B6 70%, #8696BE 76%, #A2AFCE 83%, #C4CCDE 89%, #E2E5EB 95%, #F7F7F6 100%); }
+.sky { position: relative; isolation: isolate; margin-top: clamp(128px, 13.333vw, 192px); background: linear-gradient(180deg, #F8F8F8 0%, #F1F2F4 5%, #E6EAF0 11%, #D6DDE9 19%, #C6D0E2 28%, #B6C2DB 38%, #A3B2D2 48%, #8E9EC6 58%, #7F90BC 65%, #7889B6 70%, #8696BE 76%, #A2AFCE 83%, #C4CCDE 89%, #E2E5EB 95%, #F8F8F8 100%); }
 .sky::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.2 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 120px 120px / 240px 240px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
 .sky .play { margin-top: 0 !important; background: none !important; padding-top: clamp(112px, 11vw, 160px); }
@@ -3920,7 +3941,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 /* ===== Top three cards: one family, three distinct grounds ===== */
 .stage--grid .track .card[data-href="supermetrics-purchase.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(55% 60% at 15% 100%, rgba(184, 196, 220, 0.5) 0%, rgba(184, 196, 220, 0) 70%), linear-gradient(180deg, #161A2E 0%, #222A4C 45%, #4E5F8F 100%); }
 .stage--grid .track .card[data-href="go1.html"] { --card-bg: linear-gradient(180deg, rgba(20, 18, 12, 0.12), rgba(20, 18, 12, 0.22)), url("assets/img/go1-walk.jpg") 50% 38% / cover no-repeat, #D7D6D1; }
-.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(45% 75% at 70% 55%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%), linear-gradient(160deg, #EEF2FA 0%, #D9E2F3 50%, #BCCBEA 100%); }
+.stage--grid .track .card[data-href="wrylo.html"] { --card-bg: #1D1F24; }
 html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { color: rgba(255, 255, 255, 0.92) !important; }
 /* ===== Go1: uploader inside a browser window, like Supermetrics ===== */
 .lg--g1 { font-size: inherit !important; }
@@ -4052,6 +4073,55 @@ html body .lg--wr .wr-sat__bar i { display: block; height: 100%; width: 45%; bor
 
 html body .lg--wr .wr-scr::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 4.6%; background: #FFFFFF; }
 html body .lg--wr .wr-dev--hero::before { z-index: 5; }
+
+/* ===== Wrylo card as a short ad: the Wrylo cover ground, copy that changes with each screen ===== */
+.work--wrylo .card { aspect-ratio: 12 / 5 !important; isolation: isolate; }
+html body .stage--grid .track .card[data-href="wrylo.html"]::before { content: ""; display: block !important; position: absolute; inset: -30%; z-index: 0; pointer-events: none;
+  background: radial-gradient(45% 40% at 30% 30%, #C9B8A6 0%, transparent 70%), radial-gradient(55% 50% at 72% 68%, #5E6E78 0%, transparent 72%), radial-gradient(70% 60% at 20% 90%, #5E6E78 0%, transparent 70%);
+  opacity: 0.85; filter: blur(24px); animation: wr-cover-drift 20s ease-in-out infinite alternate; }
+html body .stage--grid .track .card[data-href="wrylo.html"]::after { content: ""; display: block !important; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; mix-blend-mode: overlay; opacity: 0.55; }
+html body .stage--grid .track .card[data-href="wrylo.html"] .lg { z-index: 1; }
+@keyframes wr-cover-drift { 0% { transform: translate(0, 0) rotate(0deg) scale(1); } 50% { transform: translate(5%, -4%) rotate(7deg) scale(1.08); } 100% { transform: translate(-4%, 5%) rotate(-5deg) scale(1.02); } }
+html body .lg--wr { color: #FFFFFF !important; }
+html body .lg--wr .wr-copy { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: 40%; height: 9em; }
+html body .lg--wr .wr-copy .wr-tag { position: absolute !important; left: 0 !important; top: 0 !important; margin: 0; font-size: 3em !important; line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; color: #FFFFFF !important;
+  opacity: 0; transform: translateY(0.5em); filter: blur(6px); transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease; }
+html body .lg--wr .wr-copy .wr-tag.is-on { opacity: 1; transform: none; filter: none; transition-delay: 0.15s; }
+html body .lg--wr .wr-copy .wr-tag.is-out { opacity: 0; transform: translateY(-0.4em); filter: blur(6px); transition-delay: 0s; }
+html body .lg--wr .wr-dots { position: absolute; left: 0; bottom: 0; display: flex; gap: 0.5em; }
+html body .lg--wr .wr-dots i { width: 1.6em; height: 0.22em; border-radius: 9px; background: rgba(255, 255, 255, 0.25); overflow: hidden; position: relative; }
+html body .lg--wr .wr-dots i.is-on::after { content: ""; position: absolute; inset: 0; background: #FFFFFF; transform-origin: left; animation: wr-dot var(--dur, 3.6s) linear forwards; }
+@keyframes wr-dot { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html body .lg--wr .wr-dev--hero { left: 66% !important; top: 6% !important; height: 88% !important; }
+html body .lg--wr .wr-sat--b { left: calc(66% + 6.4em) !important; top: 52% !important; }
+@media (max-width: 760px) {
+  .work--wrylo .card { aspect-ratio: 1 / 1 !important; }
+  html body .lg--wr .wr-copy { left: 7%; top: 7%; transform: none; width: 86%; height: 7.4em; }
+  html body .lg--wr .wr-copy .wr-tag { font-size: 2.5em !important; }
+  html body .lg--wr .wr-dev--hero { left: 50% !important; top: 40% !important; height: 90% !important; }
+}
+@media (prefers-reduced-motion: reduce) { html body .stage--grid .track .card[data-href="wrylo.html"]::before { animation: none; } }
+
+/* ===== Intro: a signature writes itself, then the page slides in ===== */
+html.has-intro, html.has-intro body { overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #F8F8F8; transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1); }
+.intro.is-out { transform: translateY(-100%); }
+.intro__sig { width: min(640px, 84vw); height: auto; overflow: visible; opacity: 0; transition: opacity 0.5s ease, transform 0.95s cubic-bezier(0.76, 0, 0.24, 1); }
+.intro.is-out .intro__sig { opacity: 0; transform: translateY(40%); }
+.intro__sig text { font-family: "Mrs Saint Delafield", "Snell Roundhand", "Brush Script MT", cursive; font-size: 128px; fill: #1A1E2E; }
+.intro__pen { fill: none; stroke: #FFFFFF; stroke-width: 240; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro__line { fill: none; stroke: #1A1E2E; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro.is-writing .intro__sig { opacity: 1; }
+.intro.is-writing .intro__pen { animation: intro-write 1.7s cubic-bezier(0.55, 0.1, 0.35, 1) forwards; }
+.intro.is-writing .intro__line { animation: intro-write 0.6s cubic-bezier(0.4, 0, 0.2, 1) 1.55s forwards; }
+@keyframes intro-write { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .intro.is-writing .intro__pen, .intro.is-writing .intro__line { animation-duration: 0.01s; animation-delay: 0s; } .intro { transition: opacity 0.5s ease; } .intro.is-out { transform: none; opacity: 0; } }
+/* Playground button */
+.play__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; }
+.play__head > .sec__k:first-child { margin-right: auto; }
+.play__open { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 99px; background: #1A1E2E; color: #FFFFFF; font-size: 14px; text-decoration: none; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease; align-self: center; }
+.play__open:hover { transform: translateY(-1px); background: #2E3A66; }
+.play__open span { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .play__open:hover span { transform: translateX(3px); }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4126,9 +4196,14 @@ html body .lg--wr .wr-dev--hero::before { z-index: 5; }
       <div class="work work--pair work--wrylo">
       <article class="card sxc" data-href="wrylo.html">
         <div class="lg lg--wr" aria-hidden="true">
-          <p class="wr-tag">Your reading life,<br>beautifully organised.</p>
+          <div class="wr-copy">
+            <p class="wr-tag is-on">Your reading life,<br>beautifully organised.</p>
+            <p class="wr-tag">Every book,<br>on one shelf.</p>
+            <p class="wr-tag">Pick up right<br>where you left off.</p>
+            <p class="wr-tag">Find your<br>reading people.</p>
+            <span class="wr-dots"><i class="is-on"></i><i></i><i></i><i></i></span>
+          </div>
           <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-library.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-reading.jpg" alt="" decoding="async"><img class="wr-s" src="assets/img/wrv-forum.jpg" alt="" decoding="async"><i class="wr-tap"></i></span></span><div class="wr-sat wr-sat--b"><span class="wr-sat__cv"></span><span><b>The Midnight Library</b><small>Matt Haig &middot; 45% read</small><span class="wr-sat__bar"><i></i></span></span></div></div>
-          <p class="wr-meta">iOS &middot; Designed and built solo</p>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -4182,7 +4257,7 @@ html body .lg--wr .wr-dev--hero::before { z-index: 5; }
 
 
   <section class="play grid" aria-labelledby="play-h">
-    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p></div>
+    <div class="play__head rv"><h2 class="sec__k" id="play-h">Playground</h2><p class="sec__k play__meta">Experiments, motion studies and side projects</p><a class="play__open" href="playground.html">Open playground <span aria-hidden="true">&rarr;</span></a></div>
       <div class="play__tile rv" style="--ar:318/400; --rd:0.00s">
         <div aria-hidden="true" class="play__prev pg pg--dots"><div class="pg-dots"><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.36s"></i><i style="--d:0.24s"></i><i style="--d:0.12s"></i><i style="--d:0.00s"></i><i style="--d:0.12s"></i><i style="--d:0.24s"></i><i style="--d:0.36s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.38s"></i><i style="--d:0.27s"></i><i style="--d:0.17s"></i><i style="--d:0.12s"></i><i style="--d:0.17s"></i><i style="--d:0.27s"></i><i style="--d:0.38s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.43s"></i><i style="--d:0.34s"></i><i style="--d:0.27s"></i><i style="--d:0.24s"></i><i style="--d:0.27s"></i><i style="--d:0.34s"></i><i style="--d:0.43s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.51s"></i><i style="--d:0.43s"></i><i style="--d:0.38s"></i><i style="--d:0.36s"></i><i style="--d:0.38s"></i><i style="--d:0.43s"></i><i style="--d:0.51s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i><i style="--d:0.60s"></i><i style="--d:0.54s"></i><i style="--d:0.49s"></i><i style="--d:0.48s"></i><i style="--d:0.49s"></i><i style="--d:0.54s"></i><i style="--d:0.60s"></i><i style="--d:0.68s"></i></div></div>
         <p class="play__t">Dot field loader</p>
@@ -4579,7 +4654,10 @@ html body .lg--wr .wr-dev--hero::before { z-index: 5; }
       let cur = 0, vis = false, timer = 0, k = 0;
       const show = (i, mode) => { const o = ss[cur]; if (i === cur) return; o.classList.remove('is-on'); o.style.removeProperty('--sy');
         if (mode === 'fade') { o.classList.add('is-fade'); ss[i].classList.add('is-fade'); } else { o.classList.add('is-out'); ss[i].classList.remove('is-fade'); }
-        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 700); cur = i; };
+        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 700); cur = i; copy(i); };
+      const tags = [...el.querySelectorAll('.wr-copy .wr-tag')], dots = [...el.querySelectorAll('.wr-dots i')];
+      const copy = (i) => { tags.forEach((t, j) => { t.classList.toggle('is-out', t.classList.contains('is-on') && j !== i); t.classList.toggle('is-on', j === i); });
+        dots.forEach((d, j) => { d.classList.remove('is-on'); if (j === i) { void d.offsetWidth; d.classList.add('is-on'); } }); };
       const press = (x, y) => { tap.style.setProperty('--tx', x + '%'); tap.style.setProperty('--ty', y + '%'); tap.classList.remove('is-down'); void tap.offsetWidth; tap.classList.add('is-down'); };
       const sy = (v) => { const r = el.querySelector('.wr-scr').getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * v; };
       const beats = [
