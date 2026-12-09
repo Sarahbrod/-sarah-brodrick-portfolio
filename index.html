@@ -4615,9 +4615,20 @@ html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='
 html body .lg--g1 .bw__f { opacity: 0.18 !important; }
 html body .pg-hint { transition: opacity 0.8s ease !important; }
 html body .play__open.hab__link { display: inline-block !important; font-size: 17px !important; margin-top: 0 !important; gap: 0 !important; text-decoration: underline !important; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-/* Hero headline: letters near the pointer lift and pick up the dusk blue */
-html body .hero__tag .ht-w { display: inline-block; white-space: nowrap; }
-html body .hero__tag .ht-c { display: inline-block; will-change: transform; transition: color 0.5s ease; }
+/* Hero keywords: each one acts out its word on hover */
+html body .hw { display: inline-block; position: relative; cursor: default; }
+html body .hw > span { display: inline-block; }
+/* adoption: a highlight is taken up behind the word, left to right */
+html body .hw--adopt { background: linear-gradient(#C3CDE0, #C3CDE0) 0 88% / 0% 0.32em no-repeat; transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .hw--adopt:hover { background-size: 100% 0.32em; }
+/* retention: every letter loops round and comes back */
+html body .hw--ret { perspective: 500px; } html body .hw--ret > span { transform-origin: 50% 55%; backface-visibility: visible; }
+html body .hw--ret:hover > span { animation: hw-loop 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 45ms) both; }
+@keyframes hw-loop { 0% { transform: rotateX(0deg); } 100% { transform: rotateX(360deg); } }
+/* growth: letters climb like a rising chart */
+html body .hw--grow > span { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 40ms), color 0.4s; }
+html body .hw--grow:hover > span { transform: translateY(calc(var(--i) * -0.045em - 0.02em)); color: #3E4C7E; }
+@media (prefers-reduced-motion: reduce) { html body .hw--ret:hover > span { animation: none; } html body .hw--grow > span { transition: none; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4640,7 +4651,7 @@ html body .hero__tag .ht-c { display: inline-block; will-change: transform; tran
     </nav>
     </div>
     <div class="hero">
-      <h1 class="hero__tag fade" style="--d:.1">SaaS Product Designer for<br> adoption, retention &amp; growth</h1>
+      <h1 class="hero__tag fade" style="--d:.1" aria-label="SaaS Product Designer for adoption, retention &amp; growth"><span aria-hidden="true">SaaS Product Designer for<br> <span class="hw hw--adopt">adoption</span>, <span class="hw hw--ret"><span style="--i:0">r</span><span style="--i:1">e</span><span style="--i:2">t</span><span style="--i:3">e</span><span style="--i:4">n</span><span style="--i:5">t</span><span style="--i:6">i</span><span style="--i:7">o</span><span style="--i:8">n</span></span> &amp; <span class="hw hw--grow"><span style="--i:0">g</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">w</span><span style="--i:4">t</span><span style="--i:5">h</span></span></span></h1>
       <p class="hero__intro fade" style="--d:.2">I love collaborating with great teams, solving business problems through design, and turning ideas into real products.</p>
     </div>
   </header>
@@ -6092,30 +6103,5 @@ html body .hero__tag .ht-c { display: inline-block; will-change: transform; tran
     hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
   })();
 
-  // Hero headline: split into letters; near the pointer they rise, tilt and tint, then settle back
-  (() => {
-    const h = document.querySelector('header.nav.nav--v1 .hero__tag'); if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
-    if (!h.hasAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-    const chars = [];
-    [...h.childNodes].forEach((n) => { if (n.nodeType !== 3) return; const f = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; }
-        const ws = document.createElement('span'); ws.className = 'ht-w'; ws.setAttribute('aria-hidden', 'true');
-        for (const ch of w) { const c = document.createElement('span'); c.className = 'ht-c'; c.textContent = ch; ws.appendChild(c); chars.push({ el: c, v: 0, cx: 0, cy: 0 }); }
-        f.appendChild(ws); });
-      n.replaceWith(f); });
-    let px = -9e9, py = -9e9, raf = 0, on = false;
-    const measure = () => chars.forEach((c) => { const r = c.el.getBoundingClientRect(); c.cx = r.left + r.width / 2 + scrollX - (parseFloat(c.el.dataset.tx) || 0); c.cy = r.top + r.height / 2 + scrollY; });
-    const tick = () => { let moving = false;
-      chars.forEach((c) => { const dx = px - (c.cx - scrollX), dy = py - (c.cy - scrollY); const d = Math.hypot(dx, dy);
-        const t = on ? Math.max(0, 1 - d / 150) : 0; const e = t * t * (3 - 2 * t);
-        c.v += (e - c.v) * 0.16; if (Math.abs(e - c.v) > 0.002) moving = true;
-        const v = c.v; c.el.style.transform = v > 0.002 ? `translate3d(0, ${(-v * 10).toFixed(2)}px, 0) rotate(${(-dx / 150 * v * 6).toFixed(2)}deg)` : '';
-        c.el.style.color = v > 0.05 ? `color-mix(in srgb, #3E4C7E ${(v * 100).toFixed(0)}%, #000000)` : ''; });
-      raf = moving ? requestAnimationFrame(tick) : 0; };
-    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    h.addEventListener('pointerenter', () => { measure(); on = true; });
-    h.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; on = true; go(); });
-    h.addEventListener('pointerleave', () => { on = false; go(); });
-  })();
 </script>
 </body></html>
