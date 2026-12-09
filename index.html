@@ -4631,6 +4631,10 @@ html body .hw--ret:hover > span { animation: hw-loop 0.9s cubic-bezier(0.65, 0, 
 html body .hw--grow > span { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 40ms), color 0.4s; }
 html body .hw--grow:hover > span { transform: translateY(calc(var(--i) * -0.045em - 0.02em)); color: #8E9CB3; }
 @media (prefers-reduced-motion: reduce) { html body .hw--ret:hover > span { animation: none; } html body .hw--grow > span { transition: none; } }
+/* More work: the project is the title, the company sits after it */
+html body .more__ft { color: #000000 !important; }
+html body .more__co { color: #8A90A6; white-space: nowrap; transition: color 0.3s ease; }
+@media (hover: hover) { html body .more__row:hover .more__co { color: #6A7088 !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4744,19 +4748,19 @@ html body .hw--grow:hover > span { transform: translateY(calc(var(--i) * -0.045e
     <h2 class="sec__k" id="more-h">More work</h2>
     <ul class="more__list">
         <li><a class="more__row more__row--fp" href="fupay.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Fupay<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">Buy now, pay later sign-up</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/fp-cover.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm"><span class="more__ft">Buy now, pay later sign-up</span> <span class="more__co">at Fupay</span></span></span>
           <span class="more__about">Fewer steps and less drop-off in mobile onboarding.</span>
           <span class="more__res">+17.5% conversion</span>
           <span class="more__year">2021</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--qi" href="supermetrics-insights.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm">Supermetrics<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">AI insights for marketing data</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><img src="assets/img/qi-cover-cut.webp" alt="" loading="lazy" decoding="async"></span></span><span class="more__nm"><span class="more__ft">AI insights for marketing data</span> <span class="more__co">at Supermetrics</span></span></span>
           <span class="more__about">Plain-language summaries of complex marketing reports.</span>
           <span class="more__res">+14% retention</span>
           <span class="more__year">2023</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
         </a></li>
         <li><a class="more__row more__row--su" href="sunday.html" data-transition>
-          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm">Sunday<span class="more__dot" aria-hidden="true"> &middot; </span><span class="more__ft">Live takings for restaurants</span></span></span>
+          <span class="more__name"><span class="more__thumb" aria-hidden="true"><span class="more__img"><span class="th-sun"><small>Revenue today</small><b>&euro;12,480</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5 L120 40 L0 40Z" fill="rgba(255,255,255,0.16)"/><path d="M0 34 C12 33 18 29 27 30 S42 22 53 23 S71 15 80 17 S99 7 120 5" fill="none" stroke="#FFFFFF" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg></span></span></span><span class="more__nm"><span class="more__ft">Real-time revenue dashboard</span> <span class="more__co">at Sunday</span></span></span>
           <span class="more__about">A live view of the day&rsquo;s revenue for restaurant teams.</span>
           <span class="more__res">Coming soon</span>
           <span class="more__year">2026</span><span class="more__arrow" aria-hidden="true">&rarr;</span>
