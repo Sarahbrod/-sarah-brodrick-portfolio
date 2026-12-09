@@ -4615,6 +4615,16 @@ html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='
 html body .lg--g1 .bw__f { opacity: 0.18 !important; }
 html body .pg-hint { transition: opacity 0.8s ease !important; }
 html body .play__open.hab__link { display: inline-block !important; font-size: 17px !important; margin-top: 0 !important; gap: 0 !important; text-decoration: underline !important; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+/* Hover: cards lift a touch, captions slide a touch */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html body .stage--grid .track .work > .card { transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  html body .stage--grid .track .work:hover > .card { translate: 0 -6px; }
+  html body .work__cap > * { transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  html body .work__cap > * + * { transition-delay: 0.05s; }
+  html body .work:hover .work__cap > * { translate: 6px 0; }
+  html body .play__tile { transition: translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+  html body .play__tile:hover { translate: 0 -6px; }
+}
 </style>
 <script>document.body.classList.add("home")</script>
 
