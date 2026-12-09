@@ -4140,6 +4140,56 @@ html body .pg-dots i { background: #B5577E; }
 html body .pg--echo i { background: rgba(232, 116, 59, calc(0.55 - var(--k) * 0.045)) !important; mix-blend-mode: normal !important; }
 html body .pg--echo i:first-child + i { background: #E8743B !important; }
 html body .pg-hint { color: #8A90A6 !important; }
+
+/* Hero: left aligned */
+html body header.nav.nav--v1 .hero { justify-items: start !important; text-align: left !important; }
+/* See more: no outline, soft fill */
+html body .play__open { box-shadow: none !important; background: #ECEEF2 !important; }
+html body .play__open:hover { background: #1A1E2E !important; color: #FFFFFF !important; }
+/* About photo: black and white film */
+html body .hab__photo img { filter: grayscale(1) contrast(1.16) brightness(1.04) !important; }
+html body .hab__photo::after { background: radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.38) 100%), linear-gradient(rgba(240, 236, 228, 0.06), rgba(240, 236, 228, 0.06)) !important; mix-blend-mode: normal !important; opacity: 1 !important; }
+html body .hab__photo::before { opacity: 0.42 !important; mix-blend-mode: overlay !important; background-size: 120px 120px !important; animation: hab-grain 0.9s steps(4) infinite; }
+@keyframes hab-grain { 0% { background-position: 0 0; } 25% { background-position: -38px 22px; } 50% { background-position: 27px -41px; } 75% { background-position: -15px -18px; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { html body .hab__photo::before { animation: none; } }
+/* Wrylo: smoother, iOS-style motion */
+html body .lg--wr .wr-dev--hero { animation: wr-float 8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate !important; will-change: translate; }
+html body .lg--wr .wr-scr .wr-s { opacity: 1; transform: translate3d(100%, 0, 0); z-index: 1; backface-visibility: hidden;
+  transition: transform 0.85s cubic-bezier(0.32, 0.72, 0, 1), filter 0.85s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.5s ease !important; }
+html body .lg--wr .wr-scr .wr-s.is-on { z-index: 2; opacity: 1; filter: none; transform: translate3d(0, var(--sy, 0%), 0);
+  box-shadow: -1.2em 0 2.4em -1.2em rgba(0, 0, 0, 0.18); }
+html body .lg--wr .wr-scr .wr-s.is-out { z-index: 1; opacity: 1; transform: translate3d(-28%, 0, 0); filter: brightness(0.86); }
+html body .lg--wr.is-back .wr-scr .wr-s:not(.is-on):not(.is-out) { transform: translate3d(-28%, 0, 0); }
+html body .lg--wr.is-back .wr-scr .wr-s.is-out { z-index: 3; transform: translate3d(100%, 0, 0); filter: none; }
+html body .lg--wr .wr-scr .wr-s.is-scroll { transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1) !important; }
+html body .lg--wr .wr-scr .wr-s.is-fade { transform: translate3d(0, 0, 0) scale(1) !important; filter: none !important; box-shadow: none; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.32, 0.72, 0, 1) !important; }
+html body .lg--wr .wr-scr .wr-s.is-fade:not(.is-on) { opacity: 0; }
+html body .lg--wr .wr-scr .wr-s.is-fade.is-on { animation: wr-fadein 0.6s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes wr-fadein { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
+html body .lg--wr .wr-tap { width: 2.2em; height: 2.2em; margin: -1.1em 0 0 -1.1em; background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(26, 30, 46, 0.12), 0 0.4em 1.2em rgba(26, 30, 46, 0.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body .lg--wr .wr-tap.is-swipe { animation: wr-swipe 0.62s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes wr-swipe { 0% { opacity: 0; transform: scale(1.15); translate: 0 0; } 18% { opacity: 1; transform: scale(0.9); translate: 0 0; } 75% { opacity: 1; transform: scale(0.9); translate: var(--dx) 0; } 100% { opacity: 0; transform: scale(1.05); translate: var(--dx) 0; } }
+html body .lg--wr .wr-copy .wr-tag { transition: opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1), transform 0.9s cubic-bezier(0.32, 0.72, 0, 1), filter 0.7s ease !important; }
+html body .lg--wr .wr-copy .wr-tag:not(.is-on):not(.is-out) { transform: translateY(0.5em); }
+/* Go1: enterprise slate browser */
+html body .lg--g1 .bw__view { background:
+  linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 2.4em 2.4em,
+  linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px) 0 0 / 2.4em 2.4em,
+  linear-gradient(160deg, #1C2536 0%, #151C2A 55%, #0F1520 100%) !important; }
+html body .lg--g1 .bw__f--a { background: #34548A !important; opacity: 0.5 !important; } html body .lg--g1 .bw__f--b { background: #2B6F78 !important; opacity: 0.35 !important; }
+html body .lg--g1 .bw__bar { background: rgba(22, 29, 42, 0.98) !important; border-bottom-color: rgba(148, 163, 184, 0.12) !important; }
+html body .lg--g1 .bw__url { background: rgba(148, 163, 184, 0.12) !important; color: rgba(226, 232, 240, 0.72) !important; }
+html body .lg--g1 .bw__view .up { --olive: #2C4A7C; border-color: rgba(148, 163, 184, 0.2) !important; }
+html body .lg--g1 .up__done { background: rgba(44, 74, 124, 0.12) !important; color: #2C4A7C !important; }
+html body .lg--g1 .up__bar i { background: #2C4A7C !important; }
+html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #2C4A7C; }
+html body .lg--g1 .up__thumb { background: linear-gradient(160deg, #DCE3EE, #A9B8D0) !important; }
+
+/* More work sits closer to the projects */
+html body section.more { margin-top: clamp(56px, 5.556vw, 80px) !important; }
+@media (max-width: 760px) { html body section.more { margin-top: 48px !important; } }
+
+html body .lg--wr .wr-scr .wr-s:not(.is-on):not(.is-out) { transition: none !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4670,22 +4720,23 @@ html body .pg-hint { color: #8A90A6 !important; }
     document.querySelectorAll('.lg--wr').forEach((el) => {
       const ss = [...el.querySelectorAll('.wr-s')]; const tap = el.querySelector('.wr-tap'); if (!ss.length || !tap || reduceMotion) return;
       let cur = 0, vis = false, timer = 0, k = 0;
-      const show = (i, mode) => { const o = ss[cur]; if (i === cur) return; o.classList.remove('is-on'); o.style.removeProperty('--sy');
+      const show = (i, mode) => { const o = ss[cur]; if (i === cur) return; o.classList.remove('is-on', 'is-scroll'); o.style.removeProperty('--sy'); el.classList.toggle('is-back', mode === 'back'); void ss[i].offsetWidth;
         if (mode === 'fade') { o.classList.add('is-fade'); ss[i].classList.add('is-fade'); } else { o.classList.add('is-out'); ss[i].classList.remove('is-fade'); }
-        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 700); cur = i; copy(i); };
+        ss[i].classList.remove('is-out'); ss[i].classList.add('is-on'); const prev = o; setTimeout(() => prev.classList.remove('is-out', 'is-fade'), 900); cur = i; copy(i); };
       const tags = [...el.querySelectorAll('.wr-copy .wr-tag')], dots = [...el.querySelectorAll('.wr-dots i')];
       const copy = (i) => { tags.forEach((t, j) => { t.classList.toggle('is-out', t.classList.contains('is-on') && j !== i); t.classList.toggle('is-on', j === i); });
         dots.forEach((d, j) => { d.classList.remove('is-on'); if (j === i) { void d.offsetWidth; d.classList.add('is-on'); } }); };
       const press = (x, y) => { tap.style.setProperty('--tx', x + '%'); tap.style.setProperty('--ty', y + '%'); tap.classList.remove('is-down'); void tap.offsetWidth; tap.classList.add('is-down'); };
       const swipe = (x0, x1) => { tap.style.setProperty('--tx', x0 + '%'); tap.style.setProperty('--ty', '42%'); tap.style.setProperty('--dx', ((x1 - x0) / 100 * el.querySelector('.wr-scr').offsetWidth) + 'px'); tap.classList.remove('is-down', 'is-swipe'); void tap.offsetWidth; tap.classList.add('is-swipe'); };
       const sy = (v) => { const r = el.querySelector('.wr-scr').getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * v; };
+      const scroll = (v) => { ss[cur].classList.add('is-scroll'); ss[cur].style.setProperty('--sy', v); };
       const beats = [
-        [1600, () => ss[cur].style.setProperty('--sy', '-12%')],
-        [2000, () => ss[cur].style.setProperty('--sy', '0%')],
-        [1600, () => swipe(78, 22)], [420, () => show(1)],
-        [2200, () => press(27, sy(0.133))], [300, () => show(2, 'fade')],
-        [2200, () => swipe(78, 22)], [420, () => show(3)],
-        [2400, () => swipe(22, 78)], [420, () => show(0)],
+        [1400, () => scroll('-14%')],
+        [2600, () => scroll('0%')],
+        [2400, () => swipe(80, 20)], [260, () => show(1)],
+        [2600, () => press(27, sy(0.133))], [240, () => show(2, 'fade')],
+        [2600, () => swipe(80, 20)], [260, () => show(3)],
+        [2800, () => swipe(20, 80)], [260, () => show(0, 'back')],
       ];
       const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
