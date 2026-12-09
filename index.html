@@ -4234,7 +4234,7 @@ html body .lg--wr .wr-dev--hero { left: 75% !important; filter: drop-shadow(0 2.
 html body .lg--wr .wr-scr::before { z-index: 4 !important; }
 html body .lg--wr .wr-scr .wr-s.is-on { box-shadow: none !important; }
 /* Wrylo: stacked swipe-in between screens */
-html body .lg--wr .wr-scr .wr-s { transition: none !important; transform: translate3d(100%, 0, 0); filter: none; opacity: 1 !important; animation: none; transform-origin: 50% 30%; }
+html body .lg--wr .wr-scr .wr-s { transition: none !important; transform: translate3d(100%, 0, 0); filter: none; animation: none; transform-origin: 50% 30%; }
 html body .lg--wr .wr-scr .wr-s.is-on { z-index: 2; transform: translate3d(0, var(--sy, 0%), 0); animation: wr-in 0.9s cubic-bezier(0.32, 0.72, 0, 1); }
 html body .lg--wr .wr-scr .wr-s.is-on.is-scroll { animation: none; transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1) !important; }
 html body .lg--wr .wr-scr .wr-s.is-out { z-index: 1; animation: wr-out 0.9s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
@@ -4361,7 +4361,7 @@ html body .sbf__list a { color: #DDE3EC !important; } html body .sbf__list a:hov
 html body .sbf__meta { color: #B8C4DC !important; }
 
 /* ===== Wrylo phone v4: script-driven, crisp ===== */
-html body .lg--wr.wr-js .wr-scr .wr-s { animation: none !important; transition: none !important; opacity: 1 !important; filter: none !important; box-shadow: none !important; border-radius: 0 !important; will-change: transform; }
+html body .lg--wr.wr-js .wr-scr .wr-s { animation: none !important; transition: none !important; filter: none !important; box-shadow: none !important; border-radius: 0 !important; will-change: transform; }
 html body .lg--wr.wr-js .wr-tap { left: 0; top: 0; margin: -1.1em 0 0 -1.1em; animation: none !important; opacity: 0; z-index: 6; }
 html body .lg--wr .wr-copy .wr-tag { filter: none !important; }
 html body .lg--wr .wr-copy .wr-tag.is-out { transform: translateY(-0.35em) !important; }
@@ -4645,6 +4645,12 @@ html body .hab__photo { position: relative; }
 html body .hab__photo img { filter: saturate(0.9) hue-rotate(6deg) brightness(1.01) !important; }
 html body .hab__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(120, 150, 200, 0.10); mix-blend-mode: soft-light; }
 html body .lg--g1 .bw__view::before, html body .lg--g1 .bw__view::after { background-image: none !important; }
+/* Wrylo: status bar is see-through, so screens scroll up underneath it like iOS */
+html body .lg--wr .wr-sb { background: transparent !important; }
+html body .lg--wr.wr-js .wr-scr .wr-s { box-shadow: 0 -14cqw 0 0 #FFFFFF !important; }
+/* Smaller screens: tighter corner radius so the phone keeps its shape at small sizes */
+@media (max-width: 1000px) { html body .lg--wr .wr-dev--hero { border-radius: 4em !important; } html body .lg--wr .wr-scr { border-radius: 3.72em !important; } }
+@media (max-width: 760px) { html body .lg--wr .wr-dev--hero { border-radius: 3.2em !important; } html body .lg--wr .wr-scr { border-radius: 2.92em !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -6118,7 +6124,7 @@ html body .lg--g1 .bw__view::before, html body .lg--g1 .bw__view::after { backgr
     const ease = (t) => t * t * (3 - 2 * t);
     const paint = () => {
       const y0 = hab.offsetTop, hh = hab.offsetHeight, fy = f.offsetTop, fh = f.offsetHeight;
-      const A = y0 + hh * 0.38, B = fy + cta.offsetTop - 8, C = fy + fh;
+      const A = y0 + hh * 0.74, B = fy + cta.offsetTop - 8, C = fy + fh;
       const col = (y) => y <= A ? hx('#E4E7ED') : y <= B ? at(rampA, ease((y - A) / (B - A))) : at(rampB, (y - B) / (C - B));
       const grad = (top, h) => { const st = []; for (let k = 0; k <= 40; k++) { const y = top + h * k / 40; const c = col(y); st.push(`rgb(${c}) ${(k * 2.5).toFixed(1)}%`); } return `linear-gradient(180deg, ${st.join(', ')})`; };
       hab.style.setProperty('background', grad(y0, hh), 'important');
