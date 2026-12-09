@@ -333,28 +333,7 @@
   .brand::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
   .mode { min-width: 44px; min-height: 44px; }
 }
-</style><meta name="theme-color" content="#F8F8F8"><meta name="color-scheme" content="light"></head><body><script>
-(() => {
-  let seen = false; try { seen = sessionStorage.getItem('sb-intro') === '1'; } catch (e) {}
-  if (seen) return;
-  try { sessionStorage.setItem('sb-intro', '1'); } catch (e) {}
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.documentElement.classList.add('has-intro');
-  const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<svg class="intro__sig" viewBox="0 0 640 220" role="presentation"><defs><mask id="intro-m" maskUnits="userSpaceOnUse"><path class="intro__pen" d="M-120 120 H640" pathLength="1"/></mask></defs>' +
-    '<text x="320" y="138" text-anchor="middle" mask="url(#intro-m)">Sarah Brodrick</text>' +
-    '<path class="intro__line" d="M150 176 C 250 160, 400 158, 520 168 C 540 170, 552 172, 560 166" pathLength="1"/></svg>';
-  document.body.prepend(el);
-  const go = () => {
-    el.classList.add('is-writing');
-    setTimeout(() => { el.classList.add('is-out'); document.documentElement.classList.remove('has-intro'); }, rm ? 600 : 2500);
-    setTimeout(() => el.remove(), rm ? 1200 : 3500);
-  };
-  const ready = document.fonts && document.fonts.load ? document.fonts.load('120px "Mrs Saint Delafield"') : Promise.resolve();
-  Promise.race([ready, new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(go));
-  setTimeout(() => el.isConnected && el.remove(), 6000);
-})();
-</script>
+</style><meta name="theme-color" content="#F8F8F8"><meta name="color-scheme" content="light"></head><body>
 <title>Sarah Brodrick — SaaS Product Designer</title>
   <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
@@ -4651,6 +4630,10 @@ html body .lg--wr.wr-js .wr-scr .wr-s { box-shadow: 0 -14cqw 0 0 #FFFFFF !import
 /* Smaller screens: tighter corner radius so the phone keeps its shape at small sizes */
 @media (max-width: 1000px) { html body .lg--wr .wr-dev--hero { border-radius: 4em !important; } html body .lg--wr .wr-scr { border-radius: 3.72em !important; } }
 @media (max-width: 760px) { html body .lg--wr .wr-dev--hero { border-radius: 3.2em !important; } html body .lg--wr .wr-scr { border-radius: 2.92em !important; } }
+/* Wrylo polish: frosted status bar once content scrolls under it, and a soft press ripple */
+html body .lg--wr .wr-sb { transition: background-color 0.45s ease, -webkit-backdrop-filter 0.45s ease, backdrop-filter 0.45s ease, box-shadow 0.45s ease; }
+html body .lg--wr .wr-sb.is-glass { background: rgba(250, 250, 252, 0.72) !important; -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.12); }
+html body .lg--wr .wr-rip { position: absolute; z-index: 4; width: 30cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(20, 22, 30, 0.22) 0%, rgba(20, 22, 30, 0.12) 45%, rgba(20, 22, 30, 0) 70%); opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(0.2); }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -5186,15 +5169,20 @@ html body .lg--wr.wr-js .wr-scr .wr-s { box-shadow: 0 -14cqw 0 0 #FFFFFF !import
       const pt = (im, xPct, imgY) => { const k2 = im.clientWidth / 780; return [scr.clientWidth * xPct / 100, im.offsetTop + imgY * k2 + (sy / 100) * im.offsetHeight]; };
       const finger = (x0, y0, x1, y1, ms) => { tap.style.left = x0 + 'px'; tap.style.top = y0 + 'px';
         run(tap, [{ opacity: 0, transform: 'scale(1.12)' }, { opacity: 0.55, transform: 'scale(0.94)', offset: 0.2 }, { opacity: 0.55, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.94)`, offset: 0.8 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.04)` }], ms, 0, 'cubic-bezier(0.45, 0, 0.55, 1)'); };
-      const press = (x, y) => finger(x, y, x, y, 720);
+      const sb = el.querySelector('.wr-sb');
+      const rip = document.createElement('i'); rip.className = 'wr-rip'; rip.setAttribute('aria-hidden', 'true'); scr.appendChild(rip);
+      const ripple = (x, y) => { rip.style.left = x + 'px'; rip.style.top = y + 'px';
+        run(rip, [{ opacity: 0.32, transform: 'translate(-50%, -50%) scale(0.2)' }, { opacity: 0, transform: 'translate(-50%, -50%) scale(1)' }], 620, 120, 'cubic-bezier(0.22, 1, 0.36, 1)'); };
+      const glass = (on) => sb && sb.classList.toggle('is-glass', on);
+      const press = (x, y) => { finger(x, y, x, y, 720); ripple(x, y); };
       const scroll = (to) => { const im = ss[cur]; const d = (to - sy) * im.offsetHeight / 100; const y0 = d < 0 ? scr.clientHeight * 0.62 : scr.clientHeight * 0.3;
         finger(scr.clientWidth * 0.56, y0, scr.clientWidth * 0.56, y0 + d * 0.85, 1700);
-        run(im, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1900, 200, 'cubic-bezier(0.33, 0, 0.15, 1)'); sy = to; };
+        run(im, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1900, 200, 'cubic-bezier(0.16, 1, 0.3, 1)'); setTimeout(() => glass(to < 0), 360); sy = to; };
       const dissolve = (i, delay = 0) => { const o = ss[cur], n = ss[i]; if (o === n) return;
         n.style.transform = 'none'; n.style.zIndex = 3; o.style.zIndex = 2;
         run(n, [{ opacity: 0, transform: 'scale(1.008)' }, { opacity: 1, transform: 'scale(1)' }], 950, delay, 'cubic-bezier(0.4, 0, 0.2, 1)');
         run(o, [{ opacity: 1 }, { opacity: 0 }], 500, delay + 650, 'linear');
-        cur = i; sy = 0; };
+        glass(false); cur = i; sy = 0; };
       const beats = [
         [2000, () => scroll(-10)],
         [3000, () => { const [x, y] = pt(ss[0], 50, 1290); press(x, y); dissolve(2, 300); }],   // tap "Currently reading"
