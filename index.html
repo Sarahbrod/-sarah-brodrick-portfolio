@@ -4427,6 +4427,72 @@ html body .sky .sbf { background: linear-gradient(180deg, #E4E7ED 0%, #DCE1E9 6%
   html body .more__res { grid-column: 1 / -1 !important; grid-row: 3 !important; text-align: left !important; }
   html body .more__year { display: none !important; }
 }
+
+/* ===================== Grid + spacing system ===================== */
+:root { --S: clamp(96px, 8.889vw, 128px); --H: 32px; }
+html body header.nav.nav--v1 { padding-left: var(--margin) !important; padding-right: var(--margin) !important; padding-bottom: clamp(56px, 6.667vw, 96px) !important; }
+html body section.more { margin-top: var(--S) !important; padding-top: 0 !important; }
+html body .more .sec__k { margin: 0 0 var(--H) !important; }
+html body section.play { margin-top: var(--S) !important; padding-top: 0 !important; }
+html body .play__head { margin: 0 0 var(--H) !important; }
+html body .sky { margin-top: var(--S) !important; }
+html body .sky .hab { padding-top: var(--S) !important; padding-bottom: var(--S) !important; }
+html body .sky .sbf { padding-top: var(--S) !important; }
+html body .stage--grid .track { row-gap: clamp(48px, 4.444vw, 64px) !important; }
+@media (max-width: 760px) { :root { --S: 80px; --H: 24px; } }
+/* ===================== About: solid, then fade into the footer ===================== */
+html body .sky .hab { background: #E4E7ED !important; }
+/* ===================== Go1: light UI on a textured olive web ===================== */
+html body .lg--g1 .bw__view { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px, radial-gradient(70% 90% at 20% 10%, rgba(120, 128, 72, 0.55), rgba(120, 128, 72, 0) 70%), linear-gradient(160deg, #4A4F2C 0%, #3A3E22 55%, #2B2E19 100%) !important; }
+html body .lg--g1 .bw__view .up { --olive: #4E5424; color: #16171A !important; background: rgba(255, 255, 255, 0.96) !important; border: 1px solid rgba(255, 255, 255, 0.9) !important; box-shadow: 0 1.6em 3em -1.4em rgba(0, 0, 0, 0.55) !important; }
+html body .lg--g1 .up__head b { color: #16171A !important; }
+html body .lg--g1 .up__row { background: rgba(15, 17, 20, 0.04) !important; }
+html body .lg--g1 .up__thumb { background: linear-gradient(160deg, #E6E8D6, #C7CBA4) !important; }
+html body .lg--g1 .up__lines i { background: rgba(15, 17, 20, 0.13) !important; } html body .lg--g1 .up__lines i:first-child { background: rgba(15, 17, 20, 0.28) !important; }
+html body .lg--g1 .up__prog { background: rgba(15, 17, 20, 0.06) !important; color: #5E6168 !important; }
+html body .lg--g1 .up__done { background: rgba(78, 84, 36, 0.12) !important; color: #4E5424 !important; }
+html body .lg--g1 .up__bar { background: rgba(15, 17, 20, 0.08) !important; } html body .lg--g1 .up__bar i { background: #4E5424 !important; }
+html body .lg--g1 .up__spin { border-color: rgba(15, 17, 20, 0.14) !important; border-top-color: #16171A !important; }
+html body .lg--g1 .up__zone { color: #5E6168 !important; background-color: rgba(15, 17, 20, 0.025) !important; border-color: rgba(15, 17, 20, 0.22) !important; }
+html body .lg--g1 .up__ok, html body .lg--g1 .up__tick { --olive: #4E5424; }
+/* ===================== Wrylo: realistic iPhone ===================== */
+html body .lg--wr .wr-dev--hero { aspect-ratio: 0.485 !important; padding: 0.26em !important; border-radius: 3.1em !important; top: 10% !important; height: 152% !important;
+  background: linear-gradient(90deg, #8E929B 0%, #D9DCE1 3%, #A4A8B0 8%, #7C808A 50%, #A4A8B0 92%, #D9DCE1 97%, #8E929B 100%) !important;
+  box-shadow: inset 0 0 0 0.06em rgba(255, 255, 255, 0.55), inset 0 0 0 0.13em rgba(60, 64, 72, 0.6), 0 3em 5em -2em rgba(0, 0, 0, 0.65), 0 1em 2em -1em rgba(0, 0, 0, 0.4) !important; }
+html body .lg--wr .wr-dev--hero::before, html body .lg--wr .wr-dev--hero::after { display: none !important; }
+html body .lg--wr .wr-b { position: absolute; width: 0.24em; border-radius: 0.2em; background: linear-gradient(90deg, #6E727B, #C9CCD2 60%, #8E929B); z-index: -1; }
+html body .lg--wr .wr-b--act { left: -0.18em; top: 11.5%; height: 3.4%; } html body .lg--wr .wr-b--vu { left: -0.18em; top: 17.5%; height: 6.4%; } html body .lg--wr .wr-b--vd { left: -0.18em; top: 25%; height: 6.4%; }
+html body .lg--wr .wr-b--pw { right: -0.18em; top: 19%; height: 10%; background: linear-gradient(270deg, #6E727B, #C9CCD2 60%, #8E929B); }
+html body .lg--wr .wr-scr { border: 0.46em solid #000 !important; border-radius: 2.85em !important; container-type: inline-size; background: #FFFFFF; }
+html body .lg--wr .wr-scr::before { display: none !important; }
+html body .lg--wr .wr-scr::after { content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 22%, rgba(255, 255, 255, 0) 38%); }
+html body .lg--wr .wr-sb { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 13.7cqw; background: #FFFFFF; color: #000; }
+html body .lg--wr .wr-sb__t { position: absolute; left: 0; width: 34cqw; top: 4.4cqw; text-align: center; font: 600 4.3cqw/1 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+html body .lg--wr .wr-sb__isl { position: absolute; left: 50%; top: 2.8cqw; width: 32cqw; height: 9.4cqw; transform: translateX(-50%); border-radius: 99px; background: #000; }
+html body .lg--wr .wr-sb__r { position: absolute; right: 0; width: 34cqw; top: 4.9cqw; display: flex; justify-content: center; align-items: center; gap: 1.3cqw; }
+html body .lg--wr .wr-sb__r svg { height: 3cqw; width: auto; fill: #000; }
+html body .lg--wr .wr-bat { position: relative; width: 6.6cqw; height: 3.2cqw; border-radius: 0.9cqw; box-shadow: inset 0 0 0 0.25cqw rgba(0, 0, 0, 0.4); }
+html body .lg--wr .wr-bat i { position: absolute; left: 0.55cqw; top: 0.55cqw; bottom: 0.55cqw; width: 72%; border-radius: 0.5cqw; background: #000; }
+html body .lg--wr .wr-bat::after { content: ""; position: absolute; right: -0.8cqw; top: 1.05cqw; width: 0.5cqw; height: 1.1cqw; border-radius: 0 0.4cqw 0.4cqw 0; background: rgba(0, 0, 0, 0.4); }
+html body .lg--wr .wr-scr .wr-s { top: 13.7cqw !important; }
+html body .lg--wr.wr-js .wr-tap { z-index: 6; width: 9cqw; height: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; }
+@media (max-width: 760px) { html body .lg--wr .wr-dev--hero { top: 8% !important; height: 128% !important; } }
+
+/* ===================== Wider side margins ===================== */
+:root { --margin: clamp(20px, 5.556vw, 80px) !important; }
+/* ===================== More work: calm hover, floating preview ===================== */
+html body .more__row { position: relative; }
+html body .more__name { position: static !important; }
+html body .more__thumb, html body .more__row:hover .more__thumb, html body .more__row:focus-visible .more__thumb {
+  position: absolute !important; left: 0; top: 50%; z-index: 5; width: clamp(180px, 15vw, 224px) !important; height: auto !important; aspect-ratio: 3 / 2; margin: 0 !important;
+  overflow: hidden; border-radius: 6px; pointer-events: none; opacity: 0; box-shadow: 0 1.4em 2.4em -1em rgba(22, 26, 46, 0.35);
+  transform: translate3d(var(--px, 0px), -50%, 0) scale(0.92) rotate(var(--rot, 0deg));
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+html body .more__thumb .more__img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; opacity: 1 !important; }
+@media (hover: hover) { html body .more__row:hover .more__thumb { opacity: 1; transform: translate3d(var(--px, 0px), -50%, 0) scale(1) rotate(var(--rot, 0deg)); } }
+html body .more__nm, html body .more__row:hover .more__nm { transform: none !important; transition: color 0.3s ease !important; }
+html body .more__ft, html body .more__dot { transition: color 0.3s ease !important; }
+@media (hover: none), (max-width: 760px) { html body .more__thumb { display: none !important; } }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4487,7 +4553,7 @@ html body .sky .sbf { background: linear-gradient(180deg, #E4E7ED 0%, #DCE1E9 6%
             <p class="wr-tag">Find your<br>reading people.</p>
             <span class="wr-dots"><i class="is-on"></i><i></i><i></i><i></i></span>
           </div>
-          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><span class="wr-scr"><img class="wr-s is-on" src="assets/img/wrv-home.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-library.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-reading.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-forum.webp" alt="" decoding="sync"><i class="wr-tap"></i></span></span></div>
+          <div class="wr-stage"><span class="wr-dev wr-dev--hero"><i class="wr-b wr-b--act"></i><i class="wr-b wr-b--vu"></i><i class="wr-b wr-b--vd"></i><i class="wr-b wr-b--pw"></i><span class="wr-scr"><span class="wr-sb" aria-hidden="true"><b class="wr-sb__t">9:41</b><span class="wr-sb__isl"></span><span class="wr-sb__r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4a6.8 6.8 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c.4 0 .8.2 1.1.4L8 11.2 6.9 9.8c.3-.2.7-.4 1.1-.4Z"/></svg><span class="wr-bat"><i></i></span></span></span><img class="wr-s is-on" src="assets/img/wrv-home.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-library.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-reading.webp" alt="" decoding="sync"><img class="wr-s" src="assets/img/wrv-forum.webp" alt="" decoding="sync"><i class="wr-tap"></i></span></span></div>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
   <div class="fp-phone"><div class="fp-screen wq">
@@ -4945,49 +5011,47 @@ html body .sky .sbf { background: linear-gradient(180deg, #E4E7ED 0%, #DCE1E9 6%
 
 
 
-    // Wrylo card: one phone, every screen change caused by the finger and moving with it
+    // Wrylo card: one phone. A finger scrolls and taps; screens dissolve the way iOS marketing films do
     document.querySelectorAll('.lg--wr').forEach((el) => {
       const scr = el.querySelector('.wr-scr'); const ss = [...el.querySelectorAll('.wr-s')]; const tap = el.querySelector('.wr-tap');
       if (!scr || !ss.length || !tap) return;
-      const tags = [...el.querySelectorAll('.wr-copy .wr-tag')], dots = [...el.querySelectorAll('.wr-dots i')];
-      const copy = (i) => { tags.forEach((t, j) => { t.classList.toggle('is-out', t.classList.contains('is-on') && j !== i); t.classList.toggle('is-on', j === i); });
-        dots.forEach((d, j) => { d.classList.remove('is-on'); if (j === i) { void d.offsetWidth; d.classList.add('is-on'); } }); };
-      ss.forEach((im, i) => { im.style.transform = i ? 'translate3d(100%,0,0)' : 'none'; });
+      // order on the card: home, reading list, library, forum
+      const order = [0, 2, 1, 3];
+      ss.forEach((im, i) => { im.style.opacity = i ? '0' : '1'; im.style.transform = 'none'; });
       el.classList.add('wr-js'); if (reduceMotion) return;
       let cur = 0, vis = false, timer = 0, k = 0, sy = 0;
-      const W = () => scr.clientWidth, H = () => scr.clientHeight;
-      const ease = 'cubic-bezier(0.33, 0, 0.15, 1)';
-      const run = (node, frames, ms, delay = 0, e = ease) => { const an = node.animate(frames, { duration: ms, delay, easing: e, fill: 'forwards' });
+      const run = (node, frames, ms, delay = 0, e = 'cubic-bezier(0.25, 0.1, 0.25, 1)') => { const an = node.animate(frames, { duration: ms, delay, easing: e, fill: 'forwards' });
         an.finished.then(() => { try { an.commitStyles(); } catch (x) {} an.cancel(); }).catch(() => {}); return an; };
-      const finger = (x0, y0, x1, y1, ms, delay = 0) => { // press, travel, lift — the finger leads every change
-        tap.style.left = x0 + 'px'; tap.style.top = y0 + 'px';
-        run(tap, [{ opacity: 0, transform: 'scale(1.25)' }, { opacity: 1, transform: 'scale(0.9)', offset: 0.14 }, { opacity: 1, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.9)`, offset: 0.86 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.15)` }], ms, delay, 'linear'); };
-      const scroll = (to) => { const d = (to - sy) * ss[cur].offsetHeight / 100; const y0 = d < 0 ? H() * 0.72 : H() * 0.4;
-        finger(W() * 0.5, y0, W() * 0.5, y0 + d * 0.9, 1500);
-        run(ss[cur], [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1150, 180, 'cubic-bezier(0.45, 0, 0.2, 1)'); sy = to; };
-      const swipe = (i, dir) => { if (i === cur) return; const o = ss[cur], n = ss[i]; const w = W();
-        const xs = dir > 0 ? [0.82, 0.18] : [0.18, 0.82];
-        finger(w * xs[0], H() * 0.45, w * xs[1], H() * 0.45, 900);
-        n.style.zIndex = 3; o.style.zIndex = 2;
-        run(o, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(${-dir * 100}%, ${sy}%, 0)` }], 640, 130);
-        run(n, [{ transform: `translate3d(${dir * 100}%, 0, 0)` }, { transform: 'translate3d(0, 0, 0)' }], 640, 130);
-        setTimeout(() => copy(i), 260); cur = i; sy = 0; };
-      const open = (i, x, y) => { const o = ss[cur], n = ss[i];  // tap a chip, the screen pushes in
-        finger(x * W() / 100, y * H() / 100, x * W() / 100, y * H() / 100, 520);
-        n.style.zIndex = 3; o.style.zIndex = 2;
-        run(o, [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(-30%, 0, 0)' }], 620, 220);
-        run(n, [{ transform: 'translate3d(100%, 0, 0)' }, { transform: 'translate3d(0, 0, 0)' }], 620, 220);
-        setTimeout(() => copy(i), 340); cur = i; sy = 0; };
-      const chipY = () => { const r = scr.getBoundingClientRect(); return 4.5 + (100 / r.height) * (r.width * 1736 / 780) * 0.133; };
+      const pt = (im, xPct, imgY) => { const k2 = im.clientWidth / 780; return [scr.clientWidth * xPct / 100, im.offsetTop + imgY * k2 + (sy / 100) * im.offsetHeight]; };
+      const finger = (x0, y0, x1, y1, ms) => { tap.style.left = x0 + 'px'; tap.style.top = y0 + 'px';
+        run(tap, [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(0.88)', offset: 0.16 }, { opacity: 1, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(0.88)`, offset: 0.84 }, { opacity: 0, transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(1.2)` }], ms, 0, 'linear'); };
+      const press = (x, y) => finger(x, y, x, y, 560);
+      const scroll = (to) => { const im = ss[cur]; const d = (to - sy) * im.offsetHeight / 100; const y0 = d < 0 ? scr.clientHeight * 0.62 : scr.clientHeight * 0.3;
+        finger(scr.clientWidth * 0.56, y0, scr.clientWidth * 0.56, y0 + d * 0.85, 1300);
+        run(im, [{ transform: `translate3d(0, ${sy}%, 0)` }, { transform: `translate3d(0, ${to}%, 0)` }], 1400, 160, 'cubic-bezier(0.22, 1, 0.36, 1)'); sy = to; };
+      const dissolve = (i, delay = 0) => { const o = ss[cur], n = ss[i]; if (o === n) return;
+        n.style.transform = 'none'; n.style.zIndex = 3; o.style.zIndex = 2;
+        run(n, [{ opacity: 0, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }], 700, delay, 'cubic-bezier(0.22, 1, 0.36, 1)');
+        run(o, [{ opacity: 1, transform: `translate3d(0, ${sy}%, 0) scale(1)` }, { opacity: 0, transform: `translate3d(0, ${sy}%, 0) scale(0.985)` }], 520, delay, 'cubic-bezier(0.4, 0, 1, 1)');
+        cur = i; sy = 0; };
       const beats = [
-        [1500, () => scroll(-14)], [2300, () => scroll(0)],
-        [1900, () => swipe(1, 1)],
-        [2600, () => open(2, 27, chipY())],
-        [2600, () => swipe(3, 1)],
-        [2800, () => swipe(0, -1)],
+        [1400, () => scroll(-14)],
+        [2200, () => { const [x, y] = pt(ss[0], 50, 1290); press(x, y); dissolve(2, 240); }],   // tap "Currently reading"
+        [2600, () => { const [x, y] = pt(ss[2], 9, 228); press(x, y); dissolve(1, 240); }],     // tap "All"
+        [2600, () => dissolve(3)],
+        [2800, () => dissolve(0)],
       ];
       const step = () => { if (!vis) return; const [d, f] = beats[k]; timer = setTimeout(() => { f(); k = (k + 1) % beats.length; step(); }, d); };
       new IntersectionObserver((es) => es.forEach((en) => { const was = vis; vis = en.isIntersecting; if (vis && !was) step(); if (!vis) clearTimeout(timer); }), { threshold: 0.25 }).observe(el);
+    });
+
+    // More work: the preview follows the pointer along the row, with a slight lean
+    if (window.matchMedia('(hover: hover)').matches) document.querySelectorAll('.more__row').forEach((row) => {
+      const th = row.querySelector('.more__thumb'); if (!th) return; let lx = null;
+      row.addEventListener('pointermove', (e) => { const r = row.getBoundingClientRect(); const w = th.offsetWidth;
+        const x = Math.max(0, Math.min(r.width - w, e.clientX - r.left - w / 2)); const v = lx == null ? 0 : Math.max(-6, Math.min(6, (x - lx) * 0.4)); lx = x;
+        th.style.setProperty('--px', x + 'px'); th.style.setProperty('--rot', v.toFixed(2) + 'deg'); });
+      row.addEventListener('pointerleave', () => { lx = null; th.style.setProperty('--rot', '0deg'); });
     });
     // Scroll motion: cards rise in with a soft clip, rows and tiles stagger, About photo drifts
     (() => {
