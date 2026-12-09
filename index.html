@@ -3641,11 +3641,11 @@ html:has(body.home), body.home { background: #F7F7F6 !important; }
 .sp__dest img { width: 2em; height: 2em; object-fit: contain; }
 .sp__dest b { font-weight: 500; white-space: nowrap; }
 .sp__box { position: absolute; left: 0.65em; top: 0.65em; width: 0.95em; height: 0.95em; border-radius: 0.28em; box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.28); }
-.sp__dest.is-on { box-shadow: inset 0 0 0 1.5px #1D2230; }
+.sp__dest.is-on { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.55); }
 .sp__dest.is-on .sp__box, .sp__dest--add .sp__box { background: #1D2230 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 5.2l1.6 1.6 3.4-3.6' stroke='white' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat; box-shadow: none; }
 .sp__dest--add { animation: sp-tile var(--T) infinite both; }
 .sp__dest--add .sp__box { animation: sp-box var(--T) infinite both; }
-@keyframes sp-tile { 0%, 15% { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.1); } 18%, 92% { box-shadow: inset 0 0 0 1.5px #1D2230; } 97%, 100% { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.1); } }
+@keyframes sp-tile { 0%, 15% { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.1); } 18%, 92% { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.55); } 97%, 100% { box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.1); } }
 @keyframes sp-box { 0%, 15% { background-color: transparent; background-size: 0; box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.28); } 18%, 92% { background-color: #1D2230; background-size: 80%; box-shadow: none; } 97%, 100% { background-color: transparent; background-size: 0; box-shadow: inset 0 0 0 1px rgba(29, 34, 48, 0.28); } }
 .sp__srcs { display: flex; align-items: center; gap: 0.45em; }
 .sp__src, .sp-float { display: grid; place-items: center; width: 2.3em; height: 2.3em; flex: none; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
@@ -3886,7 +3886,7 @@ html body .lg--sm .sp__lab em, html body .lg--sm .sp__total small, html body .lg
 .th-sun svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 52%; }
 /* ===== Playground experiments ===== */
 .pg { position: relative; overflow: hidden; container-type: inline-size; box-shadow: none !important; }
-.pg--dots { background: radial-gradient(70% 60% at 50% 50%, #2E3A66 0%, #161A2E 100%) !important; display: grid; place-items: center; }
+.pg--dots { background: radial-gradient(70% 60% at 50% 45%, #6A4B5C 0%, #2A2026 100%) !important; display: grid; place-items: center; }
 .pg-dots { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4.2cqw; }
 .pg-dots i { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #DDE3F0; animation: pg-wave 2.4s cubic-bezier(0.45, 0, 0.55, 1) var(--d) infinite; }
 @keyframes pg-wave { 0%, 100% { transform: scale(0.45); opacity: 0.35; } 40% { transform: scale(1.25); opacity: 1; background: #FFFFFF; } }
@@ -3940,7 +3940,7 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
 .lg--g1 .up { --olive: #F3E6C9; }
 
 /* ===== Playground: flow field and elastic strings (canvas) ===== */
-.pg--flow { background: #121629 !important; cursor: crosshair; }
+.pg--flow { background: #0F2A30 !important; cursor: crosshair; }
 .pg--harp { background: linear-gradient(170deg, #FFFFFF 0%, #EEF1F7 100%) !important; cursor: pointer; touch-action: pan-y; }
 .pg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .pg-hint--d { color: #6A7088; }
@@ -3948,7 +3948,7 @@ html body .track .card.sxc[data-href="go1.html"] .card__head .card__title { colo
 /* ===== Hero, version 1: top bar, then a centred statement ===== */
 html body header.nav.nav--v1 { display: block !important; padding: calc(28px + env(safe-area-inset-top, 0px)) var(--gutter, 48px) clamp(72px, 7.2vw, 104px) !important; }
 html body header.nav.nav--v1 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; letter-spacing: -0.01em !important; text-transform: none !important; color: #5A6380 !important; }
+html body header.nav.nav--v1 .brand, html body header.nav.nav--v1 .brand span { font-size: 20px !important; font-weight: 400 !important; -webkit-text-stroke: 0 !important; letter-spacing: -0.01em !important; text-transform: uppercase !important; color: #1A1E2E !important; font-size: 15px !important; letter-spacing: 0.06em !important; }
 html body header.nav.nav--v1 nav { margin: 0 !important; }
 html body header.nav.nav--v1 .links { justify-content: flex-end !important; flex-wrap: nowrap !important; column-gap: 28px !important; font-size: 15px !important; white-space: nowrap; }
 html body header.nav.nav--v1 .links li + li::before { display: none !important; }
@@ -3981,6 +3981,8 @@ html body .wr-dev > span, html body .wr-dev img { position: relative; }
 html body .sky { margin-top: clamp(64px, 6.667vw, 96px) !important; }
 html body .sky .play { padding-top: clamp(80px, 7.5vw, 108px) !important; }
 @media (max-width: 760px) { html body .sky { margin-top: 56px !important; } html body .sky .play { padding-top: 64px !important; } }
+
+html body .hab__photo, html body .hab__photo img { border-radius: 0 !important; }
 </style>
 <script>document.body.classList.add("home")</script>
 
@@ -4056,7 +4058,7 @@ html body .sky .play { padding-top: clamp(80px, 7.5vw, 108px) !important; }
       <article class="card sxc" data-href="wrylo.html">
         <div class="lg lg--wr" aria-hidden="true">
           <p class="wr-tag">Your reading life,<br>beautifully organised.</p>
-          <div class="wr-trio"><span class="wr-dev wr-dev--l"><img src="assets/img/wr-library.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--c"><img src="assets/img/wr-home.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--r"><img src="assets/img/wr-discover.jpg" alt="" decoding="async"></span></div>
+          <div class="wr-trio"><span class="wr-dev wr-dev--l"><img src="assets/img/wr-library.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--c"><img src="assets/img/wr-home.jpg" alt="" decoding="async"></span><span class="wr-dev wr-dev--r"><img src="assets/img/wrv-forum.jpg" alt="" decoding="async"></span></div>
           <p class="wr-meta">iOS &middot; Designed and built solo</p>
         </div>
         <div class="sx sx--fp" aria-hidden="true">
@@ -4515,11 +4517,11 @@ html body .sky .play { padding-top: clamp(80px, 7.5vw, 108px) !important; }
     };
     // Flow field: particles follow a slowly shifting current; the pointer stirs a vortex
     document.querySelectorAll('.pg--flow').forEach((el) => {
-      const cols = ['#4E5F8F', '#6F80AE', '#8E9DC4', '#B8C4DC', '#DDE3EC', '#F3E6C9'];
+      const cols = ['#3E7A7E', '#6FA8A4', '#9FCBC3', '#CFE5DD', '#F3E6C9', '#E9C9A8'];
       let ps = [];
       const seed = (w, h) => ({ x: Math.random() * w, y: Math.random() * h, c: cols[(Math.random() * cols.length) | 0], life: 60 + Math.random() * 160 });
       pgCanvas(el, (ctx, w, h, st, t) => {
-        ctx.fillStyle = 'rgba(18, 22, 41, 0.07)'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(15, 42, 48, 0.07)'; ctx.fillRect(0, 0, w, h);
         const k = 0.0042, z = t * 0.00012;
         ctx.lineWidth = 1.1; ctx.lineCap = 'round';
         for (const p of ps) {
@@ -4529,7 +4531,7 @@ html body .sky .play { padding-top: clamp(80px, 7.5vw, 108px) !important; }
           ctx.strokeStyle = p.c; ctx.beginPath(); ctx.moveTo(p.x, p.y); p.x += vx; p.y += vy; ctx.lineTo(p.x, p.y); ctx.stroke();
           if (--p.life < 0 || p.x < -5 || p.x > w + 5 || p.y < -5 || p.y > h + 5) Object.assign(p, seed(w, h));
         }
-      }, (ctx, w, h) => { ctx.fillStyle = '#121629'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
+      }, (ctx, w, h) => { ctx.fillStyle = '#0F2A30'; ctx.fillRect(0, 0, w, h); ps = Array.from({ length: Math.round(w * h / 260) }, () => seed(w, h)); });
     });
     // Elastic strings: crossing a string plucks it; each one rings out on a damped spring
     document.querySelectorAll('.pg--harp').forEach((el) => {
