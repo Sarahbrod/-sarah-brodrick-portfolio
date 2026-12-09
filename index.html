@@ -6091,19 +6091,6 @@ html body .hw--grow:hover > span { transform: translateY(calc(var(--i) * -0.045e
   add(); requestAnimationFrame(add); setTimeout(add, 600); setTimeout(add, 2500);
 })();
 
-  // Hero: while the pointer is over the hero, the headline, intro and first two cards drift a few pixels with it
-  (() => {
-    const hero = document.querySelector('header.nav.nav--v1'); if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
-    const layers = [[hero.querySelector('.hero__tag'), 10, 6], [hero.querySelector('.hero__intro'), 6, 4]];
-    document.querySelectorAll('.stage--grid .track .work > .card').forEach((c, i) => { if (i < 2) layers.push([c, i ? -7 : -5, -5]); });
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const tick = () => { x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-      layers.forEach(([el, ax, ay]) => { if (el) el.style.translate = `${(x * ax).toFixed(2)}px ${(y * ay).toFixed(2)}px`; });
-      raf = (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) ? requestAnimationFrame(tick) : 0; };
-    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2; go(); });
-    hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
-  })();
 
 </script>
 </body></html>
