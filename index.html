@@ -3389,6 +3389,14 @@ html body .stage--grid .track .card::before, html body .stage--grid .track .card
 @media (hover: hover) { .work--feat:hover .work__about { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; } }
 @media (max-width: 1000px) { .work--feat .card { grid-column: 5 / -1; } .work--feat .work__cap { grid-column: 1 / 5; } }
 @media (min-width: 1600px) { .work--feat .card { grid-column: 4 / -1; } }
+/* first two projects side by side: card on top, text underneath */
+.work--pair { gap: 20px !important; }
+.work--pair .card { aspect-ratio: 4 / 3 !important; }
+.work--pair .work__title { font-size: 15px; font-weight: 400; color: #76767A; letter-spacing: 0; }
+.work--pair .work__about { margin-top: 10px; font-size: clamp(20px, 1.667vw, 24px); line-height: 1.25; letter-spacing: -0.01em; color: #111111; max-width: 22em; text-wrap: pretty; }
+.work--pair .work__tags { margin-top: 20px; }
+.work--pair:hover .work__title { text-decoration: none; }
+@media (hover: hover) { .work--pair:hover .work__about { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; } }
 @media (max-width: 760px) {
   .stage--grid .track > .work--feat { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   .work--feat .card { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3 !important; }
@@ -3516,7 +3524,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
 
     <div class="edge edge--l" aria-hidden="true"><i class="edge__b1"></i><i class="edge__b2"></i><i class="edge__b3"></i><i class="edge__b4"></i><i class="edge__fade"></i></div><div class="edge edge--r" aria-hidden="true"><i class="edge__b1"></i><i class="edge__b2"></i><i class="edge__b3"></i><i class="edge__b4"></i><i class="edge__fade"></i></div>
     <div class="track" id="track">
-      <div class="work work--feat">
+      <div class="work work--pair">
       <article class="card sxc" data-href="supermetrics-purchase.html">
         <div class="sx sx--sp4" aria-hidden="true">
   <div class="sp4-card">
@@ -3535,7 +3543,7 @@ body > header.nav .fade.is-in, .is-in body > header.nav .fade { transform: none;
         <ul class="work__tags" aria-label="Tags"><li>SaaS</li><li>Growth</li><li>2024</li></ul>
       </div>
     </div>
-      <div class="work work--feat">
+      <div class="work work--pair">
       <article class="card sxc" data-href="go1.html">
         <div class="g1-bg" aria-hidden="true"><i></i><i></i></div>
         <div class="sx sx--g1" aria-hidden="true">
